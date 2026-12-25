@@ -58,14 +58,10 @@ function useCategoryStats(products, names) {
 
 const ribbonFor = (s) => (s.maxOff >= 30 ? `Up to ${s.maxOff}% off` : Number.isFinite(s.minPrice) ? `From ${rupees(s.minPrice)}` : "")
 
-// Pastel wash behind each photo and its ribbon colour (warehouse_user _tilePalette).
+// Wash behind each photo and its ribbon colour.
 const TILE_PALETTE = [
-  ["#FCE3A6", "#D9674A"],
-  ["#EBCBD0", "#B02A4A"],
-  ["#F8D2C2", "#D9674A"],
-  ["#D4DFF3", "#5C74B4"],
-  ["#D6E6DA", "#5E8C4A"],
-  ["#EBD5BC", "#C08A1E"],
+  ["#DDF3F1", "#007373"],
+  ["#D5F0E5", "#17734F"],
 ]
 
 function CategoryGrid({ title, products, names, className = "" }) {
@@ -77,7 +73,7 @@ function CategoryGrid({ title, products, names, className = "" }) {
     <section aria-label={title} className={`font-app ${className}`}>
       <AppSectionHeading title={title} />
       {bestOff >= 30 ? (
-        <p className="mx-auto mb-3.5 w-fit rounded-full bg-app-sand px-4 py-1 text-[14px] font-medium text-app-brown-deep">
+        <p className="mx-auto mb-3.5 w-fit lg:mx-0 rounded-full bg-app-mist px-4 py-1 text-[14px] font-medium text-app-primary-deep">
           Up to {bestOff}% Off
         </p>
       ) : null}
@@ -88,7 +84,7 @@ function CategoryGrid({ title, products, names, className = "" }) {
             <Link
               key={s.name}
               to={storePath(`/category/${slugifyCategory(s.name)}`)}
-              className="group flex aspect-[3/5] flex-col overflow-hidden rounded-[10px] bg-gradient-to-b from-white to-[#FBF3EA] shadow-[0_4px_10px_rgba(25,20,17,0.10)]"
+              className="group flex aspect-[3/5] flex-col overflow-hidden rounded-[10px] bg-gradient-to-b from-white to-[#EFF9F8] shadow-[0_4px_10px_rgba(3,42,39,0.10)]"
             >
               <span className="relative block min-h-0 flex-1" style={{ backgroundColor: wash }}>
                 {/* The photo takes on the tile's pastel, as in the app. */}
@@ -100,7 +96,7 @@ function CategoryGrid({ title, products, names, className = "" }) {
                 />
               </span>
               <span className="block px-2 pb-2 pt-2">
-                <span className="block truncate font-app-display text-[14px] font-bold uppercase text-app-brown-deep">{s.name}</span>
+                <span className="block truncate font-app-display text-[14px] font-bold uppercase text-app-primary-deep">{s.name}</span>
                 <span className="mt-1.5 flex items-center gap-1.5">
                   <span
                     className="min-w-0 flex-1 truncate rounded-md px-1.5 py-1 text-center text-[10px] font-extrabold uppercase text-white"
@@ -108,7 +104,7 @@ function CategoryGrid({ title, products, names, className = "" }) {
                   >
                     {ribbonFor(s)}
                   </span>
-                  <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-app-brown-deep text-white">
+                  <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-app-primary-deep text-white">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </span>
@@ -129,12 +125,12 @@ export function AccessoriseIt({ products = [], className = "" }) {
   return <CategoryGrid title="Accessorise it" products={products} names={ACCESSORIES} className={className} />
 }
 
-// Brown diagonals, as in the app.
+// Teal-to-green diagonals.
 const DEAL_STYLES = [
-  "from-[#58321D] to-[#8A5A3C]",
-  "from-[#58321D] to-[#8A5A3C]",
-  "from-[#3A2619] to-[#58321D]",
-  "from-[#3A2619] to-[#58321D]",
+  "from-[#007373] to-[#1B8A66]",
+  "from-[#007373] to-[#1B8A66]",
+  "from-[#04504E] to-[#007373]",
+  "from-[#04504E] to-[#007373]",
 ]
 
 export function DealsOnRepeat({ products = [], className = "" }) {
@@ -155,7 +151,7 @@ export function DealsOnRepeat({ products = [], className = "" }) {
           <Link
             key={l.level}
             to={`${storePath("/search")}?minDiscount=${l.level}`}
-            className={`flex aspect-[5/3] flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${DEAL_STYLES[i % DEAL_STYLES.length]} text-white shadow-[0_4px_10px_rgba(25,20,17,0.12)] transition active:scale-[0.98] lg:aspect-[2/1]`}
+            className={`flex aspect-[5/3] flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${DEAL_STYLES[i % DEAL_STYLES.length]} text-white shadow-[0_4px_10px_rgba(3,42,39,0.12)] transition active:scale-[0.98] lg:aspect-[2/1]`}
           >
             <span className="text-[11px] font-extrabold uppercase tracking-[2px] opacity-90">Min</span>
             <span className="text-[34px] font-black leading-none lg:text-[44px]">{l.level}%</span>

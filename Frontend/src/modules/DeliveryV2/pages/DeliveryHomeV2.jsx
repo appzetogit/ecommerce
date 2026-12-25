@@ -35,7 +35,7 @@ import { getHaversineDistance, calculateETA, calculateHeading } from '@/modules/
 import { useCompanyName } from "@store/hooks/useCompanyName";
 import { useNavigate } from 'react-router-dom';
 import useNotificationInbox from "@store/hooks/useNotificationInbox";
-import brandMark from "@/config/brandMark"
+import { BRAND_ICON } from "@/config/brandMark"
 
 const getStoredDeliveryPartnerId = () => {
   if (typeof localStorage === 'undefined') return '';
@@ -81,7 +81,7 @@ function BottomPopup({ isOpen, onClose, title, children, maxHeight = "85vh" }) {
         </div>
         <div className="flex-1 overflow-y-auto no-scrollbar px-8 pb-12">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-black text-gray-900 uppercase tracking-tight">{title}</h2>
+            <h2 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">{title}</h2>
             <button onClick={onClose} className="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all active:scale-95">
               <AlertTriangle className="w-5 h-5" />
             </button>
@@ -467,7 +467,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
           }).catch(() => { });
         }
       }
-    }, () => toast.error('GPS Needed!'), {
+    }, () => toast.error('Please turn on location'), {
       enableHighAccuracy: true,
       maximumAge: 0,
       timeout: 5000
@@ -669,20 +669,20 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
   };
 
   return (
-    <div className={`relative h-screen w-full text-gray-900 overflow-hidden flex flex-col ${currentTab === 'pocket' ? 'bg-[#f8f9fa]' : 'bg-white'}`}>
+    <div className={`relative h-screen w-full text-app-ink overflow-hidden flex flex-col ${currentTab === 'pocket' ? 'bg-app-page' : 'bg-white'}`}>
       {/* ─── 1. TOP HEADER (Ultra Premium Minimalist) ─── */}
       {currentTab === 'feed' && (
         <div className="absolute top-0 inset-x-0 z-[200] safe-top pointer-events-none">
 
           {/* Main Floating Dock */}
           <div className="px-4 pt-4 pointer-events-auto">
-            <div className="bg-[#111111]/95 backdrop-blur-md rounded-full p-1.5 flex items-center justify-between border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+            <div className="bg-app-primary-darker/95 backdrop-blur-md rounded-full p-1.5 flex items-center justify-between border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
               <div className="flex items-center gap-3 pl-1">
                 <div
                   onClick={() => navigate('/food/delivery/profile')}
-                  className="w-10 h-10 rounded-full overflow-hidden cursor-pointer active:scale-95 transition-all bg-[#222]"
+                  className="w-10 h-10 rounded-full overflow-hidden cursor-pointer active:scale-95 transition-all bg-white/15"
                 >
-                  <img src={profileImage || brandMark} alt="Profile" className="w-full h-full object-cover" />
+                  <img src={profileImage || BRAND_ICON} alt="Profile" className="w-full h-full object-cover" />
                 </div>
 
                 <button
@@ -712,26 +712,26 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                       deliveryAPI.updateOnlineStatus(false).catch(() => { });
                     }
                   }}
-                  className={`relative w-[110px] h-[34px] rounded-full p-1 transition-all duration-300 flex items-center ${isOnline ? 'bg-[#10b981]' : 'bg-[#2a2a2a]'}`}
+                  className={`relative w-[110px] h-[34px] rounded-full p-1 transition-all duration-300 flex items-center ${isOnline ? 'bg-[#10b981]' : 'bg-white/20'}`}
                 >
-                  <div className={`relative z-10 flex items-center justify-between w-full px-2.5 text-[10px] font-bold uppercase tracking-wider ${isOnline ? 'text-black' : 'text-gray-400'}`}>
+                  <div className={`relative z-10 flex items-center justify-between w-full px-2.5 text-[12px] font-bold ${isOnline ? 'text-app-ink' : 'text-white'}`}>
                     <span className={isOnline ? 'opacity-100' : 'opacity-0'}>Online</span>
                     <span className={!isOnline ? 'opacity-100' : 'opacity-0'}>Offline</span>
                   </div>
                   <motion.div
                     initial={false}
                     animate={{ x: isOnline ? 76 : 0 }}
-                    className={`absolute left-1 w-[26px] h-[26px] rounded-full shadow-sm flex items-center justify-center ${isOnline ? 'bg-white' : 'bg-[#111]'}`}
+                    className={`absolute left-1 w-[26px] h-[26px] rounded-full shadow-sm flex items-center justify-center ${isOnline ? 'bg-white' : 'bg-app-ink'}`}
                   />
                 </button>
               </div>
 
               <div className="flex items-center gap-1 pr-1.5">
-                <button onClick={() => setShowEmergencyPopup(true)} className="w-10 h-10 rounded-full flex items-center justify-center text-gray-400 active:scale-90 transition-transform hover:text-white"><AlertTriangle className="w-[20px] h-[20px]" /></button>
-                <button onClick={() => navigate('/food/delivery/help/id-card')} className="w-10 h-10 rounded-full flex items-center justify-center text-gray-400 active:scale-90 transition-transform hover:text-white"><Contact className="w-[20px] h-[20px]" /></button>
-                <button onClick={() => navigate('/food/delivery/notifications')} className="relative w-10 h-10 rounded-full flex items-center justify-center text-gray-400 active:scale-90 transition-transform hover:text-white">
+                <button aria-label="Emergency help" onClick={() => setShowEmergencyPopup(true)} className="w-10 h-10 rounded-full flex items-center justify-center text-white/80 active:scale-90 transition-transform hover:text-white"><AlertTriangle className="w-[20px] h-[20px]" /></button>
+                <button aria-label="ID card" onClick={() => navigate('/food/delivery/help/id-card')} className="w-10 h-10 rounded-full flex items-center justify-center text-white/80 active:scale-90 transition-transform hover:text-white"><Contact className="w-[20px] h-[20px]" /></button>
+                <button aria-label="Notifications" onClick={() => navigate('/food/delivery/notifications')} className="relative w-10 h-10 rounded-full flex items-center justify-center text-white/80 active:scale-90 transition-transform hover:text-white">
                   <Bell className="w-[20px] h-[20px]" />
-                  {notificationUnreadCount > 0 && <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-[#ef4444] border-2 border-[#111]" />}
+                  {notificationUnreadCount > 0 && <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 rounded-full bg-[#ef4444] border-2 border-app-primary-darker" />}
                 </button>
               </div>
             </div>
@@ -748,12 +748,12 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
               >
                 {activeOrder ? (
                   <div className="grid grid-cols-2 gap-3 w-full">
-                    <div className="bg-[#111111]/95 backdrop-blur-md rounded-[24px] p-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col justify-between h-[100px]">
+                    <div className="bg-app-primary-darker/95 backdrop-blur-md rounded-[24px] p-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col justify-between h-[100px]">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full bg-[#f97316]/20 flex items-center justify-center">
                           <Navigation2 className="w-3.5 h-3.5 text-[#f97316] rotate-45" />
                         </div>
-                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{distanceLabel}</span>
+                        <span className="text-[12px] text-white/80 font-bold">{distanceLabel}</span>
                       </div>
                       <div className="flex items-baseline gap-1 mt-auto">
                         <span className="text-3xl font-bold text-white tracking-tight leading-none">
@@ -761,37 +761,37 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                             ? (displayDistanceMeters / 1000).toFixed(1)
                             : '--'}
                         </span>
-                        <span className="text-[13px] text-gray-500 font-medium">km</span>
+                        <span className="text-[13px] text-white/75 font-medium">km</span>
                       </div>
                     </div>
 
-                    <div className="bg-[#111111]/95 backdrop-blur-md rounded-[24px] p-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col justify-between h-[100px]">
+                    <div className="bg-app-primary-darker/95 backdrop-blur-md rounded-[24px] p-4 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] flex flex-col justify-between h-[100px]">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full bg-[#10b981]/20 flex items-center justify-center">
                           <Clock className="w-3.5 h-3.5 text-[#10b981]" />
                         </div>
-                        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Arrival</span>
+                        <span className="text-[12px] text-white/80 font-bold">Arrival</span>
                       </div>
                       <div className="flex items-baseline gap-1 mt-auto">
                         <span className="text-3xl font-bold text-white tracking-tight leading-none">
                           {eta ? String(eta) : '--'}
                         </span>
-                        <span className="text-[13px] text-gray-500 font-medium">min</span>
+                        <span className="text-[13px] text-white/75 font-medium">min</span>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className={`overflow-hidden rounded-[24px] p-4 flex items-center gap-4 transition-all duration-300 ${isOnline ? 'bg-[#111111]/95 border border-white/10' : 'bg-[#111111]/90 border border-white/5'} backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.4)]`}>
+                  <div className={`overflow-hidden rounded-[24px] p-4 flex items-center gap-4 transition-all duration-300 ${isOnline ? 'bg-app-primary-darker/95 border border-white/10' : 'bg-app-primary-darker/90 border border-white/5'} backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.4)]`}>
                     <div className="relative flex items-center justify-center shrink-0">
                       <div className={`w-3.5 h-3.5 rounded-full ${isOnline ? 'bg-[#10b981]' : 'bg-gray-600'}`} />
                       {isOnline && <div className="absolute w-full h-full bg-[#10b981] rounded-full animate-ping opacity-60" />}
                     </div>
 
                     <div className="flex flex-col">
-                      <h3 className={`font-semibold text-[15px] tracking-tight leading-none mb-1.5 ${isOnline ? 'text-white' : 'text-gray-400'}`}>
+                      <h3 className={`font-semibold text-[15px] tracking-tight leading-none mb-1.5 text-white`}>
                         {isOnline ? 'Finding orders near you' : 'You are offline'}
                       </h3>
-                      <p className="text-gray-500 text-[13px] font-medium leading-none">
+                      <p className="text-white/75 text-[13px] font-medium leading-none">
                         {isOnline ? 'Keep the app open to receive requests' : 'Go online to start earning'}
                       </p>
                     </div>
@@ -833,14 +833,14 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                     initial={{ opacity: 0, x: 20, scale: 0.9 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.9 }}
-                    className="bg-[#111111]/90 backdrop-blur-md rounded-full p-1.5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] pointer-events-auto flex items-center gap-2 pr-2"
+                    className="bg-app-primary-darker/90 backdrop-blur-md rounded-full p-1.5 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] pointer-events-auto flex items-center gap-2 pr-2"
                   >
                     <div className="w-9 h-9 bg-orange-500/20 rounded-full flex items-center justify-center animate-pulse border border-orange-500/30 shrink-0">
                       <Play className="w-3.5 h-3.5 text-orange-400 fill-current ml-0.5" />
                     </div>
                     <div className="flex flex-col pr-1">
-                      <span className="text-orange-400 text-[8px] font-black uppercase tracking-widest leading-none mb-0.5">Auto-Nav</span>
-                      <span className="text-white text-[9px] font-bold tracking-wider opacity-80 leading-none">Simulating...</span>
+                      <span className="text-orange-400 text-[12px] font-bold leading-none mb-0.5">Test mode</span>
+                      <span className="text-white text-[12px] font-bold opacity-80 leading-none">Moving on map</span>
                     </div>
                     <button onClick={() => setIsSimMode(false)} className="w-8 h-8 ml-1 bg-white/5 active:bg-white/10 hover:bg-red-500/20 group rounded-full flex items-center justify-center border border-white/10 transition-all active:scale-90 shrink-0">
                       <div className="w-2.5 h-2.5 bg-gray-400 group-hover:bg-red-500 rounded-[2px] transition-colors" />
@@ -850,7 +850,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
               </AnimatePresence>
 
               {/* Zoom Controls */}
-              <div className="flex flex-col bg-[#111111]/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden pointer-events-auto">
+              <div className="flex flex-col bg-app-primary-darker/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 overflow-hidden pointer-events-auto">
                 <button onClick={() => setZoom(z => Math.min(22, z + 1))} className="w-12 h-12 flex items-center justify-center hover:bg-white/10 border-b border-white/10 text-gray-300 active:bg-white/20 transition-colors" aria-label="Zoom in"><Plus className="w-5 h-5 stroke-[2.75]" /></button>
                 <button onClick={() => setZoom(z => Math.max(8, z - 1))} className="w-12 h-12 flex items-center justify-center hover:bg-white/10 text-gray-300 active:bg-white/20 transition-colors" aria-label="Zoom out"><Minus className="w-5 h-5 stroke-[2.75]" /></button>
               </div>
@@ -862,7 +862,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                   setIsSimMode(nextSimState);
 
                   if (nextSimState) {
-                    toast.warning('Simulation Mode Active');
+                    toast.warning('Test mode is on. Your location is simulated.');
                     // Initialize position if null
                     if (!useDeliveryStore.getState().riderLocation && activeOrder) {
                       const target = activeOrder.sellerLocation || activeOrder.customerLocation;
@@ -876,7 +876,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                     }
                   }
                 }}
-                className={`w-12 h-12 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center border transition-all pointer-events-auto active:scale-90 ${isSimMode ? 'bg-orange-500/20 border-orange-500/50 text-orange-400' : 'bg-[#111111]/90 backdrop-blur-md border-white/10 text-emerald-400 hover:bg-white/10'}`}
+                className={`w-12 h-12 rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center border transition-all pointer-events-auto active:scale-90 ${isSimMode ? 'bg-orange-500/20 border-orange-500/50 text-orange-400' : 'bg-app-primary-darker/90 backdrop-blur-md border-white/10 text-emerald-400 hover:bg-white/10'}`}
               >
                 <div className={`w-7 h-7 rounded-full border-[1.5px] flex items-center justify-center ${isSimMode ? 'border-orange-400' : 'border-emerald-400'}`}>
                   <Play className={`w-3.5 h-3.5 fill-current ml-0.5 ${isSimMode ? 'animate-pulse' : ''}`} />
@@ -886,7 +886,8 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
               {/* Free Navigate */}
               <button
                 onClick={() => mapRef.current?.setOptions({ gestureHandling: 'greedy' })}
-                className="w-12 h-12 bg-[#111111]/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center text-blue-400 border border-white/10 active:scale-90 active:bg-white/20 hover:bg-white/10 transition-all pointer-events-auto"
+                aria-label="Move the map freely"
+                className="w-12 h-12 bg-app-primary-darker/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center text-blue-400 border border-white/10 active:scale-90 active:bg-white/20 hover:bg-white/10 transition-all pointer-events-auto"
               >
                 <div className="w-7 h-7 rounded-full border-[1.5px] border-blue-400 flex items-center justify-center"><Navigation2 className="w-3.5 h-3.5" /></div>
               </button>
@@ -894,7 +895,8 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
               {/* Center Map */}
               <button
                 onClick={handleCenterMap}
-                className="w-12 h-12 bg-[#111111]/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center text-gray-300 border border-white/10 active:scale-90 active:bg-white/20 hover:bg-white/10 transition-all pointer-events-auto"
+                aria-label="Show my location"
+                className="w-12 h-12 bg-app-primary-darker/90 backdrop-blur-md rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.5)] flex items-center justify-center text-gray-300 border border-white/10 active:scale-90 active:bg-white/20 hover:bg-white/10 transition-all pointer-events-auto"
               >
                 <Target className="w-6 h-6" />
               </button>
@@ -987,12 +989,12 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                                 <Target className="w-7 h-7 text-emerald-500" />
                               </div>
                               <div className="flex-1 min-w-0 pt-0.5">
-                                <h3 className="text-gray-950 text-xl font-black tracking-tight leading-tight mb-1 truncate">Handover</h3>
-                                <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mb-2.5">Order #{activeOrder?.shortId || activeOrder?.orderId || activeOrder?._id?.slice(-6) || 'N/A'}</p>
+                                <h3 className="text-app-ink text-xl font-app-display font-extrabold tracking-tight leading-tight mb-1 truncate">Deliver order</h3>
+                                <p className="text-app-muted text-[12px] font-bold mb-2.5">Order #{activeOrder?.shortId || activeOrder?.orderId || activeOrder?._id?.slice(-6) || 'N/A'}</p>
                                 <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border shrink-0 ${isWithinRange ? 'bg-emerald-50 border-emerald-100' : 'bg-orange-50 border-orange-100'}`}>
                                   <div className={`w-1.5 h-1.5 rounded-full shrink-0 ${isWithinRange ? 'bg-emerald-500 animate-pulse' : 'bg-orange-500'}`} />
-                                  <span className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap truncate ${isWithinRange ? 'text-emerald-600' : 'text-orange-500'}`}>
-                                    {isWithinRange ? 'Ready to Drop' : `${(displayDistanceMeters != null && displayDistanceMeters !== Infinity ? (displayDistanceMeters / 1000).toFixed(1) : '--')} km • ${eta || '--'} min`}
+                                  <span className={`text-[12px] font-bold whitespace-nowrap truncate ${isWithinRange ? 'text-emerald-600' : 'text-orange-500'}`}>
+                                    {isWithinRange ? 'You have arrived' : `${(displayDistanceMeters != null && displayDistanceMeters !== Infinity ? (displayDistanceMeters / 1000).toFixed(1) : '--')} km • ${eta || '--'} min`}
                                   </span>
                                 </div>
                               </div>
@@ -1015,7 +1017,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                                 return (
                                   <button
                                     onClick={() => openGoogleMapsForAddress(customerAddress)}
-                                    className="w-11 h-11 rounded-2xl bg-gray-950 flex items-center justify-center text-white shadow-xl hover:bg-gray-800 transition-colors active:scale-90 shrink-0"
+                                    className="w-11 h-11 rounded-2xl bg-app-primary-darker flex items-center justify-center text-white shadow-xl hover:bg-app-primary-deep transition-colors active:scale-90 shrink-0"
                                   >
                                     <Navigation className="w-5 h-5" />
                                   </button>
@@ -1037,8 +1039,8 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                                 <Package className="w-5 h-5" />
                               </div>
                               <div className="relative z-10">
-                                <p className="text-[10px] font-black text-orange-600 uppercase tracking-[0.2em] mb-1.5">Delivery Instructions</p>
-                                <p className="text-sm font-bold text-gray-950 leading-relaxed italic">"{deliveryNote}"</p>
+                                <p className="text-[12px] font-bold text-orange-600 mb-1.5">Delivery Instructions</p>
+                                <p className="text-sm font-bold text-app-ink leading-relaxed">"{deliveryNote}"</p>
                               </div>
                             </div>
                             )
@@ -1048,8 +1050,8 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                         <div className="p-8 pt-0 pb-12 bg-white border-t border-gray-50">
                           <div className="pt-6">
                             <ActionSlider
-                              label="Slide to Arrive"
-                              successLabel="Arrived ✓"
+                              label="Slide when you arrive"
+                              successLabel="Arrived"
                               disabled={!isWithinRange}
                               onConfirm={reachDrop}
                               color="bg-emerald-600"
@@ -1063,16 +1065,14 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                            initial={{ y: 50, opacity: 0 }}
                            animate={{ y: 0, opacity: 1 }}
                            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                           className="w-full max-w-[400px] bg-[#111111]/95 backdrop-blur-xl border border-white/10 p-2 rounded-[32px] shadow-[0_24px_50px_rgba(0,0,0,0.8)]"
+                           className="w-full max-w-[400px] bg-app-primary-darker/95 backdrop-blur-xl border border-white/10 px-3 pb-3 pt-4 rounded-[28px] shadow-[0_24px_50px_rgba(0,0,0,0.8)]"
                          >
                             <button 
                               onClick={() => setShowVerification(true)} 
-                              className="w-full bg-gradient-to-br from-emerald-400 to-emerald-600 border border-emerald-400/30 text-white rounded-[26px] py-4 font-black text-[13px] tracking-[0.2em] transform transition-all active:scale-[0.98] flex items-center justify-center gap-3 relative overflow-hidden group shadow-[0_8px_20px_rgba(16,185,129,0.3)]"
+                              className="az-btn az-btn-pop w-full"
                             >
-                              <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-                              <CheckCircle2 className="w-[20px] h-[20px] relative z-10 drop-shadow-md" /> 
-                              <span className="relative z-10 drop-shadow-md">VERIFY & COMPLETE</span>
+                              <CheckCircle2 className="w-[20px] h-[20px] relative z-10" /> 
+                              <span className="relative z-10">Verify and finish</span>
                             </button>
                          </motion.div>
                       </div>
@@ -1116,7 +1116,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
             >
               <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-xl">{opt.icon}</div>
               <div>
-                <h4 className="font-bold text-gray-900">{opt.title}</h4>
+                <h4 className="font-app-display font-extrabold text-app-ink">{opt.title}</h4>
                 <p className="text-xs text-gray-500 font-medium">{opt.subtitle}</p>
               </div>
             </button>
@@ -1133,14 +1133,14 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
         >
            <button 
              onClick={() => setIsModalMinimized(false)}
-             className="w-full bg-[#111111]/95 text-white rounded-[24px] p-4 flex items-center justify-between shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-md border border-white/10 active:scale-[0.98] transition-transform"
+             className="w-full bg-app-primary-darker/95 text-white rounded-[24px] p-4 flex items-center justify-between shadow-[0_16px_40px_rgba(0,0,0,0.6)] backdrop-blur-md border border-white/10 active:scale-[0.98] transition-transform"
            >
               <div className="flex flex-col items-start">
                  <div className="flex items-center gap-2 mb-1">
                    <div className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                   <span className="text-[10px] font-black uppercase tracking-widest text-orange-400 leading-none">Action Pending</span>
+                   <span className="text-[12px] font-bold text-orange-400 leading-none">Delivery in progress</span>
                  </div>
-                 <span className="text-sm font-bold tracking-wide text-white leading-none mt-1">Open Delivery Panel</span>
+                 <span className="text-sm font-bold tracking-wide text-white leading-none mt-1">Open delivery details</span>
               </div>
               <div className="w-10 h-10 bg-white/10 rounded-full text-white flex items-center justify-center border border-white/10 shrink-0 shadow-inner">
                  <Plus className="w-5 h-5" />
@@ -1151,10 +1151,10 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
 
       {/* ─── 3. BOTTOM NAV (Ultra Premium Minimalist Island) ─── */}
       <div className="absolute bottom-0 left-0 right-0 w-full pb-8 pt-2 flex justify-center z-[200] bg-transparent pointer-events-none">
-        <div className="bg-[#111111]/95 backdrop-blur-md border border-white/10 rounded-full p-1.5 flex items-center shadow-[0_20px_40px_rgba(0,0,0,0.6)] pointer-events-auto">
+        <div className="bg-app-primary-darker/95 backdrop-blur-md border border-white/10 rounded-full p-1.5 flex items-center shadow-[0_20px_40px_rgba(0,0,0,0.6)] pointer-events-auto">
           {[
-            { id: 'feed', icon: LayoutGrid, label: 'Feed' },
-            { id: 'pocket', icon: Wallet, label: 'Pocket' },
+            { id: 'feed', icon: LayoutGrid, label: 'Home' },
+            { id: 'pocket', icon: Wallet, label: 'Earnings' },
             { id: 'history', icon: History, label: 'History' },
             { id: 'profile', icon: UserIcon, label: 'Profile' }
           ].map((item) => {
@@ -1164,11 +1164,13 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
               <button
                 key={item.id}
                 onClick={() => navigate(`/food/delivery/${item.id}`)}
-                className={`relative flex items-center justify-center h-12 transition-all duration-500 ease-out rounded-full ${isActive ? 'bg-[#222222] px-5 shadow-inner border border-white/5' : 'w-12 px-0 text-gray-500 hover:text-gray-300'}`}
+                aria-label={item.label}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative flex items-center justify-center h-12 transition-all duration-500 ease-out rounded-full ${isActive ? 'bg-white/15 px-5 shadow-inner border border-white/5' : 'w-12 px-0 text-white/75 hover:text-white'}`}
               >
                 <Icon
                   className="w-5 h-5 shrink-0 transition-all duration-500"
-                  style={isActive ? { color: "var(--module-theme-color, #00B761)" } : undefined}
+                  style={isActive ? { color: "var(--app-pop)" } : undefined}
                 />
                 <AnimatePresence>
                   {isActive && (
@@ -1180,7 +1182,7 @@ export default function DeliveryHomeV2({ tab = 'feed' }) {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden whitespace-nowrap flex items-center"
                     >
-                      <span className="ml-2 text-[11px] font-black uppercase tracking-wider text-white">
+                      <span className="ml-2 text-[13px] font-bold text-white">
                         {item.label}
                       </span>
                     </motion.div>

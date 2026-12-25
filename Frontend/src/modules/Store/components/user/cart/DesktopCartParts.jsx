@@ -13,11 +13,11 @@ const money = (n) => `₹${Math.round(Number(n) || 0).toLocaleString("en-IN")}`
 /** Shop / Quick switch in sand and brown, sized for the desktop heading. */
 export const desktopCartSwitchClass = [
   "w-[360px]",
-  "[&_[role=tablist]]:bg-app-sand",
-  "[&_[aria-selected=true]]:bg-app-brown",
-  "[&_[aria-selected=false]]:text-app-brown",
+  "[&_[role=tablist]]:bg-app-mist",
+  "[&_[aria-selected=true]]:bg-app-primary",
+  "[&_[aria-selected=false]]:text-app-primary",
   "[&_[aria-selected=false]>span]:bg-white",
-  "[&_[aria-selected=false]>span]:text-app-brown",
+  "[&_[aria-selected=false]>span]:text-app-primary",
   "[&>p]:text-app-muted",
 ].join(" ")
 
@@ -26,7 +26,7 @@ export function DesktopCartHeading({ count }) {
   return (
     <div className="flex items-end justify-between gap-6 border-b border-app-line pb-4 dark:border-gray-800">
       <div className="min-w-0">
-        <h1 className="font-app-display text-[34px] font-bold leading-none text-app-brown-deep dark:text-white">
+        <h1 className="font-app-display text-[34px] font-bold leading-none text-app-primary-deep dark:text-white">
           Shopping Cart
         </h1>
         <p className="mt-1.5 text-[13px] text-app-muted">
@@ -60,7 +60,7 @@ export function DesktopPlaceOrderCard({ total, savings = 0, label, onClick, disa
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className="mt-3 flex h-12 w-full items-center justify-center gap-1 rounded-[12px] bg-app-brown px-6 text-[15px] font-bold text-white transition-colors hover:bg-app-brown-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown disabled:cursor-not-allowed disabled:bg-[#BDB5AE]"
+        className="mt-3 flex h-12 w-full items-center justify-center gap-1 rounded-[12px] bg-app-primary px-6 text-[15px] font-bold text-white transition-colors hover:bg-app-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary disabled:cursor-not-allowed disabled:bg-[#A3BFBD]"
       >
         {busy ? <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" /> : null}
         <span>{label}</span>

@@ -82,7 +82,7 @@ export default function About() {
 
   if (loading) {
     return (
-      <AnimatedPage className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-[#0a0a0a] dark:to-[#1a1a1a] lg:bg-none lg:bg-app-cream lg:font-app">
+      <AnimatedPage className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-[#0a0a0a] dark:to-[#1a1a1a] lg:bg-none lg:bg-app-page lg:font-app">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8 py-6 md:py-8 flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <Loader2 className="h-8 w-8 animate-spin text-gray-600 dark:text-gray-400 mx-auto mb-4" />
@@ -94,7 +94,7 @@ export default function About() {
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-[#0a0a0a] dark:to-[#1a1a1a] lg:bg-none lg:bg-app-cream lg:font-app">
+    <AnimatedPage className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-[#0a0a0a] dark:to-[#1a1a1a] lg:bg-none lg:bg-app-page lg:font-app">
       <div className="max-w-4xl mx-auto px-4 md:px-6 lg:max-w-3xl lg:px-8 py-6 md:py-8 lg:py-10">
         {/* Header */}
         <div className="flex items-center gap-3 md:gap-4 mb-6 md:mb-8">
@@ -113,7 +113,7 @@ export default function About() {
           transition={{ duration: 0.5 }}
         >
           <Card className="bg-white dark:bg-[#1a1a1a] rounded-2xl shadow-lg border-0 dark:border-gray-800 mb-6 overflow-hidden">
-            <div className="bg-gradient-to-br from-orange-50 to-amber-50 dark:from-orange-900/20 dark:to-amber-900/20 p-8 md:p-10 text-center">
+            <div className="bg-gradient-to-br from-app-mist to-app-tint dark:from-orange-900/20 dark:to-orange-900/20 p-8 md:p-10 text-center">
               <motion.div
                 initial={{ scale: 0.8, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
@@ -232,7 +232,7 @@ export default function About() {
                     <FileText className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-[#F97316] transition-colors">
+                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-app-teal transition-colors">
                       Terms and Conditions
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-500">
@@ -250,7 +250,7 @@ export default function About() {
                     <Lock className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-[#F97316] transition-colors">
+                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-app-teal transition-colors">
                       Privacy Policy
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-500">
@@ -268,7 +268,7 @@ export default function About() {
                     <Receipt className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-[#F97316] transition-colors">
+                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-app-teal transition-colors">
                       Refund Policy
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-500">
@@ -286,7 +286,7 @@ export default function About() {
                     <Truck className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-[#F97316] transition-colors">
+                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-app-teal transition-colors">
                       Shipping Policy
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-500">
@@ -304,7 +304,7 @@ export default function About() {
                     <XCircle className="h-5 w-5 text-gray-600 dark:text-gray-400" />
                   </div>
                   <div className="flex-1">
-                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-[#F97316] transition-colors">
+                    <div className="text-base font-medium text-gray-900 dark:text-white group-hover:text-wh-brand-ink dark:group-hover:text-app-teal transition-colors">
                       Cancellation Policy
                     </div>
                     <div className="text-sm text-gray-500 dark:text-gray-500">

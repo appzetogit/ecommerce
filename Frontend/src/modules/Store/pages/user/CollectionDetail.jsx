@@ -57,7 +57,7 @@ export default function CollectionDetail() {
 
   if (collection.items.length === 0) {
     return (
-      <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 p-4">
+      <AnimatedPage className="min-h-screen bg-app-page p-4">
         <div className="max-w-4xl mx-auto space-y-6">
           <ScrollReveal>
             <div className="flex items-center gap-3 sm:gap-4">
@@ -77,7 +77,7 @@ export default function CollectionDetail() {
               <Heart className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground text-lg mb-4">This collection is empty</p>
               <Link to="/user">
-                <Button className="bg-gradient-to-r bg-wh-brand hover:opacity-90 text-wh-text">
+                <Button className="bg-app-primary hover:bg-app-primary-deep text-white">
                   Explore Sellers
                 </Button>
               </Link>
@@ -89,7 +89,7 @@ export default function CollectionDetail() {
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 p-4">
+    <AnimatedPage className="min-h-screen bg-app-page p-4">
       <div className="max-w-6xl mx-auto space-y-6">
         <ScrollReveal>
           <div className="flex items-center justify-between mb-4">
@@ -142,17 +142,27 @@ export default function CollectionDetail() {
                   <CardContent className="p-4">
                     <div className="flex items-start justify-between mb-2">
                       <h3 className="text-lg font-bold line-clamp-1 flex-1">{seller.name}</h3>
-                      <div className="flex items-center gap-1 bg-green-600 text-white px-2 py-1 rounded-lg ml-2">
-                        <Star className="h-3 w-3 fill-white" />
-                        <span className="text-sm font-bold">{seller.rating || "4.5"}</span>
-                      </div>
+                      {Number(seller.rating) > 0 ? (
+                        <div className="flex items-center gap-1 bg-app-ok text-white px-2 py-1 rounded-lg ml-2">
+                          <Star className="h-3 w-3 fill-white" />
+                          <span className="text-sm font-bold">{seller.rating}</span>
+                        </div>
+                      ) : null}
                     </div>
                     <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                      <Clock className="h-4 w-4" />
-                      <span>{seller.deliveryTime || "25-30 mins"}</span>
-                      <span>�</span>
-                      <MapPin className="h-4 w-4" />
-                      <span>{seller.distance || "2.5 km"}</span>
+                      {seller.deliveryTime ? (
+                        <>
+                          <Clock className="h-4 w-4" />
+                          <span>{seller.deliveryTime}</span>
+                        </>
+                      ) : null}
+                      {seller.deliveryTime && seller.distance ? <span aria-hidden="true">·</span> : null}
+                      {seller.distance ? (
+                        <>
+                          <MapPin className="h-4 w-4" />
+                          <span>{seller.distance}</span>
+                        </>
+                      ) : null}
                     </div>
                   </CardContent>
                 </Card>

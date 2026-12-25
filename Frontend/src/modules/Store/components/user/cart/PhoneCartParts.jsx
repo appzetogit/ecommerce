@@ -65,7 +65,7 @@ export function StepHeader({ title, step, onBack, onShare, children }) {
           </button>
         ) : null}
         {step ? (
-          <span className="rounded-full border border-app-brown/30 bg-app-tint px-3 py-[5px] text-[9.5px] font-semibold text-app-brown">
+          <span className="rounded-full border border-app-primary/30 bg-app-tint px-3 py-[5px] text-[9.5px] font-semibold text-app-primary">
             {step}
           </span>
         ) : null}
@@ -78,11 +78,11 @@ export function StepHeader({ title, step, onBack, onShare, children }) {
 /** Shop / Quick cart switch, in sand and brown. Wraps the shared CartSwitch. */
 export const phoneCartSwitchClass = [
   "px-3.5 pb-3",
-  "[&_[role=tablist]]:bg-app-sand",
-  "[&_[aria-selected=true]]:bg-app-brown",
-  "[&_[aria-selected=false]]:text-app-brown",
+  "[&_[role=tablist]]:bg-app-mist",
+  "[&_[aria-selected=true]]:bg-app-primary",
+  "[&_[aria-selected=false]]:text-app-primary",
   "[&_[aria-selected=false]>span]:bg-white",
-  "[&_[aria-selected=false]>span]:text-app-brown",
+  "[&_[aria-selected=false]>span]:text-app-primary",
   "[&>p]:text-app-muted",
 ].join(" ")
 
@@ -90,7 +90,7 @@ export const phoneCartSwitchClass = [
 export function DeliveryStrip({ text, onChange, warning, className = "" }) {
   return (
     <PhoneCard className={`flex items-center gap-2.5 px-3.5 py-2.5 font-app ${className}`}>
-      <MapPin className="h-5 w-5 shrink-0 fill-app-brown text-white" aria-hidden="true" />
+      <MapPin className="h-5 w-5 shrink-0 fill-app-primary text-white" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         {warning ? (
           <span className="mb-1 inline-block rounded-xl bg-[#FDE4E4] px-2 py-[3px] text-[10px] font-medium text-[#D32F2F]">
@@ -103,7 +103,7 @@ export function DeliveryStrip({ text, onChange, warning, className = "" }) {
       <button
         type="button"
         onClick={onChange}
-        className="flex shrink-0 items-center gap-0.5 rounded-lg border-[1.2px] border-app-brown px-3 py-[5px] text-[12px] font-bold text-app-brown"
+        className="flex shrink-0 items-center gap-0.5 rounded-lg border-[1.2px] border-app-primary px-3 py-[5px] text-[12px] font-bold text-app-primary"
       >
         Change
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function DeliveryStrip({ text, onChange, warning, className = "" }) {
 export function SellerHeader({ name, itemCount, eta }) {
   return (
     <div className="flex items-center gap-2.5 border-b border-[#EEEEEE] px-3 py-2.5 dark:border-gray-800">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F7F1EC] text-app-brown">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF9F8] text-app-primary">
         <Store className="h-4 w-4" aria-hidden="true" />
       </span>
       <p className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-app-ink dark:text-white">
@@ -146,7 +146,7 @@ export function InfoChip({ children }) {
 }
 
 const lineActionDesktop =
-  "rounded py-1 text-[12.5px] font-semibold text-app-brown hover:underline focus-visible:outline-2 focus-visible:outline-app-brown dark:text-gray-200"
+  "rounded py-1 text-[12.5px] font-semibold text-app-primary hover:underline focus-visible:outline-2 focus-visible:outline-app-primary dark:text-gray-200"
 
 /** One cart line: photo, name, price with discount, chips, stepper and actions. */
 export function CartLineTile({
@@ -192,7 +192,7 @@ export function CartLineTile({
           )}
         </Link>
         <div className="min-w-0 flex-1">
-          <Link to={href} className={big("line-clamp-2 text-[13px] font-semibold leading-[1.25] text-app-ink dark:text-white", "line-clamp-2 text-[15px] font-semibold leading-[1.3] text-app-ink hover:text-app-brown dark:text-white")}>
+          <Link to={href} className={big("line-clamp-2 text-[13px] font-semibold leading-[1.25] text-app-ink dark:text-white", "line-clamp-2 text-[15px] font-semibold leading-[1.3] text-app-ink hover:text-app-primary dark:text-white")}>
             {name}
           </Link>
           <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
@@ -206,21 +206,21 @@ export function CartLineTile({
           </div>
           <div className={big("mt-1.5 flex flex-wrap items-center gap-1.5", "mt-2.5 flex flex-wrap items-center gap-2.5")}>
             {variantLabel ? <InfoChip>{variantLabel}</InfoChip> : null}
-            <div className="flex h-7 items-center rounded-md border border-app-brown bg-white dark:bg-[#1a1a1a]">
+            <div className="flex h-7 items-center rounded-md border border-app-primary bg-white dark:bg-[#1a1a1a]">
               <button
                 type="button"
                 aria-label={`Decrease quantity of ${name}`}
                 onClick={onDecrease}
-                className="flex h-full w-7 items-center justify-center text-app-brown"
+                className="flex h-full w-7 items-center justify-center text-app-primary"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
-              <span className="min-w-[22px] text-center text-[12px] font-bold tabular-nums text-app-brown">{quantity}</span>
+              <span className="min-w-[22px] text-center text-[12px] font-bold tabular-nums text-app-primary">{quantity}</span>
               <button
                 type="button"
                 aria-label={`Increase quantity of ${name}`}
                 onClick={onIncrease}
-                className="flex h-full w-7 items-center justify-center text-app-brown"
+                className="flex h-full w-7 items-center justify-center text-app-primary"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -274,12 +274,12 @@ export function CouponRow({ appliedCode, savedText, subText, onOpen, onRemove, c
   }
   return (
     <PhoneCard as="button" type="button" onClick={onOpen} className={`flex w-full items-center gap-3 px-3.5 py-3 text-left font-app ${className}`}>
-      <Tag className="h-5 w-5 shrink-0 text-app-brown" aria-hidden="true" />
+      <Tag className="h-5 w-5 shrink-0 text-app-primary" aria-hidden="true" />
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] font-bold text-app-ink dark:text-white">Apply a coupon</span>
         <span className="block truncate text-[11px] text-app-muted">{subText || "Get extra savings on your order"}</span>
       </span>
-      <span className="flex shrink-0 items-center text-[12px] font-bold text-app-brown">
+      <span className="flex shrink-0 items-center text-[12px] font-bold text-app-primary">
         View offers
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
@@ -330,11 +330,11 @@ function RadioDot({ on }) {
   return (
     <span
       className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${
-        on ? "border-app-brown" : "border-[#C9C9C9] dark:border-gray-600"
+        on ? "border-app-primary" : "border-[#C9C9C9] dark:border-gray-600"
       }`}
       aria-hidden="true"
     >
-      {on ? <span className="h-2 w-2 rounded-full bg-app-brown" /> : null}
+      {on ? <span className="h-2 w-2 rounded-full bg-app-primary" /> : null}
     </span>
   )
 }
@@ -342,7 +342,7 @@ function RadioDot({ on }) {
 const pickRowClass = (on) =>
   `flex w-full items-start gap-3 px-3.5 py-2.5 text-left transition-colors disabled:cursor-wait ${
     on
-      ? "bg-app-tint shadow-[inset_3px_0_0_var(--color-app-brown)] dark:bg-white/5"
+      ? "bg-app-tint shadow-[inset_3px_0_0_var(--color-app-primary)] dark:bg-white/5"
       : "hover:bg-app-alt/60 dark:hover:bg-white/5"
   }`
 
@@ -366,7 +366,7 @@ export function AddressPickerCard({
   return (
     <PhoneCard className={`overflow-hidden font-app lg:rounded-[18px] lg:border-app-line ${className}`}>
       <div className="flex items-center gap-2 border-b border-[#EEEEEE] px-3.5 py-2.5 dark:border-gray-800">
-        <MapPin className="h-[18px] w-[18px] shrink-0 fill-app-brown text-white" aria-hidden="true" />
+        <MapPin className="h-[18px] w-[18px] shrink-0 fill-app-primary text-white" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <p className="text-[14px] font-bold text-app-ink dark:text-white">Delivery address</p>
           <p className="text-[11px] text-app-muted">
@@ -376,7 +376,7 @@ export function AddressPickerCard({
         <button
           type="button"
           onClick={onAdd}
-          className="flex shrink-0 items-center gap-0.5 rounded-lg border-[1.2px] border-app-brown px-2.5 py-[5px] text-[12px] font-bold text-app-brown"
+          className="flex shrink-0 items-center gap-0.5 rounded-lg border-[1.2px] border-app-primary px-2.5 py-[5px] text-[12px] font-bold text-app-primary"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           Add new
@@ -401,10 +401,10 @@ export function AddressPickerCard({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-1.5">
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-app-brown" aria-hidden="true" />
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-app-primary" aria-hidden="true" />
                   <span className="text-[13px] font-bold text-app-ink dark:text-white">{address.label}</span>
                   {on ? (
-                    <span className="rounded-full bg-app-brown px-1.5 py-px text-[8.5px] font-bold uppercase tracking-wider text-white">
+                    <span className="rounded-full bg-app-primary px-1.5 py-px text-[8.5px] font-bold uppercase tracking-wider text-white">
                       Delivering here
                     </span>
                   ) : null}
@@ -444,11 +444,11 @@ export function AddressPickerCard({
           <span className="min-w-0 flex-1">
             <span className="flex items-center gap-1.5">
               {locating ? (
-                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-app-brown" aria-hidden="true" />
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-app-primary" aria-hidden="true" />
               ) : (
-                <LocateFixed className="h-3.5 w-3.5 shrink-0 text-app-brown" aria-hidden="true" />
+                <LocateFixed className="h-3.5 w-3.5 shrink-0 text-app-primary" aria-hidden="true" />
               )}
-              <span className="text-[13px] font-bold text-app-brown">
+              <span className="text-[13px] font-bold text-app-primary">
                 {locating ? "Finding your location..." : "Use current location"}
               </span>
             </span>
@@ -463,10 +463,10 @@ export function AddressPickerCard({
 }
 
 const PAY_ICON_TINT = {
-  cash: "bg-[#FDF1E4] text-[#B86A1E]",
-  paylater: "bg-[#F3E9DF] text-[#7A4A24]",
+  cash: "bg-[#DDF3F1] text-app-primary",
+  paylater: "bg-[#DDF3F1] text-app-primary-deep",
   razorpay: "bg-[#E8F5E9] text-[#2E7D32]",
-  wallet: "bg-app-tint text-app-brown",
+  wallet: "bg-app-tint text-app-primary",
 }
 
 /**
@@ -497,12 +497,12 @@ export function PaymentMethodCard({ options, selected, onSelect, amount, classNa
               onClick={() => onSelect(option)}
               className={`block w-full rounded-xl px-3 py-2.5 text-left transition-colors ${
                 on
-                  ? "border-[1.5px] border-app-brown bg-app-tint dark:bg-white/5"
-                  : "border border-[#E0E0E0] bg-white hover:border-app-brown/40 dark:border-gray-700 dark:bg-[#1a1a1a]"
+                  ? "border-[1.5px] border-app-primary bg-app-tint dark:bg-white/5"
+                  : "border border-[#E0E0E0] bg-white hover:border-app-primary/40 dark:border-gray-700 dark:bg-[#1a1a1a]"
               } ${option.disabled ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <span className="flex items-center gap-3">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${PAY_ICON_TINT[option.id] || "bg-app-alt text-app-brown"}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${PAY_ICON_TINT[option.id] || "bg-app-alt text-app-primary"}`}>
                   {option.icon}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -540,7 +540,7 @@ export function PaymentMethodCard({ options, selected, onSelect, amount, classNa
                 </span>
               ) : null}
               {on && option.note ? (
-                <span className="mt-2 block rounded-lg bg-white/80 px-2.5 py-1.5 text-[10.5px] leading-snug text-[#5A4636] dark:bg-black/20 dark:text-gray-300">
+                <span className="mt-2 block rounded-lg bg-white/80 px-2.5 py-1.5 text-[10.5px] leading-snug text-app-muted dark:bg-black/20 dark:text-gray-300">
                   {option.note}
                 </span>
               ) : null}
@@ -571,7 +571,7 @@ export function StepBottomBar({ total, savings = 0, onViewPrice, label, showChev
             <button
               type="button"
               onClick={onViewPrice}
-              className="mt-0.5 flex items-center gap-0.5 text-[10px] font-bold text-app-brown"
+              className="mt-0.5 flex items-center gap-0.5 text-[10px] font-bold text-app-primary"
             >
               VIEW PRICE DETAILS
               <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -582,7 +582,7 @@ export function StepBottomBar({ total, savings = 0, onViewPrice, label, showChev
           type="button"
           onClick={onClick}
           disabled={disabled}
-          className="flex h-[42px] shrink-0 items-center justify-center gap-1 rounded-[10px] bg-app-brown px-6 text-[14px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:bg-[#BDB5AE]"
+          className="flex h-[42px] shrink-0 items-center justify-center gap-1 rounded-[10px] bg-app-primary px-6 text-[14px] font-bold text-white transition-colors disabled:cursor-not-allowed disabled:bg-[#A3BFBD]"
         >
           {busy ? <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" /> : null}
           <span>{label}</span>

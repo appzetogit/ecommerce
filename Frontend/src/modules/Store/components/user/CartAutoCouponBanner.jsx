@@ -15,7 +15,7 @@ function fireCartOfferConfetti() {
         gravity: 0.95,
         ticks: 85,
         origin: { x, y: 0.22 },
-        colors: ["#FD920B", "#FFD814", "#22c55e", "#ffffff"],
+        colors: ["#00A6A6", "#FFF200", "#22c55e", "#ffffff"],
         disableForReducedMotion: true,
       })
     burst(0.35)
@@ -75,11 +75,11 @@ export default function CartAutoCouponBanner({ appliedCoupon, savings = 0 }) {
           transition={{ type: "spring", stiffness: 400, damping: 30 }}
           className="px-4 md:px-6 pt-3 pb-1"
         >
-          <div className="relative overflow-hidden rounded-2xl border border-wh-brand/15 bg-white dark:bg-[#1a1a1a] shadow-[0_6px_24px_rgba(253,146,11,0.1)]">
+          <div className="relative overflow-hidden rounded-2xl border border-wh-brand/15 bg-white dark:bg-[#1a1a1a] shadow-[0_6px_24px_rgba(0,166,166,0.1)]">
             <div className="absolute inset-0 bg-gradient-to-br from-wh-brand-50 to-white dark:from-wh-brand/8 dark:to-[#1a1a1a]" />
             <div className="relative px-3.5 py-3 sm:px-4 sm:py-3.5">
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-wh-brand text-wh-text shadow-[0_6px_16px_rgba(253,146,11,0.28)]">
+                <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-wh-brand text-white shadow-[0_6px_16px_rgba(0,166,166,0.28)]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <div className="min-w-0 flex-1">

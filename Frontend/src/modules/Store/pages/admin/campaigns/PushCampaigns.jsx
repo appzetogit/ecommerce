@@ -253,7 +253,7 @@ function Builder({ open, onClose, editing, zones, onSaved }) {
                   return (
                     <button key={id} type="button"
                       onClick={() => set("audience.zoneIds", on ? a.zoneIds.filter((x) => x !== id) : [...a.zoneIds, id])}
-                      className={`rounded-full border px-3 py-1 text-sm ${on ? "bg-slate-900 text-white border-slate-900" : "border-slate-300 text-slate-700"}`}>
+                      className={`rounded-full border px-3 py-1 text-sm ${on ? "bg-app-primary text-white border-app-primary" : "border-slate-300 text-slate-700"}`}>
                       {z.name || z.zoneName || id}
                     </button>
                   )
@@ -312,7 +312,7 @@ function Builder({ open, onClose, editing, zones, onSaved }) {
             <div className="flex flex-wrap gap-2">
               {[["now", "Send now"], ["once", "At a time"], ["recurring", "Recurring"]].map(([v, l]) => (
                 <button key={v} type="button" onClick={() => set("schedule.type", v)}
-                  className={`rounded-lg border px-3 py-1.5 text-sm ${s.type === v ? "bg-slate-900 text-white border-slate-900" : "border-slate-300 text-slate-700"}`}>
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${s.type === v ? "bg-app-primary text-white border-app-primary" : "border-slate-300 text-slate-700"}`}>
                   {l}
                 </button>
               ))}
@@ -339,7 +339,7 @@ function Builder({ open, onClose, editing, zones, onSaved }) {
                       return (
                         <button key={d} type="button"
                           onClick={() => set("schedule.daysOfWeek", on ? s.daysOfWeek.filter((x) => x !== i) : [...s.daysOfWeek, i].sort())}
-                          className={`rounded-full border px-3 py-1 text-sm ${on ? "bg-slate-900 text-white border-slate-900" : "border-slate-300 text-slate-700"}`}>
+                          className={`rounded-full border px-3 py-1 text-sm ${on ? "bg-app-primary text-white border-app-primary" : "border-slate-300 text-slate-700"}`}>
                           {d}
                         </button>
                       )
@@ -367,7 +367,7 @@ function Builder({ open, onClose, editing, zones, onSaved }) {
                 Save draft
               </button>
             )}
-            <button type="button" disabled={saving} onClick={() => save(false)} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 inline-flex items-center gap-2">
+            <button type="button" disabled={saving} onClick={() => save(false)} className="rounded-lg bg-app-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 inline-flex items-center gap-2">
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? "Save" : s.type === "now" ? "Send" : "Schedule"}
             </button>
@@ -502,7 +502,7 @@ function SettingsDialog({ open, onClose }) {
               </section>
             )}
             <div className="flex justify-end">
-              <button type="button" disabled={saving} onClick={save} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 inline-flex items-center gap-2">
+              <button type="button" disabled={saving} onClick={save} className="rounded-lg bg-app-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 inline-flex items-center gap-2">
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />} Save
               </button>
             </div>
@@ -597,7 +597,7 @@ export default function PushCampaigns() {
             <button type="button" onClick={load} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 inline-flex items-center gap-2">
               <RefreshCw className="h-4 w-4" /> Refresh
             </button>
-            <button type="button" onClick={() => { setEditing(null); setBuilderOpen(true) }} className="rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white inline-flex items-center gap-2">
+            <button type="button" onClick={() => { setEditing(null); setBuilderOpen(true) }} className="rounded-lg bg-app-primary px-3 py-2 text-sm font-semibold text-white inline-flex items-center gap-2">
               <Plus className="h-4 w-4" /> New campaign
             </button>
           </div>
@@ -606,7 +606,7 @@ export default function PushCampaigns() {
         <div className="mt-5 flex flex-wrap gap-2">
           {["all", "scheduled", "sending", "completed", "paused", "draft", "cancelled"].map((s) => (
             <button key={s} type="button" onClick={() => setStatus(s)}
-              className={`rounded-full border px-3 py-1 text-sm capitalize ${status === s ? "bg-slate-900 text-white border-slate-900" : "border-slate-300 text-slate-700"}`}>
+              className={`rounded-full border px-3 py-1 text-sm capitalize ${status === s ? "bg-app-primary text-white border-app-primary" : "border-slate-300 text-slate-700"}`}>
               {s}
             </button>
           ))}

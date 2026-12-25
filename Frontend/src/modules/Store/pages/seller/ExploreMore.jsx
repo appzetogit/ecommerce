@@ -764,7 +764,7 @@ export default function ExploreMore() {
                     navigate(item.route)
                   }
                 }}
-                className="group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgb(0,0,0,0.02)] ring-1 ring-black/[0.04] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(253,146,11,0.06)] hover:ring-wh-brand/10 hover:bg-wh-brand-600/[0.02] min-h-[105px] md:min-h-[120px] md:rounded-2xl md:p-5 md:shadow-sm md:ring-slate-200/80 md:hover:shadow-md"
+                className="group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-[20px] bg-white p-4 shadow-[0_2px_10px_rgb(0,0,0,0.02)] ring-1 ring-black/[0.04] transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,115,115,0.06)] hover:ring-wh-brand/10 hover:bg-wh-brand-600/[0.02] min-h-[105px] md:min-h-[120px] md:rounded-2xl md:p-5 md:shadow-sm md:ring-slate-200/80 md:hover:shadow-md"
               >
                 <div className="relative flex items-center justify-center h-11 w-11 rounded-full bg-gray-50 transition-colors group-hover:bg-wh-brand/10 md:h-12 md:w-12">
                   {item.customIcon ? (

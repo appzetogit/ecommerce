@@ -9,7 +9,6 @@ import {
   getModulePowerScanning,
 } from "@store/utils/businessSettings"
 import { useCompanyName } from "@store/hooks/useCompanyName"
-import { Button } from "@store/components/ui/button"
 import { Input } from "@store/components/ui/input"
 import { Label } from "@store/components/ui/label"
 import AdminAuthHero from "@store/components/admin/auth/AdminAuthHero"
@@ -20,14 +19,12 @@ const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
 
-// Fresh-green rather than the food-delivery pink: this is a grocery
-// marketplace, and the accent carries that everywhere it is used. Still only a
-// default — business settings override it per tenant.
-const THEME = "#16A34A"
-const THEME_RGB = "22,163,74"
-const BRAND = "#FD920B"
-const BRAND_INK = "#B45309"
-// Brand orange fails contrast as text on light surfaces; use the ink shade there.
+// The brand teal until business settings load; an admin's own colour replaces it.
+const THEME = "#00A6A6"
+const THEME_RGB = "0,166,166"
+const BRAND = "#00A6A6"
+const BRAND_INK = "#007373"
+// The logo's teal fails contrast as text on light surfaces; use the ink shade there.
 const inkFor = (c) => (String(c).toUpperCase() === BRAND ? BRAND_INK : c)
 
 export default function AdminLogin() {
@@ -151,20 +148,16 @@ export default function AdminLogin() {
     <div className="flex h-[100dvh] overflow-hidden bg-white">
       {/* Left — hero */}
       <div className="hidden h-full lg:block lg:w-1/2">
-        <AdminAuthHero themeColor={themeColor} logoUrl={logoUrl} />
+        <AdminAuthHero />
       </div>
 
       {/* Right — form */}
-      <div className="flex h-full w-full flex-col bg-[#F0F2F5] lg:w-1/2">
+      <div className="flex h-full w-full flex-col bg-app-page lg:w-1/2">
         {/* Mobile brand strip */}
         <div
           className="relative shrink-0 overflow-hidden px-6 py-5 lg:hidden"
-          style={{ backgroundColor: "#141018" }}
+          style={{ backgroundColor: "#032A27" }}
         >
-          <div
-            className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full blur-2xl"
-            style={{ backgroundColor: `${themeColor}35` }}
-          />
           <div className="relative flex items-center gap-2.5">
             <div
               className="flex h-8 w-8 items-center justify-center rounded-lg"
@@ -186,11 +179,11 @@ export default function AdminLogin() {
             {/* Header */}
             <div className="mb-7 text-center lg:text-left">
               <div className="mb-5 flex justify-center lg:justify-start">
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+                <div className="flex h-[72px] items-center lg:hidden">
                   <img
                     src={logoUrl}
                     alt={`${companyName} logo`}
-                    className="h-full w-full scale-[1.65] object-contain"
+                    className="h-full w-auto max-w-[220px] object-contain"
                     loading="lazy"
                     onError={(e) => {
                       if (e.target.src !== brandMark) {
@@ -209,7 +202,7 @@ export default function AdminLogin() {
             </div>
 
             {/* Form card */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)] sm:p-7">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6  sm:p-7">
               <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                 {successMessage && (
                   <div
@@ -246,7 +239,7 @@ export default function AdminLogin() {
                     disabled={isLoading}
                     autoComplete="off"
                     required
-                    className="h-12 rounded-xl border border-gray-200 bg-white text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30"
+                    className="h-12 rounded-xl border border-gray-200 bg-white text-gray-900 transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30"
                   />
                 </div>
 
@@ -264,7 +257,7 @@ export default function AdminLogin() {
                       disabled={isLoading}
                       autoComplete="new-password"
                       required
-                      className="h-12 rounded-xl border border-gray-200 bg-white pr-12 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30 [&::-ms-reveal]:hidden [&::-webkit-password-reveal-button]:hidden"
+                      className="h-12 rounded-xl border border-gray-200 bg-white pr-12 text-gray-900 transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30 [&::-ms-reveal]:hidden [&::-webkit-password-reveal-button]:hidden"
                     />
                     <button
                       type="button"
@@ -287,20 +280,14 @@ export default function AdminLogin() {
                     type="button"
                     onClick={() => navigate("/admin/forgot-password")}
                     className="cursor-pointer text-sm font-medium transition-colors hover:underline focus-visible:outline-none"
-                    style={{ color: inkFor(themeColor) }}
+                    style={{ color: "var(--app-primary)" }}
                     disabled={isLoading}
                   >
                     Forgot password?
                   </button>
                 </div>
 
-                <Button
-                  type="submit"
-                  variant="ghost"
-                  className={`h-12 w-full cursor-pointer rounded-xl border-0 text-sm font-semibold ${String(themeColor).toUpperCase() === BRAND ? "text-wh-text" : "text-white"} shadow-sm transition-all hover:opacity-90 focus-visible:ring-2 focus-visible:ring-offset-2`}
-                  style={{ backgroundColor: themeColor }}
-                  disabled={isLoading}
-                >
+                <button type="submit" className="az-btn az-btn-pop w-full disabled:opacity-60" disabled={isLoading}>
                   {isLoading ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -309,7 +296,7 @@ export default function AdminLogin() {
                   ) : (
                     "Sign in"
                   )}
-                </Button>
+                </button>
               </form>
             </div>
 

@@ -28,7 +28,7 @@ function StoreCard({ store, productCount }) {
   return (
     <Link
       to={storePath(`/sellers/${slug}`)}
-      className="flex h-[255px] w-[242px] shrink-0 flex-col overflow-hidden rounded-[20px] border border-app-line bg-white shadow-[0_4px_14px_rgba(25,20,17,0.06)] active:scale-[0.97] lg:h-[275px] lg:w-auto lg:transition-shadow lg:hover:shadow-[0_8px_22px_rgba(25,20,17,0.12)]"
+      className="flex h-[255px] w-[242px] shrink-0 flex-col overflow-hidden rounded-[20px] border border-app-line bg-white shadow-[0_4px_14px_rgba(3,42,39,0.06)] active:scale-[0.97] lg:h-[275px] lg:w-auto lg:transition-shadow lg:hover:shadow-[0_8px_22px_rgba(3,42,39,0.12)]"
     >
       <span className="relative block h-[138px] shrink-0 bg-app-alt lg:h-[150px]">
         {cover ? (
@@ -52,7 +52,7 @@ function StoreCard({ store, productCount }) {
           {logo ? (
             <img src={logo} alt="" loading="lazy" className="h-full w-full object-cover" />
           ) : (
-            <span className="flex h-full items-center justify-center text-[16px] font-extrabold text-app-brown">
+            <span className="flex h-full items-center justify-center text-[16px] font-extrabold text-app-primary">
               {String(store.sellerName || "?").slice(0, 1)}
             </span>
           )}
@@ -62,19 +62,19 @@ function StoreCard({ store, productCount }) {
         <span className="block truncate text-[14px] font-extrabold leading-[1.2] text-app-ink">{store.sellerName}</span>
         {locality ? (
           <span className="mt-0.5 flex items-center gap-[3px] text-[10.5px] text-app-muted">
-            <MapPin className="h-3 w-3 shrink-0 text-[#322218]" aria-hidden="true" />
+            <MapPin className="h-3 w-3 shrink-0 text-[#032A27]" aria-hidden="true" />
             <span className="truncate">{locality}</span>
           </span>
         ) : null}
         <span className="mt-auto flex items-center gap-1.5">
           {productCount > 0 ? (
             <span className="flex items-center gap-[3px] rounded-md bg-app-alt px-1.5 py-[3px] text-[9.5px] font-semibold text-app-muted">
-              <Package className="h-3 w-3 text-[#322218]" aria-hidden="true" />
+              <Package className="h-3 w-3 text-[#032A27]" aria-hidden="true" />
               {productCount} Product{productCount === 1 ? "" : "s"}
             </span>
           ) : null}
-          <span className="ml-auto text-[10.5px] font-bold text-[#322218]">Explore Store</span>
-          <span aria-hidden="true" className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-app-alt text-[#322218]">
+          <span className="ml-auto text-[10.5px] font-bold text-[#032A27]">Explore Store</span>
+          <span aria-hidden="true" className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-app-alt text-[#032A27]">
             <ArrowRight className="h-4 w-4" />
           </span>
         </span>

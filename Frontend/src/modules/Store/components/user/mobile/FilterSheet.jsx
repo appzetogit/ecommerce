@@ -41,11 +41,11 @@ function RadioRow({ label, selected, onSelect, name }) {
       <input type="radio" name={name} checked={selected} onChange={onSelect} className="peer sr-only" />
       <span
         aria-hidden="true"
-        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-app-brown ${
-          selected ? "border-app-brown" : "border-app-muted"
+        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-app-primary ${
+          selected ? "border-app-primary" : "border-app-muted"
         }`}
       >
-        {selected ? <span className="h-2.5 w-2.5 rounded-full bg-app-brown" /> : null}
+        {selected ? <span className="h-2.5 w-2.5 rounded-full bg-app-primary" /> : null}
       </span>
     </label>
   )
@@ -54,7 +54,7 @@ function RadioRow({ label, selected, onSelect, name }) {
 const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
 
 const thumb =
-  "[&::-webkit-slider-thumb]:border-app-brown! [&::-moz-range-thumb]:border-app-brown! focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-app-champagne"
+  "[&::-webkit-slider-thumb]:border-app-primary! [&::-moz-range-thumb]:border-app-primary! focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-app-pop"
 
 export default function FilterSheet({
   open,
@@ -148,7 +148,7 @@ export default function FilterSheet({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="-mr-2 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-alt focus-visible:outline-2 focus-visible:outline-app-brown"
+            className="-mr-2 -mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-alt focus-visible:outline-2 focus-visible:outline-app-primary"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -188,7 +188,7 @@ export default function FilterSheet({
               <div className="relative h-8">
                 <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-line" />
                 <span
-                  className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-brown"
+                  className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-primary"
                   style={{ left: `${((lo - range.min) / span) * 100}%`, right: `${100 - ((hi - range.min) / span) * 100}%` }}
                 />
                 <input
@@ -224,8 +224,8 @@ export default function FilterSheet({
                       type="button"
                       aria-pressed={on}
                       onClick={() => setDraft((d) => ({ ...d, sizes: toggle(d.sizes, s.value) }))}
-                      className={`min-w-[44px] rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown ${
-                        on ? "border-app-brown bg-app-brown/10 text-app-brown" : "border-app-line bg-app-alt text-app-ink"
+                      className={`min-w-[44px] rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary ${
+                        on ? "border-app-primary bg-app-primary/10 text-app-primary" : "border-app-line bg-app-alt text-app-ink"
                       }`}
                     >
                       {s.value}
@@ -249,10 +249,10 @@ export default function FilterSheet({
                       aria-pressed={on}
                       aria-label={`${c.value} (${c.count})`}
                       onClick={() => setDraft((d) => ({ ...d, colours: toggle(d.colours, c.value) }))}
-                      className="flex flex-col items-center gap-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+                      className="flex flex-col items-center gap-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
                     >
                       <span
-                        className={`flex h-9 w-9 items-center justify-center rounded-full border ${on ? "ring-2 ring-app-brown ring-offset-2" : "border-app-line"}`}
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border ${on ? "ring-2 ring-app-primary ring-offset-2" : "border-app-line"}`}
                         style={{ background: hex }}
                       >
                         {on ? <Check className={`h-4 w-4 ${/^#f|^#e|^#d/i.test(hex) ? "text-app-ink" : "text-white"}`} aria-hidden="true" /> : null}
@@ -267,7 +267,7 @@ export default function FilterSheet({
 
           {!sortOnly && (facets?.brands || []).length ? (
             <Section id="wh-filter-brand" title="Brand">
-              <label className="mb-3 flex h-10 items-center gap-2 rounded-full border border-app-line bg-app-alt px-3.5 focus-within:ring-2 focus-within:ring-app-champagne">
+              <label className="mb-3 flex h-10 items-center gap-2 rounded-full border border-app-line bg-app-alt px-3.5 focus-within:ring-2 focus-within:ring-app-pop">
                 <Search className="h-4 w-4 text-app-muted" aria-hidden="true" />
                 <span className="sr-only">Search brand</span>
                 <input
@@ -286,7 +286,7 @@ export default function FilterSheet({
                         type="checkbox"
                         checked={on}
                         onChange={() => setDraft((d) => ({ ...d, brands: toggle(d.brands, b.value) }))}
-                        className="h-4 w-4 accent-app-brown"
+                        className="h-4 w-4 accent-app-primary"
                       />
                       <span className={`truncate ${on ? "font-semibold" : ""}`}>{b.value}</span>
                       <span className="text-[11px] text-app-muted">({b.count})</span>
@@ -310,7 +310,7 @@ export default function FilterSheet({
                 onApply(EMPTY_MOBILE_FILTERS, "relevance")
                 onClose()
               }}
-              className="h-12 flex-1 rounded-full border border-app-brown text-[14px] font-bold text-app-brown active:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+              className="h-12 flex-1 rounded-full border border-app-primary text-[14px] font-bold text-app-primary active:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
             >
               Clear all
             </button>
@@ -320,7 +320,7 @@ export default function FilterSheet({
                 onApply(draft, sortDraft)
                 onClose()
               }}
-              className="h-12 flex-[2] rounded-full bg-app-brown text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(88,50,29,0.25)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+              className="h-12 flex-[2] rounded-full bg-app-primary text-[14px] font-bold text-white shadow-[0_4px_12px_rgba(0,115,115,0.25)] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
             >
               {count == null ? "Show results" : count ? `Show ${count.toLocaleString("en-IN")} result${count === 1 ? "" : "s"}` : "No products match"}
             </button>

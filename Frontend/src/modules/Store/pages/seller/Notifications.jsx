@@ -170,7 +170,7 @@ export default function Notifications() {
             <RefreshCw className="w-4 h-4 text-slate-700" />
           </button>
         </div>
-        <div className="mt-3 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-3 text-white">
+        <div className="mt-3 rounded-xl border border-slate-200 bg-app-primary-darker p-3 text-white">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs text-slate-200">Inbox</p>

@@ -1079,7 +1079,7 @@ export default function AddressSelectorPage() {
                      variant={addressFormData.label === l ? "default" : "outline"}
                      onClick={() => setAddressFormData({...addressFormData, label: l})}
                      className="flex-1"
-                     style={addressFormData.label === l ? {backgroundColor: '#FD920B', color: '#0F1111'} : {}}
+                     style={addressFormData.label === l ? {backgroundColor: '#007373', color: '#FFFFFF'} : {}}
                    >
                      {l}
                    </Button>
@@ -1094,8 +1094,8 @@ export default function AddressSelectorPage() {
           style={{ bottom: `${keyboardInset}px` }}
         >
           <Button 
-            className="w-full h-12 text-wh-text font-bold text-lg" 
-            style={{backgroundColor: '#FD920B'}}
+            className="w-full h-12 text-white font-bold text-lg" 
+            style={{backgroundColor: '#007373'}}
             onClick={handleAddressFormSubmit}
             disabled={loadingAddress}
           >

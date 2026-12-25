@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect } from 'react'
 import Loader from '@store/components/Loader'
 
 const NATIVE_LAST_ROUTE_KEY = 'native_last_route'
@@ -8,8 +8,6 @@ const NATIVE_LAST_ROUTE_KEY = 'native_last_route'
 const StoreApp = lazy(() => import('../modules/Store/routes'))
 import ProtectedRoute from '@store/components/ProtectedRoute'
 
-// Storefront visitors see the storefront's shape; the panels keep the neutral
-// shell (Loader decides from the path).
 const PageLoader = () => <Loader />
 
 /** Renders the store module for everything under /food (legacy) and / (new). */
@@ -59,6 +57,12 @@ const RedirectToSeller = () => {
 
 const AppRoutes = () => {
   const location = useLocation()
+  const app = /^\/(admin|seller)(\/|$)/.exec(location.pathname)?.[1] || (/^\/food\/delivery/.test(location.pathname) ? 'delivery' : 'store')
+
+  // global.css recolours a few hues for the storefront only.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.app = app
+  }, [app])
 
   useEffect(() => {
     if (typeof window === 'undefined') return

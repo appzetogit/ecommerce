@@ -362,10 +362,10 @@ function SellerDetailsContent() {
               apiSeller?.sellerName ||
               "Unknown Seller",
             topCategory: resolvedTopCategory,
-            rating: actualSeller?.rating || apiSeller?.rating || actualSeller?.averageRating || apiSeller?.averageRating || 4.5,
+            rating: actualSeller?.rating || apiSeller?.rating || actualSeller?.averageRating || apiSeller?.averageRating || 0,
             reviews: actualSeller?.totalRatings || apiSeller?.totalRatings || actualSeller?.reviewCount || apiSeller?.reviewCount || actualSeller?.reviews?.length || apiSeller?.reviews?.length || 0,
-            deliveryTime: actualSeller?.estimatedDeliveryTime || apiSeller?.estimatedDeliveryTime || actualSeller?.deliveryTime || apiSeller?.deliveryTime || actualSeller?.avgDeliveryTime || apiSeller?.avgDeliveryTime || "25-30 mins",
-            distance: calculatedDistance || "—",
+            deliveryTime: actualSeller?.estimatedDeliveryTime || apiSeller?.estimatedDeliveryTime || actualSeller?.deliveryTime || apiSeller?.deliveryTime || actualSeller?.avgDeliveryTime || apiSeller?.avgDeliveryTime || "",
+            distance: calculatedDistance || "",
             location: formattedAddress,
             locationObject: locationForDistance || locationObj, // Normalized location for distance recalculation
             image: normalizedCoverImages?.[0]?.url

@@ -49,7 +49,7 @@ const message = (e, fallback) => e?.response?.data?.message || e?.message || fal
 const money = (n) => `₹${Math.round(Number(n) || 0).toLocaleString("en-IN")}`
 
 const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+  "inline-flex items-center justify-center gap-2 rounded-xl bg-app-primary px-4 py-2 text-sm font-semibold text-white hover:bg-app-primary-deep focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 const btnGhost =
   "inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:cursor-not-allowed disabled:opacity-50"
 const chip = "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold"
@@ -180,7 +180,7 @@ function SettingsCard({ settings, onSaved }) {
                   aria-checked={draft.dispatchMode === m.id}
                   onClick={() => set("dispatchMode", m.id)}
                   className={`rounded-lg px-4 py-1.5 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
-                    draft.dispatchMode === m.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-white"
+                    draft.dispatchMode === m.id ? "bg-app-primary text-white" : "text-slate-600 hover:bg-white"
                   }`}
                 >
                   {m.label}
@@ -879,7 +879,7 @@ export default function AssignOrders() {
                   aria-selected={tab === t.id}
                   onClick={() => setTab(t.id)}
                   className={`rounded-lg px-4 py-1.5 font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 ${
-                    tab === t.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"
+                    tab === t.id ? "bg-app-primary text-white" : "text-slate-600 hover:bg-slate-100"
                   }`}
                 >
                   {t.label}

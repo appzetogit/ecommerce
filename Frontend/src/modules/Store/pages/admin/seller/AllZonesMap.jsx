@@ -186,11 +186,11 @@ export default function AllZonesMap() {
 
     // Colors for different zones
     const colors = [
-      "#3b82f6", // Blue
+      "#008C8C", // Blue
       "#10b981", // Green
       "#f59e0b", // Orange
       "#ef4444", // Red
-      "#8b5cf6", // Purple
+      "#1B8A66", // Purple
       "#ec4899", // Pink
       "#06b6d4", // Cyan
       "#84cc16", // Lime

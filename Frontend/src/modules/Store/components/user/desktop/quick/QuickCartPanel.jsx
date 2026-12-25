@@ -48,7 +48,7 @@ function CartLineStepper({ line }) {
         type="button"
         onClick={() => updateQuantity(line.id, qty - 1)}
         aria-label={qty === 1 ? `Remove ${line.name} from cart` : `Decrease quantity of ${line.name}`}
-        className={cx("flex w-[26px] items-center justify-center hover:bg-[#93400a]", focusRing)}
+        className={cx("flex w-[26px] items-center justify-center hover:bg-[#00605F]", focusRing)}
       >
         {qty === 1 ? <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Minus className="h-3.5 w-3.5" aria-hidden="true" />}
       </button>
@@ -65,7 +65,7 @@ function CartLineStepper({ line }) {
           updateQuantity(line.id, qty + 1)
         }}
         aria-label={`Increase quantity of ${line.name}`}
-        className={cx("flex w-[26px] items-center justify-center hover:bg-[#93400a]", focusRing)}
+        className={cx("flex w-[26px] items-center justify-center hover:bg-[#00605F]", focusRing)}
       >
         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
@@ -181,7 +181,7 @@ function QuickCartSlidePanel() {
             <button
               type="button"
               onClick={closePanel}
-              className={cx("mt-1 rounded-[6px] border border-wh-brand-ink bg-wh-brand-50 px-4 py-2 text-[13px] font-semibold text-wh-brand-ink hover:bg-wh-brand hover:text-wh-text", focusRing)}
+              className={cx("mt-1 rounded-[6px] border border-wh-brand-ink bg-wh-brand-50 px-4 py-2 text-[13px] font-semibold text-wh-brand-ink hover:bg-wh-brand hover:text-white", focusRing)}
             >
               Start Shopping
             </button>
@@ -215,7 +215,7 @@ function QuickCartSlidePanel() {
                   navigate(storePath("/cart"))
                 }}
                 className={cx(
-                  "mt-3 flex h-[42px] w-full items-center justify-center rounded-[8px] bg-wh-brand-ink text-[14px] font-bold text-white hover:bg-[#93400a]",
+                  "mt-3 flex h-[42px] w-full items-center justify-center rounded-[8px] bg-wh-brand-ink text-[14px] font-bold text-white hover:bg-[#00605F]",
                   focusRing,
                 )}
               >

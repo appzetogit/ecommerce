@@ -222,10 +222,10 @@ const coordinatesLength = useMemo(() => zone?.coordinates?.length || 0, [zone?.c
       // Create polygon
       const polygon = new google.maps.Polygon({
         paths: path,
-        strokeColor: "#9333ea",
+        strokeColor: "#1B8A66",
         strokeOpacity: 0.8,
         strokeWeight: 3,
-        fillColor: "#9333ea",
+        fillColor: "#1B8A66",
         fillOpacity: 0.35,
         editable: false,
         draggable: false,
@@ -253,7 +253,7 @@ const coordinatesLength = useMemo(() => zone?.coordinates?.length || 0, [zone?.c
             icon: {
               path: google.maps.SymbolPath.CIRCLE,
               scale: 8,
-              fillColor: "#9333ea",
+              fillColor: "#1B8A66",
               fillOpacity: 1,
               strokeColor: "#ffffff",
               strokeWeight: 2

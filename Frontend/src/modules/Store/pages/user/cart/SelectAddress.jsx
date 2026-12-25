@@ -11,8 +11,8 @@ import { Badge } from "@store/components/ui/badge"
 import { useProfile } from "@store/context/ProfileContext"
 import { toast } from "sonner"
 
-const ORANGE = "#FD920B"
-const ORANGE_INK = "#B45309"
+const ORANGE = "#007373"
+const ORANGE_INK = "#007373"
 
 const getAddressId = (address) => address?.id || address?._id || ""
 
@@ -173,7 +173,7 @@ export default function SelectAddress() {
                         type="button"
                         variant={active ? "default" : "outline"}
                         onClick={() => setLabel(x)}
-                        className={active ? "text-wh-text" : ""}
+                        className={active ? "text-white" : ""}
                         style={active ? { backgroundColor: ORANGE } : undefined}
                       >
                         {x}
@@ -348,7 +348,7 @@ export default function SelectAddress() {
           <div className="pt-2">
             <Button
               type="submit"
-              className="w-full h-12 text-base font-semibold text-wh-text"
+              className="w-full h-12 text-base font-semibold text-white"
               style={{ backgroundColor: ORANGE }}
               disabled={isSaving}
             >

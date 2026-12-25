@@ -97,19 +97,19 @@ export default function AdminHome() {
   const getOrderStats = () => {
     if (!dashboardData?.orders?.byStatus) {
       return [
-        { label: "Delivered", value: 0, color: "#0ea5e9" },
+        { label: "Delivered", value: 0, color: "#00A6A6" },
         { label: "Cancelled", value: 0, color: "#ef4444" },
         { label: "Refunded", value: 0, color: "#f59e0b" },
-        { label: "Pending", value: 0, color: "#10b981" },
+        { label: "Pending", value: 0, color: "#94A3B8" },
       ]
     }
 
     const byStatus = dashboardData.orders.byStatus
     return [
-      { label: "Delivered", value: byStatus.delivered || 0, color: "#0ea5e9" },
+      { label: "Delivered", value: byStatus.delivered || 0, color: "#00A6A6" },
       { label: "Cancelled", value: byStatus.cancelled || 0, color: "#ef4444" },
       { label: "Refunded", value: 0, color: "#f59e0b" }, // Refunded not tracked separately
-      { label: "Pending", value: byStatus.pending || 0, color: "#10b981" },
+      { label: "Pending", value: byStatus.pending || 0, color: "#94A3B8" },
     ]
   }
 
@@ -359,12 +359,12 @@ export default function AdminHome() {
                     <AreaChart data={monthlyData}>
                       <defs>
                         <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                          <stop offset="5%" stopColor="#00A6A6" stopOpacity={0.25} />
+                          <stop offset="95%" stopColor="#00A6A6" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="comFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#a855f7" stopOpacity={0.25} />
-                          <stop offset="95%" stopColor="#a855f7" stopOpacity={0} />
+                          <stop offset="5%" stopColor="#1B8A66" stopOpacity={0.25} />
+                          <stop offset="95%" stopColor="#1B8A66" stopOpacity={0} />
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -379,7 +379,7 @@ export default function AdminHome() {
                       <Area
                         type="monotone"
                         dataKey="revenue"
-                        stroke="#0ea5e9"
+                        stroke="#00A6A6"
                         fillOpacity={1}
                         fill="url(#revFill)"
                         name="Gross revenue"
@@ -387,7 +387,7 @@ export default function AdminHome() {
                       <Area
                         type="monotone"
                         dataKey="commission"
-                        stroke="#a855f7"
+                        stroke="#1B8A66"
                         fillOpacity={1}
                         fill="url(#comFill)"
                         name="Commission"
@@ -488,8 +488,8 @@ export default function AdminHome() {
                         itemStyle={{ color: "#111827" }}
                       />
                       <Legend />
-                      <Bar dataKey="orders" fill="#0ea5e9" radius={[8, 8, 0, 0]} name="Orders" />
-                      <Bar dataKey="commission" fill="#a855f7" radius={[8, 8, 0, 0]} name="Commission" />
+                      <Bar dataKey="orders" fill="#00A6A6" radius={[8, 8, 0, 0]} name="Orders" />
+                      <Bar dataKey="commission" fill="#1B8A66" radius={[8, 8, 0, 0]} name="Commission" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

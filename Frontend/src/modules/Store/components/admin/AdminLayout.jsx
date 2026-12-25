@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom"
 import AdminSidebar from "./AdminSidebar"
 import AdminNavbar from "./AdminNavbar"
 import { useAdminPanel } from "./useAdminPanel"
+import BrandLoader from "@/shared/brand/BrandLoader"
 import { API_BASE_URL } from "@store/api/config"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
@@ -10,12 +11,7 @@ const debugError = (...args) => {}
 
 
 function PageLoading() {
-  return (
-    <div className="flex h-full min-h-[50vh] items-center justify-center" role="status" aria-live="polite">
-      <span className="h-8 w-8 animate-spin rounded-full border-[3px] border-slate-300 border-t-slate-700" />
-      <span className="sr-only">Loading…</span>
-    </div>
-  )
+  return <BrandLoader inline />
 }
 
 export default function AdminLayout() {
@@ -66,7 +62,7 @@ export default function AdminLayout() {
   }, [location.pathname]);
 
   return (
-    <div className="h-screen bg-neutral-200 flex overflow-hidden">
+    <div className="h-screen bg-app-page flex overflow-hidden">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -89,8 +85,8 @@ export default function AdminLayout() {
       `}>
         {/* Top Navbar */}
         <AdminNavbar onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
-        {/* Panel accent: amber for Quick, indigo for Shop, matching the navbar switcher */}
-        <div className={`h-1 w-full ${panel === "shop" ? "bg-indigo-600" : "bg-amber-500"}`} />
+        {/* Panel accent: yellow for Quick, teal for Shop, matching the navbar switcher */}
+        <div className={`h-1 w-full ${panel === "shop" ? "bg-app-teal" : "bg-app-pop"}`} />
 
         {/* Backend disconnected banner */}
         {!API_BASE_URL && (
@@ -102,7 +98,7 @@ export default function AdminLayout() {
         {/* Page Content */}
         <main
           ref={mainContentRef}
-          className="flex-1 min-h-0 w-full max-w-full overflow-x-hidden overflow-y-auto bg-neutral-100"
+          className="flex-1 min-h-0 w-full max-w-full overflow-x-hidden overflow-y-auto bg-app-page"
         >
           {/* Pages load on first visit. Waiting here keeps the sidebar and top
               bar on screen; without it the router's outer fallback replaced the

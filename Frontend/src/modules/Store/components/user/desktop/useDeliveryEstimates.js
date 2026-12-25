@@ -76,8 +76,8 @@ const parseYmd = (ymd) => {
 
 const dayLabel = (d) => d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })
 
-/** "Delivery by Thu, 24 Sep" or "Delivery Wed, 23 Sep – Fri, 25 Sep"; fallback text when unknown. */
-export function formatDeliveryWindow(estimate, fallback = "Delivered in 2–4 days") {
+/** "Delivery by Thu, 24 Sep" or "Delivery Wed, 23 Sep – Fri, 25 Sep"; fallback (nothing) when unknown. */
+export function formatDeliveryWindow(estimate, fallback = "") {
   const from = parseYmd(estimate?.fromDate)
   const to = parseYmd(estimate?.toDate)
   if (!to) return fallback

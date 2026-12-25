@@ -1,16 +1,13 @@
 import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowLeft, Loader2, Timer, RefreshCw, AlertCircle, ShieldCheck, User } from "lucide-react"
-import { Input } from "@store/components/ui/input"
-import { Button } from "@store/components/ui/button"
+import { Loader2, AlertCircle } from "lucide-react"
+import PhoneAuthShell, { primaryBtn, secondaryBtn, fieldBox, errorLine } from "@store/components/user/auth/PhoneAuthShell"
+import { RiderScene } from "@/shared/brand/Scenes"
 import { deliveryAPI } from "@store/api"
 import { setAuthData as storeAuthData } from "@store/utils/auth"
 import { resolveDeviceFcmToken, registerWebPushForCurrentModule } from "@store/utils/firebaseMessaging"
-import { useCompanyName } from "@store/hooks/useCompanyName"
-import { motion, AnimatePresence } from "framer-motion"
 
 export default function DeliveryOTP() {
-  const companyName = useCompanyName()
   const navigate = useNavigate()
   const [otp, setOtp] = useState(["", "", "", ""])
   const [isLoading, setIsLoading] = useState(false)
@@ -189,204 +186,100 @@ export default function DeliveryOTP() {
 
   if (!authData) return null
 
+  const title = isRejected ? "Not approved" : pendingMessage ? "Waiting for approval" : showNameInput ? "What's your name?" : "Check your messages"
+  const subtitle = pendingMessage
+    ? pendingMessage
+    : showNameInput
+      ? "Customers see this when you bring their order."
+      : `Enter the 4-digit code sent to ${authData?.phone || "your number"}`
+
   return (
-    <div className="min-h-[100dvh] bg-white dark:bg-[#0A0A0B] flex flex-col font-sans overflow-hidden">
-      {/* Top Branding Section - 35% height */}
-      <div className="relative h-[35dvh] w-full bg-[#00B761] overflow-hidden flex flex-col items-center justify-center text-white">
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 right-0 w-64 h-64 border border-white/20 rounded-full -mr-20 -mt-20" />
-          <div className="absolute bottom-10 left-0 w-32 h-32 border border-white/10 rounded-full -ml-16" />
+    <PhoneAuthShell
+      tone="ink"
+      headline="Pick up. Ride. Get paid."
+      blurb="Orders, routes and earnings in one app."
+      Scene={RiderScene}
+      title={title}
+      subtitle={subtitle}
+      onBack={() => navigate("/food/delivery/login")}
+      bottomInset={keyboardOffset > 0 ? keyboardOffset : 0}
+    >
+      {pendingMessage ? (
+        <div className="space-y-4">
+          {isRejected && rejectionReason ? (
+            <div className="rounded-[18px] bg-red-50 p-4 text-[15px] text-red-700">
+              <p className="font-bold">Reason</p>
+              <p>{rejectionReason}</p>
+            </div>
+          ) : null}
+          {isRejected ? (
+            <button type="button" onClick={() => navigate("/food/delivery/signup/details")} className={primaryBtn}>Apply again</button>
+          ) : null}
+          <button type="button" onClick={() => navigate("/food/delivery/login")} className={secondaryBtn}>Back to sign in</button>
         </div>
-
-        <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10 flex flex-col items-center gap-4 px-6 text-center"
+      ) : showNameInput ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            handleSubmitName()
+          }}
+          className="space-y-4"
         >
-          <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 shadow-lg mb-2">
-            <ShieldCheck className="w-8 h-8" />
+          <label className={fieldBox}>
+            <span className="sr-only">Full name</span>
+            <input
+              type="text"
+              autoComplete="name"
+              value={name}
+              onChange={(e) => { setName(e.target.value); setNameError("") }}
+              placeholder="Full name"
+              className="h-full w-full bg-transparent px-4 text-[17px] font-semibold outline-none placeholder:font-normal placeholder:text-[#6B8583]"
+            />
+          </label>
+          {nameError ? <p role="alert" className={errorLine}>{nameError}</p> : null}
+          <button type="submit" disabled={isLoading || name.trim().length < 2} className={primaryBtn}>
+            {isLoading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
+            {isLoading ? "Saving…" : "Start riding"}
+          </button>
+        </form>
+      ) : (
+        <div className="space-y-6 text-center">
+          <div className="flex justify-center gap-3" role="group" aria-label="Verification code">
+            {otp.map((digit, index) => (
+              <input
+                key={index}
+                ref={(el) => (inputRefs.current[index] = el)}
+                type="text"
+                inputMode="numeric"
+                autoComplete={index === 0 ? "one-time-code" : "off"}
+                aria-label={`Digit ${index + 1}`}
+                maxLength={1}
+                value={digit}
+                onChange={(e) => handleChange(index, e.target.value)}
+                onKeyDown={(e) => handleKeyDown(index, e)}
+                onPaste={handlePaste}
+                onFocus={() => setFocusedIndex(index)}
+                onBlur={() => setFocusedIndex(null)}
+                disabled={isLoading}
+                className={`h-16 w-14 rounded-[18px] border-2 bg-white text-center text-[26px] font-bold outline-none ${
+                  focusedIndex === index ? "border-app-primary ring-4 ring-app-teal/25" : "border-app-line"
+                }`}
+              />
+            ))}
           </div>
-          <div className="space-y-1">
-            <h1 className="font-black text-3xl tracking-tight italic uppercase">
-              {isRejected ? "DENIED" : pendingMessage ? "PENDING" : showNameInput ? "CAPTAIN SETUP" : "CAPTAIN VERIFY"}
-            </h1>
-            <p className="opacity-70 text-xs font-bold uppercase tracking-[0.2em]">
-              {pendingMessage ? "Verification Required" : showNameInput ? "Complete your profile" : `Sent to ${authData?.phone}`}
-            </p>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Bottom Content Section - 65% height */}
-      <motion.div
-        initial={{ y: "100%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className="flex-1 bg-white dark:bg-[#0A0A0B] rounded-t-[40px] -mt-10 relative z-20 shadow-[0_-20px_40px_rgba(0,0,0,0.05)] px-6 pt-12 pb-6 flex flex-col"
-        style={{ marginBottom: keyboardOffset > 0 ? `${keyboardOffset}px` : 0 }}
-      >
-        <div className="max-w-md mx-auto w-full flex flex-col h-full">
-          <AnimatePresence mode="wait">
-            {!pendingMessage ? (
-              <motion.div
-                key="input-view"
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="space-y-8"
-              >
-                {!showNameInput ? (
-                  <div className="space-y-10">
-                    <div className="flex justify-center gap-4">
-                      {otp.map((digit, index) => (
-                        <div key={index} className="relative">
-                          <input
-                            ref={(el) => (inputRefs.current[index] = el)}
-                            type="text" inputMode="numeric" maxLength={1} value={digit}
-                            onChange={(e) => handleChange(index, e.target.value)}
-                            onKeyDown={(e) => handleKeyDown(index, e)}
-                            onPaste={handlePaste}
-                            onFocus={() => setFocusedIndex(index)}
-                            onBlur={() => setFocusedIndex(null)}
-                            disabled={isLoading}
-                            className={`w-16 h-20 text-center text-3xl font-black bg-zinc-100 dark:bg-zinc-900 border-2 rounded-2xl text-zinc-900 dark:text-white transition-all outline-none shadow-sm ${
-                              focusedIndex === index ? "border-[#00B761]" : "border-transparent"
-                            }`}
-                          />
-                          {digit && (
-                            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#00B761] rounded-full" />
-                          )}
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="space-y-6 pt-4 text-center">
-                      {resendTimer > 0 ? (
-                        <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest">
-                          Re-pulse in <span className="text-[#00B761]">{resendTimer}s</span>
-                        </p>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleResend}
-                          disabled={isLoading}
-                          className="text-xs font-black text-[#00B761] uppercase tracking-[0.2em] px-6 py-2 rounded-full bg-[#00B761]/5 hover:bg-[#00B761]/10 transition-colors"
-                        >
-                          Resend Pin
-                        </button>
-                      )}
-
-                      <Button
-                        onClick={() => navigate("/food/delivery/login")}
-                        variant="ghost"
-                        className="text-zinc-400 dark:text-zinc-600 font-bold text-[10px] uppercase tracking-widest hover:bg-transparent hover:text-zinc-900"
-                      >
-                        Abort Shift
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-8">
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.3em] ml-1">
-                          Official Full Name
-                        </label>
-                        <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl focus-within:border-[#00B761]/50 focus-within:ring-4 focus-within:ring-[#00B761]/5 transition-all overflow-hidden">
-                          <Input
-                            type="text" value={name} onChange={(e) => { setName(e.target.value); setNameError(""); }}
-                            placeholder="e.g. Aman Kuril"
-                            className="h-16 bg-transparent border-0 ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 text-xl font-black placeholder:text-zinc-300 dark:placeholder:text-zinc-700 px-6"
-                          />
-                        </div>
-                      </div>
-                      {nameError && <p className="text-xs font-bold text-[#00B761] pl-2">{nameError}</p>}
-                    </div>
-
-                    <Button
-                      onClick={handleSubmitName}
-                      disabled={isLoading || name.trim().length < 2}
-                      className="w-full h-16 bg-[#00B761] hover:bg-[#009049] text-white font-black text-base uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-[0_12px_24px_rgba(0,183,97,0.3)] active:scale-[0.98]"
-                    >
-                      {isLoading ? (
-                        <div className="flex items-center gap-2">
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          <span>Initializing...</span>
-                        </div>
-                      ) : (
-                        "Start Riding"
-                      )}
-                    </Button>
-                  </div>
-                )}
-              </motion.div>
-            ) : (
-              <motion.div
-                key="pending-view"
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="text-center space-y-8"
-              >
-                <div className={`w-20 h-20 mx-auto rounded-3xl flex items-center justify-center shadow-xl transform rotate-12 ${isRejected ? "bg-red-50 text-red-600 border border-red-100" : "bg-zinc-50 dark:bg-zinc-900 text-[#00B761] border border-zinc-100 dark:border-zinc-800"}`}>
-                   {isRejected ? <AlertCircle size={40} className="-rotate-12" /> : <ShieldCheck size={40} className="-rotate-12" />}
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className={`text-xl font-black italic uppercase tracking-tight ${isRejected ? "text-red-600" : "text-[#00B761]"}`}>
-                     {isRejected ? "Onboarding Denied" : "Pending Approval"}
-                  </h3>
-                  <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                     {pendingMessage}
-                  </p>
-                </div>
-
-                {isRejected && rejectionReason && (
-                   <div className="bg-red-50 dark:bg-red-900/10 p-5 rounded-2xl border border-red-100 dark:border-red-900/10">
-                      <p className="text-[10px] font-black text-red-400 uppercase tracking-widest mb-1 italic">Fleet Feedback</p>
-                      <p className="text-sm text-red-700 dark:text-red-400 font-medium italic">"{rejectionReason}"</p>
-                   </div>
-                )}
-
-                <div className="pt-6 flex flex-col gap-4">
-                   {isRejected && (
-                      <Button
-                        onClick={() => navigate("/food/delivery/signup/details")}
-                        className="w-full h-16 rounded-2xl font-black bg-red-600 hover:bg-red-700 text-white shadow-lg"
-                      >
-                        RE-APPLY NOW
-                      </Button>
-                   )}
-                   <button 
-                    onClick={() => navigate("/food/delivery/login")} 
-                    className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.4em] hover:text-[#00B761] transition-all"
-                   >
-                    BACK TO BASE
-                   </button>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mt-6 flex items-center justify-center gap-2 text-xs font-bold text-[#00B761] bg-[#00B761]/5 py-4 px-4 rounded-2xl border border-[#00B761]/10"
-            >
-              <AlertCircle size={14} />
-              <span>{error}</span>
-            </motion.div>
+          {isLoading ? <p role="status" className="flex items-center justify-center gap-2 text-[15px] text-app-muted"><Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> Checking the code…</p> : null}
+          {resendTimer > 0 ? (
+            <p className="text-[15px] text-app-muted">Send again in <span className="font-bold tabular-nums text-app-primary">{resendTimer}s</span></p>
+          ) : (
+            <button type="button" onClick={handleResend} disabled={isLoading} className="min-h-11 px-4 text-[15px] font-bold text-app-primary underline-offset-2 hover:underline">Send the code again</button>
           )}
-
-          <footer className="mt-auto pt-10 text-center">
-            <p className="text-[9px] text-zinc-300 dark:text-zinc-700 font-black uppercase tracking-[0.4em]">
-              Fleet Security Network &bull; {companyName.toUpperCase()}
-            </p>
-          </footer>
         </div>
-      </motion.div>
-    </div>
+      )}
+      {error ? (
+        <p role="alert" className={`mt-5 ${errorLine}`}>
+          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> {error}
+        </p>
+      ) : null}
+    </PhoneAuthShell>
   )
 }
-
-

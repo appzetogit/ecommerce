@@ -592,7 +592,7 @@ export default function FinanceDetailsPage() {
               </p>
               <button
                 onClick={() => setShowDownloadPopup(false)}
-                className="w-full py-3 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-colors"
+                className="w-full py-3 bg-app-primary text-white rounded-lg font-medium hover:bg-app-primary-deep transition-colors"
               >
                 Close
               </button>
@@ -633,7 +633,7 @@ export default function FinanceDetailsPage() {
               </p>
               <button
                 onClick={() => setShowEmailPopup(false)}
-                className="w-full py-3 bg-black text-white rounded-lg font-medium hover:bg-gray-800 transition-colors"
+                className="w-full py-3 bg-app-primary text-white rounded-lg font-medium hover:bg-app-primary-deep transition-colors"
               >
                 Close
               </button>

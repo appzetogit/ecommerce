@@ -1,2 +1,1 @@
-# SwitcheatsV2
-# warehouses
+# Appzeto Ecommerce

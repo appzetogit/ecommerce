@@ -201,7 +201,7 @@ export default function AddCouponPage(props) {
                         onClick={() => { set("discountType", opt.value); setShowDiscountTypeDropdown(false) }}
                         className={`w-full flex items-center gap-2 px-4 py-2.5 text-sm transition-colors ${
                           formData.discountType === opt.value
-                            ? "bg-gray-900 text-white font-semibold"
+                            ? "bg-app-primary text-white font-semibold"
                             : "text-gray-700 hover:bg-gray-50"
                         }`}
                       >
@@ -319,8 +319,8 @@ export default function AddCouponPage(props) {
           disabled={isSubmitting}
           className="w-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-lg transition-colors text-sm"
           style={{
-            background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
-            boxShadow: "0 10px 22px rgba(var(--module-theme-rgb,37,99,235),0.28)",
+            background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
+            boxShadow: "0 10px 22px rgba(var(--module-theme-rgb,0,115,115),0.28)",
           }}
         >
           {isSubmitting ? (

@@ -468,7 +468,7 @@ export default function EditOwner() {
             disabled={!hasChanges || loading || saving}
             className={`w-full py-3 ${
               hasChanges && !loading && !saving
-                ? "bg-black hover:bg-gray-900 text-white" 
+                ? "bg-app-primary hover:bg-app-primary-deep text-white" 
                 : "bg-gray-200 text-gray-500 cursor-not-allowed"
             } transition-colors`}
           >

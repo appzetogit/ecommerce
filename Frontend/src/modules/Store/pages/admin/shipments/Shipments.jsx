@@ -194,7 +194,7 @@ export default function Shipments() {
         <input type="date" className="border border-slate-200 rounded-md px-2 py-2" value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} aria-label="To" />
         <div className="col-span-2 md:col-span-6 flex justify-end gap-2">
           <button type="button" className="px-3 py-1.5 rounded-md border border-slate-200" onClick={() => { const empty = { status: "", courier: "", from: "", to: "", search: "" }; setDraft(empty); setPage(1); setFilters(empty) }}>Reset</button>
-          <button type="submit" className="px-3 py-1.5 rounded-md bg-slate-900 text-white">Apply</button>
+          <button type="submit" className="px-3 py-1.5 rounded-md bg-app-primary text-white">Apply</button>
         </div>
       </form>
 

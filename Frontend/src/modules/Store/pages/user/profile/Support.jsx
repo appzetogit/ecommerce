@@ -205,7 +205,7 @@ export default function Support() {
   )
 
   return (
-    <AnimatedPage className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-cream lg:font-app">
+    <AnimatedPage className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-page lg:font-app">
       <div className="max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-4xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 py-4 sm:py-6 md:py-8 pb-20">
         <div className="mb-4">
           <Link to="/user/profile">

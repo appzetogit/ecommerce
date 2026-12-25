@@ -324,13 +324,7 @@ export default function AdminNavbar({ onMenuClick }) {
                     }}
                   />
                 ) : (
-                  businessSettings?.companyName ? (
-                    <span className="text-sm font-semibold text-neutral-700 px-2 truncate">
-                      {businessSettings.companyName}
-                    </span>
-                  ) : (
-                    <img src={brandMark} alt={businessSettings?.companyName || "Company"} className="w-24 h-10 object-contain" loading="lazy" />
-                  )
+                  <img src={brandMark} alt={businessSettings?.companyName || "Company"} className="w-24 h-10 object-contain" loading="lazy" />
                 )}
               </div>
             </div>
@@ -358,7 +352,7 @@ export default function AdminNavbar({ onMenuClick }) {
           >
             {Object.values(ADMIN_PANELS).map((option) => {
               const active = option.key === panel;
-              const accent = option.key === "quick" ? "bg-amber-500" : "bg-indigo-600";
+              const accent = option.key === "quick" ? "bg-app-pop text-app-ink" : "bg-app-primary text-white";
               return (
                 <button
                   key={option.key}
@@ -367,7 +361,7 @@ export default function AdminNavbar({ onMenuClick }) {
                   aria-selected={active}
                   onClick={() => switchPanel(option.key)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    active ? `${accent} text-white shadow-sm` : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"
+                    active ? accent : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60"
                   }`}
                 >
                   {option.key === "quick" ? <Zap className="w-3.5 h-3.5" /> : <Truck className="w-3.5 h-3.5" />}

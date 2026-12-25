@@ -50,7 +50,7 @@ export default function CartSwitch({ className = "" }) {
         aria-selected={active}
         onClick={() => !active && navigate(storePathFor(mode, "/cart"))}
         className={`flex flex-1 items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[13px] font-bold transition-colors ${
-          active ? "bg-[#EA580C] text-white shadow-sm" : "text-gray-600 dark:text-gray-300"
+          active ? "bg-[#007373] text-white shadow-sm" : "text-gray-600 dark:text-gray-300"
         }`}
       >
         {mode === "quick" ? <Zap className={`h-3.5 w-3.5 ${active ? "fill-white" : "fill-amber-400 text-amber-500"}`} aria-hidden="true" /> : null}

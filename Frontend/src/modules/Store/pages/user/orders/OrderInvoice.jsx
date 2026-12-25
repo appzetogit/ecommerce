@@ -35,12 +35,12 @@ const formatDate = (dateString) =>
 const PRINT_CSS = `
   body { font-family: Arial, sans-serif; padding: 40px; color: #333; }
   img { display: none; }
-  .invoice-header { border-bottom: 2px solid #58321D; padding-bottom: 20px; margin-bottom: 30px; }
-  .invoice-title { font-size: 32px; font-weight: bold; color: #58321D; margin: 0 0 10px; }
+  .invoice-header { border-bottom: 2px solid #007373; padding-bottom: 20px; margin-bottom: 30px; }
+  .invoice-title { font-size: 32px; font-weight: bold; color: #007373; margin: 0 0 10px; }
   .invoice-details { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
   table { width: 100%; border-collapse: collapse; margin: 20px 0; }
   th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
-  th { background-color: #F1E4D6; color: #3A2619; font-weight: bold; }
+  th { background-color: #DDF3F1; color: #04504E; font-weight: bold; }
   .text-right { text-align: right; }
   .text-center { text-align: center; }
   .total-section { margin-top: 30px; max-width: 360px; margin-left: auto; }
@@ -87,9 +87,9 @@ export default function OrderInvoice() {
 
   if (loading) {
     return (
-      <AnimatedPage className="min-h-screen bg-app-cream dark:bg-[#0a0a0a] p-4 font-app">
+      <AnimatedPage className="min-h-screen bg-app-page dark:bg-[#0a0a0a] p-4 font-app">
         <div className="max-w-4xl mx-auto text-center py-20">
-          <div className="w-8 h-8 border-2 border-app-brown border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-8 h-8 border-2 border-app-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-app-muted">Generating invoice...</p>
         </div>
       </AnimatedPage>
@@ -98,15 +98,15 @@ export default function OrderInvoice() {
 
   if (error || !order) {
     return (
-      <AnimatedPage className="min-h-screen bg-app-cream dark:bg-[#0a0a0a] p-4 font-app">
+      <AnimatedPage className="min-h-screen bg-app-page dark:bg-[#0a0a0a] p-4 font-app">
         <div className="max-w-4xl mx-auto text-center py-20">
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 text-app-ink">{error || "Order not found"}</h1>
           <div className="flex justify-center gap-2">
-            <Button variant="outline" onClick={load} className="flex items-center gap-2 border-app-line text-app-brown hover:bg-app-tint">
+            <Button variant="outline" onClick={load} className="flex items-center gap-2 border-app-line text-app-primary hover:bg-app-tint">
               <RefreshCw className="h-4 w-4" /> Try again
             </Button>
             <Link to="/orders">
-              <Button className="bg-app-brown text-white hover:bg-app-brown-deep">Back to Orders</Button>
+              <Button className="bg-app-primary text-white hover:bg-app-primary-deep">Back to Orders</Button>
             </Link>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function OrderInvoice() {
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-app-cream font-app dark:bg-[#0a0a0a] p-3 sm:p-4 md:p-6 lg:p-8">
+    <AnimatedPage className="min-h-screen bg-app-page font-app dark:bg-[#0a0a0a] p-3 sm:p-4 md:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6 md:space-y-8">
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
@@ -160,7 +160,7 @@ export default function OrderInvoice() {
                 </Button>
               </Link>
               <div>
-                <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-app-ink lg:font-app-display lg:text-[34px] lg:text-app-brown-deep">Invoice</h1>
+                <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-app-ink lg:font-app-display lg:text-[34px] lg:text-app-primary-deep">Invoice</h1>
                 <p className="text-app-muted text-sm sm:text-base">Order {displayId}</p>
               </div>
             </div>
@@ -168,14 +168,14 @@ export default function OrderInvoice() {
               <Button
                 variant="outline"
                 onClick={handlePrint}
-                className="flex items-center gap-2 text-xs sm:text-sm h-9 sm:h-10 rounded-xl border-app-line bg-white text-app-brown hover:bg-app-tint"
+                className="flex items-center gap-2 text-xs sm:text-sm h-9 sm:h-10 rounded-xl border-app-line bg-white text-app-primary hover:bg-app-tint"
               >
                 <Printer className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Print</span>
               </Button>
               <Button
                 onClick={handlePrint}
-                className="bg-app-brown hover:bg-app-brown-deep text-white rounded-xl flex items-center gap-2 text-xs sm:text-sm h-9 sm:h-10"
+                className="bg-app-primary hover:bg-app-primary-deep text-white rounded-xl flex items-center gap-2 text-xs sm:text-sm h-9 sm:h-10"
               >
                 <Download className="h-3 w-3 sm:h-4 sm:w-4" />
                 <span className="hidden sm:inline">Save as PDF</span>
@@ -186,20 +186,20 @@ export default function OrderInvoice() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <Card ref={invoiceRef} className="rounded-[18px] border-app-line bg-white text-app-ink shadow-[0_2px_10px_rgba(25,20,17,0.04)] dark:bg-[#1a1a1a] dark:border-gray-800">
+          <Card ref={invoiceRef} className="rounded-[18px] border-app-line bg-white text-app-ink shadow-[0_2px_10px_rgba(3,42,39,0.04)] dark:bg-[#1a1a1a] dark:border-gray-800">
             <CardContent className="p-4 sm:p-6 md:p-8 lg:p-10">
               {/* Invoice Header */}
-              <div className="invoice-header border-b-2 border-app-brown pb-4 sm:pb-5">
+              <div className="invoice-header border-b-2 border-app-primary pb-4 sm:pb-5">
                 <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-app-brown" />
-                  <h2 className="invoice-title text-xl sm:text-2xl md:text-3xl text-app-brown font-bold">INVOICE</h2>
+                  <FileText className="h-6 w-6 sm:h-8 sm:w-8 text-app-primary" />
+                  <h2 className="invoice-title text-xl sm:text-2xl md:text-3xl text-app-primary font-bold">INVOICE</h2>
                 </div>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
                   <div>
                     <p className="text-xs sm:text-sm text-app-muted">{companyName}</p>
                     {store ? <p className="text-xs sm:text-sm text-app-muted">Sold by {store}</p> : null}
                   </div>
-                  <Badge className="bg-app-sand text-app-brown-deep text-sm sm:text-base px-3 sm:px-4 py-1.5 sm:py-2 w-fit rounded-full">
+                  <Badge className="bg-app-mist text-app-primary-deep text-sm sm:text-base px-3 sm:px-4 py-1.5 sm:py-2 w-fit rounded-full">
                     {orderStatusLabel(order)}
                   </Badge>
                 </div>
@@ -225,7 +225,7 @@ export default function OrderInvoice() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs sm:text-sm">
                     <thead>
-                      <tr className="bg-app-sand text-app-brown-deep">
+                      <tr className="bg-app-mist text-app-primary-deep">
                         <th className="px-2 sm:px-3 py-2 text-left">Item</th>
                         <th className="px-2 sm:px-3 py-2 text-center hidden sm:table-cell">Quantity</th>
                         <th className="px-2 sm:px-3 py-2 text-right hidden md:table-cell">Unit Price</th>
@@ -286,12 +286,12 @@ export default function OrderInvoice() {
         <ScrollReveal delay={0.2}>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 no-print">
             <Link to={`/orders/${id}`} className="flex-1">
-              <Button className="w-full rounded-xl bg-app-brown text-sm text-white hover:bg-app-brown-deep sm:text-base h-10 sm:h-11">
+              <Button className="w-full rounded-xl bg-app-primary text-sm text-white hover:bg-app-primary-deep sm:text-base h-10 sm:h-11">
                 Track Order
               </Button>
             </Link>
             <Link to="/orders" className="flex-1">
-              <Button variant="outline" className="w-full rounded-xl border-app-brown bg-white text-sm text-app-brown hover:bg-app-tint sm:text-base h-10 sm:h-11">
+              <Button variant="outline" className="w-full rounded-xl border-app-primary bg-white text-sm text-app-primary hover:bg-app-tint sm:text-base h-10 sm:h-11">
                 Back to Orders
               </Button>
             </Link>

@@ -15,7 +15,7 @@ function fireOfferConfetti(originY = 0.78) {
       gravity: 1,
       ticks: 90,
       origin: { x: 0.5, y: originY },
-      colors: ["#FD920B", "#FFD814", "#16a34a", "#ffffff"],
+      colors: ["#00A6A6", "#FFF200", "#16a34a", "#ffffff"],
       disableForReducedMotion: true,
     })
   } catch {

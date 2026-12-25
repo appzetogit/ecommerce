@@ -27,7 +27,7 @@ import CardSizePicker from "./CardSizePicker"
  * photos cycle while the card is on screen.
  */
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
 const attrPairs = (variant) => {
   const a = variant?.attributes
@@ -203,7 +203,7 @@ export default function ProductCard({
     ? `${eta} min`
     : Number.isFinite(minDays) && Number.isFinite(maxDays) && maxDays > 0
       ? minDays > 0 && minDays !== maxDays ? `${minDays}-${maxDays} days` : `${maxDays} day${maxDays === 1 ? "" : "s"}`
-      : "2-4 days"
+      : ""
 
   const step = (by) => (e) => {
     e.preventDefault()
@@ -216,7 +216,7 @@ export default function ProductCard({
   return (
     <article
       ref={ref}
-      className="relative flex h-full flex-col rounded-[14px] bg-white p-[5px] font-app text-app-ink shadow-[0_2px_8px_rgba(25,20,17,0.08)] transition-shadow duration-300 hover:shadow-[0_8px_22px_rgba(25,20,17,0.12)]"
+      className="relative flex h-full flex-col rounded-[14px] bg-white p-[5px] font-app text-app-ink shadow-[0_2px_8px_rgba(3,42,39,0.08)] transition-shadow duration-300 hover:shadow-[0_8px_22px_rgba(3,42,39,0.12)]"
     >
       <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[10px] bg-app-alt" {...hoverHandlers}>
         <Link to={to} className={`absolute inset-0 block rounded-[10px] ${focusRing}`}>
@@ -240,19 +240,21 @@ export default function ProductCard({
 
         {/* Overlays: they let clicks through to the photo link beneath. */}
         {off > 0 ? (
-          <span className="pointer-events-none absolute left-0 top-0 rounded-br-[10px] bg-app-brown px-2 py-[3px] text-[10px] font-semibold leading-tight text-white">
+          <span className="pointer-events-none absolute left-0 top-0 rounded-br-[10px] bg-app-primary px-2 py-[3px] text-[10px] font-semibold leading-tight text-white">
             {off}% OFF
           </span>
         ) : null}
+        {deliveryChip ? (
         <span className="pointer-events-none absolute bottom-1.5 left-1.5 flex items-center gap-0.5 rounded-xl bg-white/[0.94] px-[7px] py-[3px] text-[10.5px] font-semibold leading-tight text-app-ink">
           {quick ? (
-            <Zap className="h-[13px] w-[13px] fill-app-brown text-app-brown" aria-hidden="true" />
+            <Zap className="h-[13px] w-[13px] fill-app-primary text-app-primary" aria-hidden="true" />
           ) : (
-            <Truck className="h-[13px] w-[13px] text-app-brown" aria-hidden="true" />
+            <Truck className="h-[13px] w-[13px] text-app-primary" aria-hidden="true" />
           )}
           <span className="sr-only">Delivery in </span>
           {deliveryChip}
         </span>
+        ) : null}
         {rating && ratingCount ? (
           <span className="pointer-events-none absolute bottom-1.5 right-1.5 flex items-center rounded-md bg-white/[0.92] px-1.5 py-[3px] text-[11px] leading-tight text-app-ink">
             <span className="sr-only">Rated </span>
@@ -287,7 +289,7 @@ export default function ProductCard({
           onClick={toggleLike}
           aria-label={liked ? `Remove ${product?.name || "product"} from wishlist` : `Save ${product?.name || "product"} to wishlist`}
           aria-pressed={liked}
-          className={`absolute right-1.5 top-1.5 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(25,20,17,0.12)] transition-transform hover:scale-105 active:scale-90 ${focusRing}`}
+          className={`absolute right-1.5 top-1.5 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(3,42,39,0.12)] transition-transform hover:scale-105 active:scale-90 ${focusRing}`}
         >
           <Heart className={`h-[17px] w-[17px] ${liked ? "fill-[#D32F2F] text-[#D32F2F]" : "text-app-muted"}`} aria-hidden="true" />
         </button>
@@ -295,7 +297,7 @@ export default function ProductCard({
 
       <div className="flex flex-1 flex-col px-1 pb-0.5 pt-1.5">
         {byline ? <p className="line-clamp-1 text-[13px] font-bold leading-[18px] text-app-ink">{byline}</p> : null}
-        <Link to={to} className={`line-clamp-2 min-h-[30px] rounded text-[11.5px] leading-[15px] text-app-muted hover:text-app-brown ${focusRing}`}>
+        <Link to={to} className={`line-clamp-2 min-h-[30px] rounded text-[11.5px] leading-[15px] text-app-muted hover:text-app-primary ${focusRing}`}>
           {product?.name}
         </Link>
         {product?.packSize ? <p className="mt-0.5 text-[10.5px] text-app-muted">{product.packSize}</p> : null}
@@ -307,7 +309,7 @@ export default function ProductCard({
               <span className="sr-only">MRP </span>₹{mrp.toLocaleString("en-IN")}
             </span>
           ) : null}
-          {off > 0 ? <span className="text-[11.5px] font-bold text-app-brown">{off}% OFF</span> : null}
+          {off > 0 ? <span className="text-[11.5px] font-bold text-app-primary">{off}% OFF</span> : null}
         </p>
         {showSizes && sizeNames.length > 1 ? (
           <p className="mt-0.5 line-clamp-1 text-[10.5px] text-app-muted">Sizes: {sizeNames.join(" · ")}</p>
@@ -321,7 +323,7 @@ export default function ProductCard({
         {onAction ? (
           <div className="mt-auto pt-2">
             {qty > 0 ? (
-              <div className="flex h-[38px] items-center justify-between rounded-[10px] bg-app-brown text-white" role="group" aria-label={`${product?.name || "Product"} in cart`}>
+              <div className="flex h-[38px] items-center justify-between rounded-[10px] bg-app-primary text-white" role="group" aria-label={`${product?.name || "Product"} in cart`}>
                 <button
                   type="button"
                   onClick={step(-1)}
@@ -355,7 +357,7 @@ export default function ProductCard({
                 }}
                 aria-expanded={hasOptions ? picking : undefined}
                 aria-haspopup={hasOptions ? "dialog" : undefined}
-                className={`flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border-[1.5px] border-app-brown px-1.5 text-[12.5px] font-bold text-app-brown transition hover:bg-app-tint active:scale-[0.98] disabled:cursor-not-allowed disabled:border-app-alt disabled:bg-app-alt disabled:text-[#BDB5AE] disabled:hover:bg-app-alt disabled:active:scale-100 ${focusRing}`}
+                className={`flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border-[1.5px] border-app-primary px-1.5 text-[12.5px] font-bold text-app-primary transition hover:bg-app-tint active:scale-[0.98] disabled:cursor-not-allowed disabled:border-app-alt disabled:bg-app-alt disabled:text-[#A3BFBD] disabled:hover:bg-app-alt disabled:active:scale-100 ${focusRing}`}
               >
                 <ShoppingCart className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
                 {soldOut ? soldOutLabel : actionLabel}

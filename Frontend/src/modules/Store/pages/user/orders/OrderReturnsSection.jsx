@@ -225,10 +225,10 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
       disabled={disabled}
       aria-pressed={active}
       className={`flex flex-1 items-start gap-2 rounded-xl border p-3 text-left transition-colors disabled:opacity-50 ${
-        active ? "border-[#EA580C] bg-[#FFF1E7]" : "border-gray-200 dark:border-zinc-700"
+        active ? "border-[#007373] bg-[#E3F5F4]" : "border-gray-200 dark:border-zinc-700"
       }`}
     >
-      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${active ? "text-[#EA580C]" : "text-gray-500"}`} aria-hidden="true" />
+      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${active ? "text-[#007373]" : "text-gray-500"}`} aria-hidden="true" />
       <span>
         <span className="block text-[13px] font-bold text-gray-900 dark:text-white">{title}</span>
         <span className="block text-[11px] text-gray-500">{text}</span>
@@ -252,7 +252,7 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
             {lines.map((l) => {
               const n = qty[key(l)] || 0
               return (
-                <div key={key(l)} className={`flex items-center gap-3 rounded-xl border p-2.5 ${n ? "border-[#EA580C]" : "border-gray-200 dark:border-zinc-700"}`}>
+                <div key={key(l)} className={`flex items-center gap-3 rounded-xl border p-2.5 ${n ? "border-[#007373]" : "border-gray-200 dark:border-zinc-700"}`}>
                   {l.image ? <img src={l.image} alt="" className="h-12 w-10 shrink-0 rounded-md object-cover" /> : null}
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[13px] font-semibold text-gray-900 dark:text-gray-100">{l.name}</p>
@@ -277,7 +277,7 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
                 onClick={() => setReason(r)}
                 aria-pressed={reason === r}
                 className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold ${
-                  reason === r ? "border-[#EA580C] bg-[#FFF1E7] text-[#C2410C]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
+                  reason === r ? "border-[#007373] bg-[#E3F5F4] text-[#00605F]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
                 }`}
               >
                 {r}
@@ -341,7 +341,7 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
                           onClick={() => setSwap((s) => ({ ...s, [key(l)]: o.variantId }))}
                           aria-pressed={current === o.variantId}
                           className={`flex items-center gap-1 rounded-lg border px-3 py-1.5 text-[12px] font-semibold disabled:line-through disabled:opacity-40 ${
-                            current === o.variantId ? "border-[#EA580C] bg-[#FFF1E7] text-[#C2410C]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
+                            current === o.variantId ? "border-[#007373] bg-[#E3F5F4] text-[#00605F]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
                           }`}
                         >
                           {current === o.variantId ? <Check className="h-3 w-3" aria-hidden="true" /> : null}
@@ -361,11 +361,11 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
               {resolution === "replacement" ? "If we can't send it, refund to" : "Refund to"}
             </legend>
             <label className="flex items-center gap-2">
-              <input type="radio" name="refundTo" className="accent-[#EA580C]" checked={refundTo === "original"} onChange={() => setRefundTo("original")} />
+              <input type="radio" name="refundTo" className="accent-[#007373]" checked={refundTo === "original"} onChange={() => setRefundTo("original")} />
               {cash ? "Wallet (Paid in Cash)" : "Original Payment Method"}
             </label>
             <label className="flex items-center gap-2">
-              <input type="radio" name="refundTo" className="accent-[#EA580C]" checked={refundTo === "coins"} onChange={() => setRefundTo("coins")} />
+              <input type="radio" name="refundTo" className="accent-[#007373]" checked={refundTo === "coins"} onChange={() => setRefundTo("coins")} />
               Coins, to spend on your next order
             </label>
           </fieldset>
@@ -379,7 +379,7 @@ function ReturnRequestSheet({ orderId, info, onClose, onDone }) {
           type="button"
           onClick={submit}
           disabled={submitting || uploading || !picked.length || !reason}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#EA580C] font-bold text-white disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#007373] font-bold text-white disabled:opacity-50"
         >
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           {resolution === "replacement" ? "Request Replacement" : "Request Return"}

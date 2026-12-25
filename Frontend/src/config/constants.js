@@ -1,6 +1,6 @@
 export const APP_CONFIG = {
   // Shown only until business settings load; the admin-set company name wins.
-  NAME: String(import.meta.env.VITE_BRAND_NAME || 'The Warehousess').trim(),
+  NAME: String(import.meta.env.VITE_BRAND_NAME || 'Appzeto Ecommerce').trim(),
   VERSION: '1.0.0',
 };
 

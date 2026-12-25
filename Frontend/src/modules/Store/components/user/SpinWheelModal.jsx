@@ -8,20 +8,20 @@ import { spinAPI } from "@store/api"
 import { isModuleAuthenticated } from "@store/utils/auth"
 
 const DEFAULT_SEGMENTS = [
-  { id: 1, label: "10 Coins", type: "coins", value: 10, color: "#58321D" },
-  { id: 2, label: "25 Coins", type: "coins", value: 25, color: "#E9C19A" },
-  { id: 3, label: "Better Luck", type: "none", value: 0, color: "#A15C35" },
-  { id: 4, label: "50 Coins", type: "coins", value: 50, color: "#F8F1EA" },
-  { id: 5, label: "5 Coins", type: "coins", value: 5, color: "#3A2619" },
-  { id: 6, label: "100 Coins 🌟", type: "coins", value: 100, color: "#D8A577" },
+  { id: 1, label: "10 Coins", type: "coins", value: 10, color: "#007373" },
+  { id: 2, label: "25 Coins", type: "coins", value: 25, color: "#FFF200" },
+  { id: 3, label: "Better Luck", type: "none", value: 0, color: "#008080" },
+  { id: 4, label: "50 Coins", type: "coins", value: 50, color: "#F2FAF9" },
+  { id: 5, label: "5 Coins", type: "coins", value: 5, color: "#04504E" },
+  { id: 6, label: "100 Coins 🌟", type: "coins", value: 100, color: "#7FD6D1" },
 ]
 
 // The wheel's slices in the app palette. Slices still on the old built-in
 // colours (bright amber, violet, …) take these by position; colours an
 // admin picked themselves are kept.
-const APP_SLICES = ["#58321D", "#E9C19A", "#A15C35", "#F8F1EA", "#3A2619", "#D8A577", "#7A4A2C", "#F1E4D6"]
+const APP_SLICES = ["#007373", "#FFF200", "#008080", "#F2FAF9", "#04504E", "#7FD6D1", "#00605F", "#DDF3F1"]
 const LEGACY_SLICES = new Set(
-  ["#f59e0b", "#8b5cf6", "#6b7280", "#64748b", "#10b981", "#3b82f6", "#ec4899", "#ef4444", "#14b8a6"]
+  ["#f59e0b", "#1B8A66", "#6b7280", "#64748b", "#10b981", "#008C8C", "#ec4899", "#ef4444", "#14b8a6"]
 )
 const sliceColor = (seg, i) => {
   const c = String(seg?.color || "").toLowerCase()
@@ -183,7 +183,7 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
           particleCount: 90,
           spread: 80,
           origin: { y: 0.6 },
-          colors: ["#58321D", "#A15C35", "#E9C19A", "#F8F1EA", "#3A2619"],
+          colors: ["#007373", "#008080", "#FFF200", "#F2FAF9", "#04504E"],
         })
 
         if (isAuthenticatedUser) {
@@ -211,30 +211,30 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-b from-app-brown via-app-brown-deep to-app-brown-darker p-6 border-2 border-app-champagne/40 shadow-2xl text-white text-center font-app"
+          className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-b from-app-primary via-app-primary-deep to-app-primary-darker p-6 border-2 border-app-pop/40 shadow-2xl text-white text-center font-app"
         >
           {/* Ambient Corner Glow */}
-          <div className="absolute -top-16 -left-16 w-36 h-36 bg-app-champagne/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -right-16 w-36 h-36 bg-app-brown-mid/30 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-16 -left-16 w-36 h-36 bg-app-pop/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-16 -right-16 w-36 h-36 bg-app-primary-mid/30 rounded-full blur-3xl pointer-events-none" />
 
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-app-champagne/80 hover:text-white transition cursor-pointer z-30"
+            className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-app-pop/80 hover:text-white transition cursor-pointer z-30"
           >
             <X className="w-5 h-5" />
           </button>
 
           {/* Title badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-2 rounded-full bg-app-champagne/15 border border-app-champagne/30 text-app-champagne text-xs font-bold tracking-wide uppercase shadow-inner">
-            <Sparkles className="w-3.5 h-3.5 text-app-champagne animate-spin [animation-duration:5s]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-2 rounded-full bg-app-pop/15 border border-app-pop/30 text-app-pop text-xs font-bold tracking-wide uppercase shadow-inner">
+            <Sparkles className="w-3.5 h-3.5 text-app-pop animate-spin [animation-duration:5s]" />
             Daily Lucky Wheel
           </div>
 
-          <h2 className="font-app-display text-[34px] sm:text-[40px] font-bold leading-tight text-app-champagne">
+          <h2 className="font-app-display text-[34px] sm:text-[40px] font-bold leading-tight text-app-pop">
             Spin & Win Coins
           </h2>
-          <p className="text-xs text-app-cream/80 mt-1 mb-5">
+          <p className="text-xs text-app-page/80 mt-1 mb-5">
             Win free coins to get instant discounts on your orders!
           </p>
 
@@ -247,13 +247,13 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
               }`}
             >
               <div
-                className="w-7 h-9 bg-gradient-to-b from-app-cream to-app-champagne shadow-xl drop-shadow-[0_0_10px_rgba(233,193,154,0.8)] border-t border-white"
+                className="w-7 h-9 bg-gradient-to-b from-app-page to-app-pop shadow-xl drop-shadow-[0_0_10px_rgba(255,242,0,0.8)] border-t border-white"
                 style={{ clipPath: "polygon(50% 100%, 0 0, 100% 0)" }}
               />
             </div>
 
             {/* Glowing outer aura ring */}
-            <div className="absolute inset-0 rounded-full border-4 border-app-champagne/60 shadow-[0_0_30px_rgba(233,193,154,0.35)] animate-pulse pointer-events-none" />
+            <div className="absolute inset-0 rounded-full border-4 border-app-pop/60 shadow-[0_0_30px_rgba(255,242,0,0.35)] animate-pulse pointer-events-none" />
 
             {/* SVG Wheel */}
             <motion.div
@@ -285,7 +285,7 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
                         <path
                           d={pathData}
                           fill={sliceColor(seg, i)}
-                          stroke="#2A1A11"
+                          stroke="#032A27"
                           strokeWidth="2.5"
                         />
                         <g transform={`rotate(${midAngle}) translate(${radius * 0.65}, 0)`}>
@@ -293,7 +293,7 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
                             transform="rotate(90)"
                             textAnchor="middle"
                             alignmentBaseline="middle"
-                            fill={isLight(sliceColor(seg, i)) ? "#2A180E" : "#ffffff"}
+                            fill={isLight(sliceColor(seg, i)) ? "#032A27" : "#ffffff"}
                             fontSize="11"
                             fontWeight="700"
                             fontFamily="Poppins, sans-serif"
@@ -310,12 +310,12 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
             </motion.div>
 
             {/* Center Spin Button / Hub */}
-            <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-gradient-to-br from-app-cream via-app-champagne to-app-brown-mid border-2 border-white shadow-2xl flex items-center justify-center z-20">
+            <div className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-gradient-to-br from-app-page via-app-pop to-app-primary-mid border-2 border-white shadow-2xl flex items-center justify-center z-20">
               <button
                 onClick={handleSpin}
                 disabled={!isGuest && (isSpinning || !canSpin)}
                 aria-label={isGuest ? "Sign in to spin" : "Spin the wheel"}
-                className="w-full h-full rounded-full flex flex-col items-center justify-center text-[11px] font-black uppercase tracking-tight text-app-brown-ink transition hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed shadow-inner"
+                className="w-full h-full rounded-full flex flex-col items-center justify-center text-[11px] font-black uppercase tracking-tight text-app-primary-ink transition hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed shadow-inner"
               >
                 {isGuest ? (
                   <span className="leading-tight">Sign<br />in</span>
@@ -329,15 +329,15 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
             <motion.div
               initial={{ opacity: 0, scale: 0.85, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              className="p-4 mb-4 rounded-2xl bg-app-champagne/10 border border-app-champagne/45 text-center shadow-lg"
+              className="p-4 mb-4 rounded-2xl bg-app-pop/10 border border-app-pop/45 text-center shadow-lg"
             >
               {wonResult.type === "coins" && wonResult.value > 0 ? (
                 <div>
                   <div className="text-3xl mb-1">🎁</div>
-                  <div className="font-app-display font-bold text-app-champagne text-2xl">
+                  <div className="font-app-display font-bold text-app-pop text-2xl">
                     You Won {wonResult.value} Coins!
                   </div>
-                  <p className="text-xs text-app-cream/85 mt-1 mb-3">
+                  <p className="text-xs text-app-page/85 mt-1 mb-3">
                     {isGuest
                       ? "Sign in to save these coins to your wallet and get discounts!"
                       : wonUse && wonUse.usable < wonResult.value
@@ -351,7 +351,7 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
                         onClose()
                         navigate("/auth/login")
                       }}
-                      className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-app-champagne text-app-brown-ink font-bold text-xs shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer"
+                      className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-app-pop text-app-primary-ink font-bold text-xs shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer"
                     >
                       <LogIn className="w-3.5 h-3.5" />
                       Sign in to Claim Coins
@@ -362,8 +362,8 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
               ) : (
                 <div>
                   <div className="text-2xl mb-1">☘️</div>
-                  <div className="font-bold text-app-cream">Better Luck Next Time!</div>
-                  <div className="text-xs text-app-cream/70 mt-1">
+                  <div className="font-bold text-app-page">Better Luck Next Time!</div>
+                  <div className="text-xs text-app-page/70 mt-1">
                     Come back tomorrow for another guaranteed free spin!
                   </div>
                 </div>
@@ -372,19 +372,19 @@ export default function SpinWheelModal({ isOpen, onClose, onRewardEarned }) {
           )}
 
           {/* Footer Info */}
-          <div className="flex items-center justify-between text-xs text-app-cream/85 pt-3 border-t border-app-champagne/20">
+          <div className="flex items-center justify-between text-xs text-app-page/85 pt-3 border-t border-app-pop/20">
             <div className="flex items-center gap-1.5 font-medium">
-              <Coins className="w-4 h-4 text-app-champagne" />
+              <Coins className="w-4 h-4 text-app-pop" />
               <span>
                 Balance:{" "}
-                <strong className="text-app-champagne">
+                <strong className="text-app-pop">
                   {isGuest ? "0 (Guest)" : `${coinBalance} Coins`}
                 </strong>
               </span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-app-cream/60" />
-              <span className={canSpin || isGuest ? "text-app-champagne font-semibold" : "text-app-cream/60"}>
+              <Clock className="w-3.5 h-3.5 text-app-page/60" />
+              <span className={canSpin || isGuest ? "text-app-pop font-semibold" : "text-app-page/60"}>
                 {isGuest
                   ? "Sign in to spin"
                   : canSpin

@@ -299,7 +299,7 @@ export default function PhoneNumbersPage() {
                   disabled={!phoneNumber.trim()}
                   className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-colors ${
                     phoneNumber.trim()
-                      ? "bg-black text-white hover:bg-gray-800"
+                      ? "bg-app-primary text-white hover:bg-app-primary-deep"
                       : "bg-gray-300 text-gray-500 cursor-not-allowed"
                   }`}
                 >
@@ -350,7 +350,7 @@ export default function PhoneNumbersPage() {
                       }}
                       className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors flex items-center gap-3 ${
                         countryCode === country.code
-                          ? "bg-gray-900 text-white"
+                          ? "bg-app-primary text-white"
                           : "bg-gray-50 text-gray-900 hover:bg-gray-100"
                       }`}
                     >
@@ -447,7 +447,7 @@ export default function PhoneNumbersPage() {
                   disabled={otp.join("").length !== 6}
                   className={`flex-1 py-3 px-4 rounded-lg text-sm font-semibold transition-colors ${
                     otp.join("").length === 6
-                      ? "bg-black text-white hover:bg-gray-800"
+                      ? "bg-app-primary text-white hover:bg-app-primary-deep"
                       : "bg-gray-300 text-gray-500 cursor-not-allowed"
                   }`}
                 >

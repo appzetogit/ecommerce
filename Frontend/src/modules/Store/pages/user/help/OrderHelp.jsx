@@ -134,7 +134,7 @@ const statusColor = (order) => {
   const status = String(order?.orderStatus || order?.status || "")
   if (status === "delivered") return "bg-green-600 text-white"
   if (isCancelledStatus(status)) return "bg-red-600 text-white"
-  return "bg-wh-brand text-wh-text"
+  return "bg-wh-brand text-white"
 }
 
 export default function OrderHelp() {
@@ -190,7 +190,7 @@ export default function OrderHelp() {
 
   if (loading) {
     return (
-      <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 p-4">
+      <AnimatedPage className="min-h-screen bg-app-page p-4">
         <div className="max-w-4xl mx-auto text-center py-20">
           <div className="w-8 h-8 border-2 border-wh-brand border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-muted-foreground">Loading your order...</p>
@@ -202,7 +202,7 @@ export default function OrderHelp() {
   if (!order) {
     const notFound = error === "not_found"
     return (
-      <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 p-4">
+      <AnimatedPage className="min-h-screen bg-app-page p-4">
         <div className="max-w-4xl mx-auto">
           <Card>
             <CardContent className="py-12 text-center">
@@ -235,7 +235,7 @@ export default function OrderHelp() {
   const delivered = String(order.orderStatus || "") === "delivered"
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 dark:from-[#0a0a0a] dark:via-[#0a0a0a] dark:to-[#0a0a0a] p-4 md:p-6 lg:p-8">
+    <AnimatedPage className="min-h-screen bg-app-page dark:bg-[#0a0a0a] p-4 md:p-6 lg:p-8">
       <div className="max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto space-y-4 md:space-y-5 lg:space-y-6">
         {/* Header */}
         <ScrollReveal>
@@ -317,7 +317,7 @@ export default function OrderHelp() {
                   <Card key={issue.id}>
                     <CardHeader className="p-4 md:p-5 lg:p-6">
                       <div className="flex items-start gap-3 md:gap-4">
-                        <div className="p-2 md:p-3 bg-yellow-100 rounded-lg">
+                        <div className="p-2 md:p-3 bg-app-mist rounded-lg">
                           <Icon className="h-4 w-4 md:h-5 md:w-5 text-wh-brand-ink" />
                         </div>
                         <div className="flex-1">
@@ -344,7 +344,7 @@ export default function OrderHelp() {
                             key={idx}
                             variant={idx === 0 ? "default" : "outline"}
                             size="sm"
-                            className={idx === 0 ? "bg-wh-brand text-wh-text hover:opacity-90" : ""}
+                            className={idx === 0 ? "bg-wh-brand text-white hover:opacity-90" : ""}
                             onClick={() => handleAction(action.path)}
                           >
                             {action.label}
@@ -361,7 +361,7 @@ export default function OrderHelp() {
 
         {/* Quick Actions */}
         <ScrollReveal delay={0.3}>
-          <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200 shadow-lg">
+          <Card className="bg-app-tint border-app-line shadow-lg">
             <CardHeader className="p-4 md:p-5 lg:p-6">
               <CardTitle className="flex items-center gap-2 text-lg md:text-xl lg:text-2xl">
                 <HelpCircle className="h-4 w-4 md:h-5 md:w-5 text-wh-brand-ink" />
@@ -445,7 +445,7 @@ export default function OrderHelp() {
                 </div>
               ) : null}
               <Link to={complaintPath} className="block">
-                <Button className="w-full bg-wh-brand text-wh-text hover:opacity-90">
+                <Button className="w-full bg-wh-brand text-white hover:opacity-90">
                   <MessageCircle className="h-4 w-4 mr-2" />
                   Raise a Complaint
                 </Button>

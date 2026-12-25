@@ -295,30 +295,32 @@ export default function SignupStep1() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-app-page font-app text-app-ink">
       {/* Header */}
-      <div className="bg-white px-4 py-3 flex items-center gap-4 border-b border-gray-200">
+      <div className="bg-white px-4 py-3 flex items-center gap-3 border-b border-app-line">
         <button
+          type="button"
           onClick={goBack}
-          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+          aria-label="Back"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-app-alt text-app-ink active:scale-95"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-medium">Complete Your Profile</h1>
+        <h1 className="font-app-display text-[22px] font-extrabold leading-tight">Join as a rider</h1>
       </div>
 
       {/* Content */}
-      <div className="px-4 py-6">
+      <div className="mx-auto max-w-xl px-4 py-6">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Basic Details</h2>
-          <p className="text-sm text-gray-600">Please provide your information to continue</p>
+          <h2 className="text-[24px] font-app-display font-extrabold text-app-ink mb-1">Your details</h2>
+          <p className="text-[15.5px] text-app-muted">Step 1 of 2. Fields marked * are needed.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Full Name <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Full Name <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -326,16 +328,16 @@ export default function SignupStep1() {
               value={formData.name}
               onChange={handleChange}
               inputMode="text"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.name ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.name ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="Enter your full name"
             />
-            {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+            {errors.name && <p className="text-red-700 text-sm mt-1">{errors.name}</p>}
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
               Email (Optional)
             </label>
             <input
@@ -347,74 +349,74 @@ export default function SignupStep1() {
               autoCorrect="off"
               autoComplete="email"
               inputMode="email"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.email ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.email ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="Enter your email"
             />
-            {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+            {errors.email && <p className="text-red-700 text-sm mt-1">{errors.email}</p>}
           </div>
 
           {/* Address */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Address <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Address <span className="text-red-600">*</span>
             </label>
             <textarea
               name="address"
               value={formData.address}
               onChange={handleChange}
               rows={3}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.address ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.address ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="Enter your address"
             />
-            {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
+            {errors.address && <p className="text-red-700 text-sm mt-1">{errors.address}</p>}
           </div>
 
           {/* City and State */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                City <span className="text-red-500">*</span>
+              <label className="block text-[15px] font-semibold text-app-ink mb-1">
+                City <span className="text-red-600">*</span>
               </label>
               <input
                 type="text"
                 name="city"
                 value={formData.city}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.city ? "border-red-500" : "border-gray-300"
+                className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.city ? "border-red-500" : "border-app-line"
                   }`}
                 placeholder="City"
               />
-              {errors.city && <p className="text-red-500 text-sm mt-1">{errors.city}</p>}
+              {errors.city && <p className="text-red-700 text-sm mt-1">{errors.city}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                State <span className="text-red-500">*</span>
+              <label className="block text-[15px] font-semibold text-app-ink mb-1">
+                State <span className="text-red-600">*</span>
               </label>
               <input
                 type="text"
                 name="state"
                 value={formData.state}
                 onChange={handleChange}
-                className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.state ? "border-red-500" : "border-gray-300"
+                className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.state ? "border-red-500" : "border-app-line"
                   }`}
                 placeholder="State"
               />
-              {errors.state && <p className="text-red-500 text-sm mt-1">{errors.state}</p>}
+              {errors.state && <p className="text-red-700 text-sm mt-1">{errors.state}</p>}
             </div>
           </div>
 
           {/* Vehicle Type */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Vehicle Type <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Vehicle Type <span className="text-red-600">*</span>
             </label>
             <select
               name="vehicleType"
               value={formData.vehicleType}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full bg-white px-4 py-3 text-[16px] border-2 border-app-line rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25"
             >
               <option value="bike">Bike</option>
               <option value="scooter">Scooter</option>
@@ -425,7 +427,7 @@ export default function SignupStep1() {
 
           {/* Vehicle Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
               Vehicle Name/Model (Optional)
             </label>
             <input
@@ -433,15 +435,15 @@ export default function SignupStep1() {
               name="vehicleName"
               value={formData.vehicleName}
               onChange={handleChange}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full bg-white px-4 py-3 text-[16px] border-2 border-app-line rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25"
               placeholder="e.g., Honda Activa"
             />
           </div>
 
           {/* Vehicle Number */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Vehicle Number <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Vehicle Number <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -449,16 +451,16 @@ export default function SignupStep1() {
               value={formData.vehicleNumber}
               onChange={handleChange}
               maxLength={10}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.vehicleNumber ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.vehicleNumber ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="e.g., MH12AB1234"
             />
-            {errors.vehicleNumber && <p className="text-red-500 text-sm mt-1">{errors.vehicleNumber}</p>}
+            {errors.vehicleNumber && <p className="text-red-700 text-sm mt-1">{errors.vehicleNumber}</p>}
           </div>
 
           {/* RC Number */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
               RC Number (Optional)
             </label>
             <input
@@ -467,17 +469,17 @@ export default function SignupStep1() {
               value={formData.rcNumber}
               onChange={handleChange}
               maxLength={20}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 uppercase ${errors.rcNumber ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 uppercase ${errors.rcNumber ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="Vehicle registration certificate number"
             />
-            {errors.rcNumber && <p className="text-red-500 text-sm mt-1">{errors.rcNumber}</p>}
+            {errors.rcNumber && <p className="text-red-700 text-sm mt-1">{errors.rcNumber}</p>}
           </div>
 
           {/* Driving License Number */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Driving License Number <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Driving License Number <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -485,16 +487,16 @@ export default function SignupStep1() {
               value={formData.drivingLicenseNumber}
               onChange={handleChange}
               maxLength={16}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 uppercase ${errors.drivingLicenseNumber ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 uppercase ${errors.drivingLicenseNumber ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="e.g., MH1220110012345"
             />
-            {errors.drivingLicenseNumber && <p className="text-red-500 text-sm mt-1">{errors.drivingLicenseNumber}</p>}
+            {errors.drivingLicenseNumber && <p className="text-red-700 text-sm mt-1">{errors.drivingLicenseNumber}</p>}
           </div>
 
           {/* PAN Number */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
               PAN Number (Optional)
             </label>
             <input
@@ -503,17 +505,17 @@ export default function SignupStep1() {
               value={formData.panNumber}
               onChange={handleChange}
               maxLength={10}
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 uppercase ${errors.panNumber ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 uppercase ${errors.panNumber ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="ABCDE1234F"
             />
-            {errors.panNumber && <p className="text-red-500 text-sm mt-1">{errors.panNumber}</p>}
+            {errors.panNumber && <p className="text-red-700 text-sm mt-1">{errors.panNumber}</p>}
           </div>
 
           {/* Aadhar Number */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Aadhar Number <span className="text-red-500">*</span>
+            <label className="block text-[15px] font-semibold text-app-ink mb-1">
+              Aadhar Number <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
@@ -522,15 +524,15 @@ export default function SignupStep1() {
               onChange={handleChange}
               maxLength={12}
               inputMode="numeric"
-              className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${errors.aadharNumber ? "border-red-500" : "border-gray-300"
+              className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${errors.aadharNumber ? "border-red-500" : "border-app-line"
                 }`}
               placeholder="123456789012"
             />
-            {errors.aadharNumber && <p className="text-red-500 text-sm mt-1">{errors.aadharNumber}</p>}
+            {errors.aadharNumber && <p className="text-red-700 text-sm mt-1">{errors.aadharNumber}</p>}
           </div>
 
           {/* Bank Details (Optional) */}
-          <div className="bg-white rounded-lg p-4 border border-gray-200">
+          <div className="bg-white rounded-2xl p-4 border-2 border-app-line">
             <button
               type="button"
               onClick={() => setShowBank((open) => !open)}
@@ -538,10 +540,10 @@ export default function SignupStep1() {
               aria-expanded={showBank}
             >
               <span>
-                <span className="block text-sm font-medium text-gray-700">Bank Account (Optional)</span>
-                <span className="block text-xs text-gray-500 mt-0.5">For payouts. You can add it later from your profile.</span>
+                <span className="block text-[15px] font-semibold text-app-ink">Bank Account (Optional)</span>
+                <span className="block text-[13.5px] text-app-muted mt-0.5">For payouts. You can add it later from your profile.</span>
               </span>
-              <span className="text-sm font-bold text-[#00B761]">{showBank ? "Hide" : "Add"}</span>
+              <span className="text-sm font-bold text-app-primary">{showBank ? "Hide" : "Add"}</span>
             </button>
 
             {showBank && (
@@ -553,7 +555,7 @@ export default function SignupStep1() {
                   { name: "bankName", label: "Bank Name", placeholder: "e.g., State Bank of India", inputMode: "text" }
                 ].map((field) => (
                   <div key={field.name}>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">{field.label}</label>
+                    <label className="block text-[15px] font-semibold text-app-ink mb-1">{field.label}</label>
                     <input
                       type="text"
                       name={field.name}
@@ -562,11 +564,11 @@ export default function SignupStep1() {
                       inputMode={field.inputMode}
                       maxLength={field.maxLength}
                       autoComplete="off"
-                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 ${field.uppercase ? "uppercase " : ""}${errors[field.name] ? "border-red-500" : "border-gray-300"
+                      className={`w-full bg-white px-4 py-3 text-[16px] border-2 rounded-2xl focus:outline-none focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 ${field.uppercase ? "uppercase " : ""}${errors[field.name] ? "border-red-500" : "border-app-line"
                         }`}
                       placeholder={field.placeholder}
                     />
-                    {errors[field.name] && <p className="text-red-500 text-sm mt-1">{errors[field.name]}</p>}
+                    {errors[field.name] && <p className="text-red-700 text-sm mt-1">{errors[field.name]}</p>}
                   </div>
                 ))}
               </div>
@@ -577,10 +579,7 @@ export default function SignupStep1() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`w-full py-4 rounded-lg font-bold text-white text-base transition-colors mt-6 ${isSubmitting
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-[#00B761] hover:bg-[#00A055]"
-              }`}
+            className="az-btn az-btn-pop mt-6 w-full disabled:cursor-not-allowed disabled:opacity-55"
           >
             {isSubmitting ? "Saving..." : "Continue"}
           </button>

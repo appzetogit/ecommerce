@@ -31,17 +31,17 @@ const DeliveryInstructionsPanel = ({ note, deliveryInstructions }) => {
             <Package className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-[10px] font-black text-white uppercase tracking-[0.2em]">
+            <p className="text-[12px] font-bold text-white">
               Delivery instruction
             </p>
-            <p className="text-[11px] font-semibold text-white/90">
+            <p className="text-[12px] font-semibold text-white/90">
               Read before handover
             </p>
           </div>
         </div>
       </div>
       <div className="bg-orange-50 px-5 py-4">
-        <p className="text-sm font-bold text-gray-950 leading-relaxed wrap-break-word">
+        <p className="text-sm font-bold text-app-ink leading-relaxed wrap-break-word">
           “{text}”
         </p>
       </div>
@@ -121,8 +121,8 @@ const OtpModal = ({ order, onVerified, onClose }) => {
                  <ShieldCheck className="w-8 h-8" />
                </div>
                <div>
-                 <h2 className="text-2xl font-black text-gray-900 tracking-tight">Handover Code</h2>
-                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Step 1 of 2 • Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
+                 <h2 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">Handover Code</h2>
+                 <p className="text-[12px] font-bold text-app-muted">Step 1 of 2 • Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
                </div>
              </div>
              <div className="flex items-center gap-2">
@@ -154,7 +154,7 @@ const OtpModal = ({ order, onVerified, onClose }) => {
                 onChange={(e) => handleOtpChange(i, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(i, e)}
                 className={`w-16 h-20 bg-gray-50 border-2 rounded-[1.5rem] text-center text-3xl font-black transition-all ${
-                  isOtpVerified ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-inner' : 'border-gray-100 focus:border-emerald-600 focus:bg-white text-gray-900'
+                  isOtpVerified ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-inner' : 'border-gray-100 focus:border-emerald-600 focus:bg-white text-app-ink'
                 }`}
               />
             ))}
@@ -165,11 +165,11 @@ const OtpModal = ({ order, onVerified, onClose }) => {
           <div className="pt-6">
             <ActionSlider 
               key="action-otp"
-              label={isVerifyingOtp ? "Verifying..." : isAlreadyVerified ? "Code verified ✓" : "Slide to Verify OTP"} 
+              label={isVerifyingOtp ? "Verifying..." : isAlreadyVerified ? "Code verified" : "Slide to Verify OTP"} 
               successLabel="Verified!"
               disabled={otp.some(d => !d) || isVerifyingOtp || isOtpVerified || isAlreadyVerified}
               onConfirm={verifyOtp}
-              color="bg-gray-950"
+              color="bg-app-primary-darker"
             />
           </div>
         </div>
@@ -273,7 +273,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
         toast.error("Could not generate QR code");
       }
     } catch (e) {
-      toast.error("QR Generation failed");
+      toast.error("Could not make the QR code");
     } finally {
       setIsGeneratingQr(false);
     }
@@ -317,8 +317,8 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                    {isCashAccepted ? <CheckCircle2 className="w-8 h-8" /> : <DollarSign className="w-8 h-8" />}
                  </div>
                  <div>
-                   <h2 className="text-2xl font-black text-gray-900 tracking-tight">Collect Payment</h2>
-                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Step 2 of 2 • Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
+                   <h2 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">Collect Payment</h2>
+                   <p className="text-[12px] font-bold text-app-muted">Step 2 of 2 • Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
                  </div>
                </div>
                <div className="flex items-center gap-2">
@@ -345,7 +345,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                </div>
 
                <div className="relative z-10">
-                 <p className="text-amber-700 text-[10px] font-black uppercase tracking-[0.25em] mb-2">
+                 <p className="text-amber-700 text-[12px] font-bold mb-2">
                     {isPaid ? "Payment Already Settled" : isCashAccepted ? "Collect Cash" : "Amount to Collect"}
                  </p>
                  <div className="flex items-baseline gap-1 mb-3">
@@ -353,12 +353,12 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                     <p className="text-amber-950 text-5xl font-black tracking-tighter leading-none">{amountToCollect.toFixed(2)}</p>
                  </div>
                  {isPaid ? (
-                   <div className="inline-flex items-center gap-2 bg-emerald-500 text-white pl-3 pr-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-500/20">
+                   <div className="inline-flex items-center gap-2 bg-emerald-500 text-white pl-3 pr-4 py-1.5 rounded-full text-[12px] font-bold shadow-lg shadow-emerald-500/20">
                      <CheckCircle2 className="w-3.5 h-3.5" />
                      Payment Received
                    </div>
                  ) : isCashAccepted && (
-                   <div className="inline-flex items-center gap-2 bg-blue-500 text-white pl-3 pr-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">
+                   <div className="inline-flex items-center gap-2 bg-blue-500 text-white pl-3 pr-4 py-1.5 rounded-full text-[12px] font-bold shadow-lg shadow-blue-500/20">
                      <DollarSign className="w-3.5 h-3.5" />
                      Collecting Cash
                    </div>
@@ -371,7 +371,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                    <button 
                      onClick={generateQr}
                      disabled={isGeneratingQr || isSwitchingToCash}
-                     className={`w-full py-5 bg-white border-2 text-[11px] font-black uppercase tracking-[0.15em] flex items-center justify-center gap-3 shadow-xl shadow-amber-900/5 active:scale-95 transition-all rounded-2xl ${isCashAccepted ? 'border-gray-100 text-gray-400 opacity-50' : 'border-amber-200 text-amber-800'}`}
+                     className={`w-full py-5 bg-white border-2 text-[12px] font-bold flex items-center justify-center gap-3 shadow-xl shadow-amber-900/5 active:scale-95 transition-all rounded-2xl ${isCashAccepted ? 'border-gray-100 text-app-muted opacity-50' : 'border-amber-200 text-amber-800'}`}
                    >
                      {isGeneratingQr ? <Loader2 className="w-5 h-5 animate-spin" /> : <QrCode className="w-5 h-5" />}
                      Show Payment QR
@@ -382,13 +382,13 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                    {isCashAccepted ? (
                      <div className="w-full py-4 bg-blue-50 border-2 border-blue-400 rounded-2xl flex items-center justify-center gap-3">
                        <CheckCircle2 className="w-5 h-5 text-blue-600" />
-                       <span className="text-blue-700 font-black text-[11px] uppercase tracking-[0.15em]">Cash Collection Mode</span>
+                       <span className="text-blue-700 font-bold text-[12px]">Collecting cash</span>
                      </div>
                    ) : (
                      <button 
                        onClick={handleTakeCash}
                        disabled={isGeneratingQr || isSwitchingToCash}
-                       className="w-full py-5 bg-white border-2 border-gray-200 text-gray-700 text-[11px] font-black uppercase tracking-[0.15em] flex items-center justify-center gap-3 shadow-xl active:scale-95 transition-all rounded-2xl"
+                       className="w-full py-5 bg-white border-2 border-gray-200 text-gray-700 text-[12px] font-bold flex items-center justify-center gap-3 shadow-xl active:scale-95 transition-all rounded-2xl"
                      >
                        {isSwitchingToCash ? <Loader2 className="w-5 h-5 animate-spin" /> : <DollarSign className="w-5 h-5" />}
                        Take Cash
@@ -405,7 +405,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
               <ActionSlider 
                 key={`action-payment-${isPaid}-${isCashAccepted}`}
                 label={isPaid ? "Slide to Complete" : isCashAccepted ? "Slide to Complete" : "Payment Required"} 
-                successLabel="Delivered! ✓"
+                successLabel="Delivered"
                 disabled={!canComplete}
                 onConfirm={async () => {
                     try {
@@ -434,7 +434,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
               className="bg-white w-full max-w-sm rounded-3xl p-8 flex flex-col items-center text-center shadow-2xl"
               onClick={e => e.stopPropagation()}
             >
-              <h3 className="text-gray-950 font-bold text-xl mb-2">Scan to Pay</h3>
+              <h3 className="text-app-ink font-app-display font-extrabold text-xl mb-2">Scan to Pay</h3>
               <p className="text-gray-500 text-sm mb-8 font-medium">Order Total: ₹{amountToCollect.toFixed(2)}</p>
               
               <div className="relative p-6 bg-gray-50 rounded-3xl border-2 border-gray-100 mb-8">
@@ -446,7 +446,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
                  <button 
                     onClick={handleManualCheck}
                     disabled={isSyncing}
-                    className="absolute top-2 right-2 flex gap-1.5 items-center bg-green-500 text-white px-3 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-lg active:scale-95 transition-all"
+                    className="absolute top-2 right-2 flex gap-1.5 items-center bg-green-500 text-white px-3 py-1.5 rounded-full text-[12px] font-bold shadow-lg active:scale-95 transition-all"
                  >
                     {isSyncing ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />} 
                     Check Status
@@ -455,7 +455,7 @@ const PaymentModal = ({ order, otpString, onComplete, onClose }) => {
 
               <button 
                 onClick={() => setShowQrModal(false)}
-                className="w-full py-4 bg-gray-100 text-gray-500 rounded-2xl font-bold text-xs uppercase tracking-widest"
+                className="w-full py-4 bg-gray-100 text-gray-500 rounded-2xl font-bold text-xs tracking-wide"
               >
                 Close QR
               </button>
@@ -522,8 +522,8 @@ const ParcelPhotoModal = ({ order, onDone, onClose }) => {
               <Camera className="w-8 h-8" />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-gray-900 tracking-tight">Photo of the parcel</h2>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">Before you hand it over</p>
+              <h2 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">Photo of the parcel</h2>
+              <p className="text-[12px] font-bold text-app-muted">Before you hand it over</p>
             </div>
           </div>
           <button onClick={onClose} aria-label="Close" className="p-3 bg-gray-50 rounded-2xl text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-all active:scale-90 shrink-0"><X className="w-5 h-5"/></button>
@@ -538,7 +538,7 @@ const ParcelPhotoModal = ({ order, onDone, onClose }) => {
               </div>
             )}
             {photoUrl && (
-              <div className="absolute top-3 left-3 bg-emerald-600 text-white text-[11px] font-black px-3 py-1 rounded-full flex items-center gap-1">
+              <div className="absolute top-3 left-3 bg-emerald-600 text-white text-[12px] font-bold px-3 py-1 rounded-full flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Saved
               </div>
             )}
@@ -547,7 +547,7 @@ const ParcelPhotoModal = ({ order, onDone, onClose }) => {
           <button
             type="button"
             onClick={takePhoto}
-            className="w-full aspect-[4/3] rounded-3xl border-2 border-dashed border-orange-200 bg-orange-50/50 flex flex-col items-center justify-center gap-3 text-orange-600 mb-4 active:scale-[0.99]"
+            className="w-full aspect-[4/3] rounded-3xl border-2 border-dashed border-app-line bg-app-tint flex flex-col items-center justify-center gap-3 text-orange-600 mb-4 active:scale-[0.99]"
           >
             <Camera className="w-12 h-12" />
             <span className="text-sm font-black">Tap to take photo</span>
@@ -559,7 +559,7 @@ const ParcelPhotoModal = ({ order, onDone, onClose }) => {
           <button
             type="button"
             onClick={takePhoto}
-            className="w-full py-3 mb-4 rounded-2xl bg-gray-100 text-gray-700 text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2"
+            className="w-full py-3 mb-4 rounded-2xl bg-gray-100 text-gray-700 text-xs font-black tracking-wide flex items-center justify-center gap-2"
           >
             <RefreshCw className="w-4 h-4" /> Retake
           </button>
@@ -569,7 +569,7 @@ const ParcelPhotoModal = ({ order, onDone, onClose }) => {
           type="button"
           onClick={() => onDone(photoUrl)}
           disabled={!photoUrl || isUploading}
-          className="w-full py-4 rounded-2xl bg-emerald-600 text-white text-sm font-black uppercase tracking-widest disabled:bg-gray-300 disabled:cursor-not-allowed"
+          className="w-full py-4 rounded-2xl bg-emerald-600 text-white text-sm font-black tracking-wide disabled:bg-gray-300 disabled:cursor-not-allowed"
         >
           Continue
         </button>
@@ -668,15 +668,15 @@ export const DeliveryVerificationModal = ({ order, onComplete, onClose }) => {
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <div>
-                <h2 className="text-3xl font-black text-gray-900 tracking-tight">Verified √</h2>
-                <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-600">Secure Drop Authenticated</p>
+                <h2 className="text-3xl font-app-display font-extrabold text-app-ink tracking-tight">Verified</h2>
+                <p className="text-[12px] font-bold text-emerald-600">The customer's code is correct</p>
               </div>
             </div>
             <div className="pt-2">
               <ActionSlider 
                 key="action-complete"
-                label="Slide to Complete Delivery" 
-                successLabel="Delivered! ✓"
+                label="Slide to finish delivery" 
+                successLabel="Delivered"
                 onConfirm={async () => {
                   await finish(verifiedOtp);
                 }}

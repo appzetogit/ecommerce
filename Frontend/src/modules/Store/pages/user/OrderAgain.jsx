@@ -73,7 +73,7 @@ export default function OrderAgain() {
             <Link
               to="/auth/login"
               state={{ from: storePath("/order-again") }}
-              className="mt-3 inline-block rounded-lg bg-wh-brand px-4 py-2 text-[14px] font-bold text-wh-text"
+              className="mt-3 inline-block rounded-lg bg-wh-brand px-4 py-2 text-[14px] font-bold text-white"
             >
               Sign in
             </Link>
@@ -96,7 +96,7 @@ export default function OrderAgain() {
             <p className="mt-1 text-[13px] text-wh-muted">Once your first order arrives, it will be here.</p>
             <Link
               to={storePath("/")}
-              className="mt-3 inline-block rounded-lg bg-wh-brand px-4 py-2 text-[14px] font-bold text-wh-text"
+              className="mt-3 inline-block rounded-lg bg-wh-brand px-4 py-2 text-[14px] font-bold text-white"
             >
               Start Shopping
             </Link>

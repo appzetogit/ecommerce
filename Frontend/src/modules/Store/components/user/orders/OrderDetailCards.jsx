@@ -10,7 +10,7 @@ import { ArrowLeft, Check, ChevronRight, Copy, Package, Truck, X } from "lucide-
  */
 
 /** Page background used by the order pages. */
-export const ORDER_PAGE_BG = "bg-[#FBF4ED]"
+export const ORDER_PAGE_BG = "bg-[#EFF9F8]"
 
 /** Copy text to the clipboard, where the browser allows it. */
 export async function copyToClipboard(text, done = "Copied") {
@@ -36,7 +36,7 @@ export const stepTime = (d) => {
 export function DetailCard({ as: Tag = "section", className = "", children, ...rest }) {
   return (
     <Tag
-      className={`rounded-2xl border border-app-line bg-white shadow-[0_2px_10px_rgba(25,20,17,0.04)] ${className}`}
+      className={`rounded-2xl border border-app-line bg-white shadow-[0_2px_10px_rgba(3,42,39,0.04)] ${className}`}
       {...rest}
     >
       {children}
@@ -56,7 +56,7 @@ export function SectionHeading({ title, aside = null }) {
 /** Sticky phone top bar: back arrow, title and an optional right-hand slot. */
 export function OrderTopBar({ title = "Order Details", onBack, right = null }) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-app-line bg-[#FBF4ED]/95 px-2 backdrop-blur">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-app-line bg-[#EFF9F8]/95 px-2 backdrop-blur">
       <button
         type="button"
         onClick={onBack}
@@ -110,14 +110,14 @@ export function OrderIdCard({ orderNo, image, title, meta, chip, chipIcon: ChipI
           {title ? <p className="mt-1 line-clamp-1 text-[14px] font-bold text-app-ink">{title}</p> : null}
           {meta ? <p className="mt-0.5 text-[12px] font-medium text-app-muted">{meta}</p> : null}
           {chip ? (
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#F7F1EB] px-2.5 py-1 text-[11.5px] font-semibold text-app-brown">
+            <span className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-[#EFF9F8] px-2.5 py-1 text-[11.5px] font-semibold text-app-primary">
               {ChipIcon ? <ChipIcon className="h-3.5 w-3.5" aria-hidden="true" /> : null}
               {chip}
             </span>
           ) : null}
         </div>
       </div>
-      {footer ? <div className="mt-3 rounded-xl bg-[#F7F2EC] px-3 py-2.5 text-[12px] font-medium text-app-ink">{footer}</div> : null}
+      {footer ? <div className="mt-3 rounded-xl bg-[#EFF9F8] px-3 py-2.5 text-[12px] font-medium text-app-ink">{footer}</div> : null}
     </DetailCard>
   )
 }
@@ -139,7 +139,7 @@ export function VerticalTimeline({ steps = [] }) {
               <span
                 aria-hidden="true"
                 className={`absolute left-[9px] top-[22px] bottom-0 w-[2px] rounded ${
-                  lineDone ? (next.bad ? "bg-[#F4A6B4]" : "bg-app-brown") : "bg-[#CFCBC7]"
+                  lineDone ? (next.bad ? "bg-[#F4A6B4]" : "bg-app-primary") : "bg-[#B9D0CE]"
                 }`}
               />
             ) : null}
@@ -149,15 +149,15 @@ export function VerticalTimeline({ steps = [] }) {
                   <X className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                 </span>
               ) : step.current ? (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full border-[2.5px] border-app-brown bg-white">
-                  <span className="h-[7px] w-[7px] rounded-full bg-app-brown" />
+                <span className="flex h-5 w-5 items-center justify-center rounded-full border-[2.5px] border-app-primary bg-white">
+                  <span className="h-[7px] w-[7px] rounded-full bg-app-primary" />
                 </span>
               ) : step.done ? (
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-app-brown text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-app-primary text-white">
                   <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                 </span>
               ) : (
-                <span className="h-[15px] w-[15px] rounded-full border-2 border-[#CFCBC7] bg-white" />
+                <span className="h-[15px] w-[15px] rounded-full border-2 border-[#B9D0CE] bg-white" />
               )}
             </span>
             <span className="flex min-w-0 flex-1 items-start justify-between gap-3">
@@ -167,9 +167,9 @@ export function VerticalTimeline({ steps = [] }) {
                     step.bad
                       ? "font-bold text-[#B4232F]"
                       : step.current
-                        ? "font-bold text-app-brown"
+                        ? "font-bold text-app-primary"
                         : step.done
-                          ? "font-semibold text-[#5A524C]"
+                          ? "font-semibold text-app-muted"
                           : "font-medium text-app-muted"
                   }`}
                 >
@@ -198,7 +198,7 @@ export function StatusTimelineCard({ tone = "progress", badge, title, subtitle, 
   const cancelled = tone === "cancelled"
   return (
     <DetailCard className="overflow-hidden">
-      <div className="flex items-center gap-3.5 bg-gradient-to-br from-[#6E4129] via-app-brown to-app-brown-deep p-4 text-white">
+      <div className="flex items-center gap-3.5 bg-gradient-to-br from-[#00605F] via-app-primary to-app-primary-deep p-4 text-white">
         <span
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
             cancelled ? "bg-[#E11D48]" : tone === "delivered" ? "bg-app-ok" : "bg-white/15"
@@ -209,7 +209,7 @@ export function StatusTimelineCard({ tone = "progress", badge, title, subtitle, 
         <div className="min-w-0 flex-1">
           <span
             className={`inline-block rounded-xl px-2.5 py-0.5 text-[11px] font-bold ${
-              cancelled ? "bg-[#FFDEE4] text-[#9F1239]" : "bg-white/15 text-app-champagne"
+              cancelled ? "bg-[#FFDEE4] text-[#9F1239]" : "bg-white/15 text-app-pop"
             }`}
           >
             {badge || TONE_BADGE[tone]}
@@ -249,18 +249,18 @@ export function ItemDetailCard({ image, name, variant, qty, price, extra = null 
  * green, "brand" brown.
  */
 export function BillSummaryCard({ rows = [], totalLabel = "Order total", total, footer = null }) {
-  const toneClass = (tone) => (tone === "save" ? "text-app-ok" : tone === "brand" ? "font-semibold text-app-brown" : "")
+  const toneClass = (tone) => (tone === "save" ? "text-app-ok" : tone === "brand" ? "font-semibold text-app-primary" : "")
   return (
     <DetailCard className="overflow-hidden">
       <div className="space-y-2.5 p-4">
         {rows.map((row) => (
           <div key={row.label} className="flex items-start justify-between gap-3 text-[13.5px]">
-            <span className={toneClass(row.tone) || "text-[#4A423D]"}>{row.label}</span>
+            <span className={toneClass(row.tone) || "text-[#3D5654]"}>{row.label}</span>
             <span className={`text-right tabular-nums ${toneClass(row.tone) || "font-medium text-app-ink"}`}>{row.value}</span>
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-3 bg-[#FBF4ED] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 bg-[#EFF9F8] px-4 py-3">
         <span className="text-[15px] font-bold text-app-ink">{totalLabel}</span>
         <span className="text-[16px] font-extrabold text-app-ink tabular-nums">{total}</span>
       </div>
@@ -288,7 +288,7 @@ export function AddressCard({ icon: Icon, title, name, lines = [], phone }) {
   return (
     <DetailCard className="flex gap-3 p-4">
       {Icon ? (
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-brown">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-primary">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
       ) : null}
@@ -322,10 +322,10 @@ export function CancelLink({ onClick, label = "Cancel order", note }) {
 
 /** A chevron row inside a card, e.g. "Track on courier site". */
 export function CardLinkRow({ href, to, icon: Icon, children }) {
-  const cls = "flex items-center gap-2 rounded-xl bg-[#F7F2EC] px-3 py-2.5 text-[12.5px] font-semibold text-app-ink"
+  const cls = "flex items-center gap-2 rounded-xl bg-[#EFF9F8] px-3 py-2.5 text-[12.5px] font-semibold text-app-ink"
   const body = (
     <>
-      {Icon ? <Icon className="h-4 w-4 text-app-brown" aria-hidden="true" /> : null}
+      {Icon ? <Icon className="h-4 w-4 text-app-primary" aria-hidden="true" /> : null}
       <span className="min-w-0 flex-1">{children}</span>
       <ChevronRight className="h-4 w-4 text-app-muted" aria-hidden="true" />
     </>
@@ -357,12 +357,12 @@ export function OrderBottomBar({ actions = [], className = "" }) {
   if (!list.length) return null
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-[95] border-t border-[#EDE7E1] bg-white px-3.5 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 font-app ${className}`}
+      className={`fixed inset-x-0 bottom-0 z-[95] border-t border-[#CFE5E3] bg-white px-3.5 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 font-app ${className}`}
     >
       <div className="mx-auto flex max-w-3xl gap-2">
         {list.map(({ key, label, icon: Icon, to, onClick, tone }) => {
           const cls = `flex h-[46px] min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-1.5 text-[12.5px] font-bold ${
-            tone === "help" ? "border-[1.2px] border-[#FDA4AF] bg-[#FFF0F2] text-[#E11D48]" : "bg-[#FBF4ED] text-app-brown hover:bg-app-tint-strong"
+            tone === "help" ? "border-[1.2px] border-[#FDA4AF] bg-[#FFF0F2] text-[#E11D48]" : "bg-[#EFF9F8] text-app-primary hover:bg-app-tint-strong"
           }`
           const body = (
             <>

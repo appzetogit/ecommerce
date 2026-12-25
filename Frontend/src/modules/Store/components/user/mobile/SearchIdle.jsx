@@ -19,11 +19,11 @@ export default function SearchIdle({ recent = [], onClearRecent }) {
   const searchTo = (term) => `${storePath("/search")}?${new URLSearchParams({ q: term })}`
 
   const chip =
-    "inline-flex max-w-full items-center gap-2 rounded-full border border-app-line bg-app-alt px-4 py-2.5 text-[12px] font-semibold text-app-ink active:bg-app-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+    "inline-flex max-w-full items-center gap-2 rounded-full border border-app-line bg-app-alt px-4 py-2.5 text-[12px] font-semibold text-app-ink active:bg-app-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
   const heading = "text-[16px] font-semibold text-app-ink"
 
   return (
-    <div className="min-h-[60vh] bg-app-cream px-4 pb-[calc(84px+env(safe-area-inset-bottom))] pt-4 font-app text-app-ink lg:hidden">
+    <div className="min-h-[60vh] bg-app-page px-4 pb-[calc(84px+env(safe-area-inset-bottom))] pt-4 font-app text-app-ink lg:hidden">
       {recent.length ? (
         <section aria-labelledby="wh-recent-searches" className="mb-6">
           <div className="mb-3 flex items-center justify-between">
@@ -31,7 +31,7 @@ export default function SearchIdle({ recent = [], onClearRecent }) {
             <button
               type="button"
               onClick={onClearRecent}
-              className="rounded-full px-2 py-1 text-[12.5px] font-semibold text-[#C62828] focus-visible:outline-2 focus-visible:outline-app-brown"
+              className="rounded-full px-2 py-1 text-[12.5px] font-semibold text-[#C62828] focus-visible:outline-2 focus-visible:outline-app-primary"
             >
               Clear
             </button>
@@ -66,7 +66,7 @@ export default function SearchIdle({ recent = [], onClearRecent }) {
       ) : loading ? (
         <div className="flex flex-wrap gap-2" aria-hidden="true">
           {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} className="h-10 w-24 animate-pulse rounded-full bg-app-sand/70" />
+            <span key={i} className="h-10 w-24 animate-pulse rounded-full bg-app-mist/70" />
           ))}
         </div>
       ) : null}

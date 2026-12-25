@@ -1,10 +1,8 @@
 import { Check } from "lucide-react"
 import { ONBOARDING_STEPS, SELLER_BRAND_INK } from "./onboardingStyles"
 
-const PROGRESS_GREEN = "#10b981"
-const PROGRESS_GREEN_MID = "#34d399"
-const PROGRESS_GREEN_LIGHT = "#6ee7b7"
-const PROGRESS_GREEN_GLOW = "0 0 12px rgba(16, 185, 129, 0.5)"
+const PROGRESS_DONE = "#007373"
+const PROGRESS_DONE_ON_DARK = "#00A6A6"
 
 function StepCircle({ stepId, currentStep, compact = false, variant = "default" }) {
   const isCompleted = stepId < currentStep
@@ -13,29 +11,28 @@ function StepCircle({ stepId, currentStep, compact = false, variant = "default" 
 
   const completedStyle = isSidebar
     ? {
-        borderColor: PROGRESS_GREEN_LIGHT,
-        backgroundColor: PROGRESS_GREEN_MID,
-        boxShadow: "0 1px 2px rgba(6, 78, 59, 0.2)",
+        borderColor: PROGRESS_DONE_ON_DARK,
+        backgroundColor: PROGRESS_DONE_ON_DARK,
       }
     : {
-        borderColor: PROGRESS_GREEN,
-        backgroundColor: PROGRESS_GREEN,
+        borderColor: PROGRESS_DONE,
+        backgroundColor: PROGRESS_DONE,
       }
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center rounded-full border-2 font-bold text-white transition-all duration-300 ${
+      className={`relative flex shrink-0 items-center justify-center rounded-full border-2 font-bold transition-all duration-300 ${
         compact ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm"
       } ${
         isCompleted
-          ? ""
+          ? (isSidebar ? "text-app-ink" : "text-white")
           : isActive
             ? isSidebar
               ? "border-white bg-white text-wh-brand-ink shadow-lg shadow-black/20"
-              : "border-wh-brand bg-wh-brand text-wh-text shadow-lg shadow-wh-brand/25 motion-safe:scale-105"
+              : "border-wh-brand bg-wh-brand text-white shadow-lg shadow-wh-brand/25 motion-safe:scale-105"
             : isSidebar
-              ? "border-white/35 bg-white/10 text-white/60"
-              : "border-slate-200 bg-white text-slate-400"
+              ? "border-white/35 bg-white/10 text-white/80"
+              : "border-app-line bg-white text-app-muted"
       }`}
       style={isCompleted ? completedStyle : undefined}
       aria-current={isActive ? "step" : undefined}
@@ -56,10 +53,10 @@ function Connector({ completed, vertical = false, variant = "default", centered 
           : centered
             ? "h-0.5 w-8 shrink-0 sm:w-10"
             : "h-0.5 flex-1 min-w-[12px]"
-      } ${completed ? "" : isSidebar ? "bg-white/25" : "bg-slate-200"}`}
+      } ${completed ? "" : isSidebar ? "bg-white/25" : "bg-app-line"}`}
       style={
         completed
-          ? { backgroundColor: isSidebar ? PROGRESS_GREEN_LIGHT : PROGRESS_GREEN_MID }
+          ? { backgroundColor: isSidebar ? PROGRESS_DONE_ON_DARK : PROGRESS_DONE }
           : undefined
       }
       aria-hidden="true"
@@ -85,10 +82,10 @@ export function OnboardingProgressBarHorizontal({ currentStep }) {
 
       <div className="mt-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: SELLER_BRAND_INK }}>
+          <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: SELLER_BRAND_INK }}>
             Step {currentStep} of {ONBOARDING_STEPS.length}
           </p>
-          <p className="truncate text-sm font-bold text-slate-900">{activeStep?.title}</p>
+          <p className="truncate text-sm font-bold text-app-ink">{activeStep?.title}</p>
         </div>
         <div className="shrink-0 rounded-full bg-wh-brand/10 px-3 py-1">
           <span className="text-xs font-bold" style={{ color: SELLER_BRAND_INK }}>
@@ -106,7 +103,7 @@ export function OnboardingProgressBarVertical({ currentStep }) {
   return (
     <div className="space-y-5 px-1">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">
+        <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/80">
           Onboarding Progress
         </p>
         <p className="mt-1 text-2xl font-black text-white xl:text-3xl">{progressPercent}%</p>
@@ -115,8 +112,7 @@ export function OnboardingProgressBarVertical({ currentStep }) {
             className="h-full rounded-full transition-all duration-500 ease-out"
             style={{
               width: `${progressPercent}%`,
-              backgroundColor: PROGRESS_GREEN,
-              boxShadow: PROGRESS_GREEN_GLOW,
+              backgroundColor: PROGRESS_DONE_ON_DARK,
             }}
           />
         </div>
@@ -135,11 +131,11 @@ export function OnboardingProgressBarVertical({ currentStep }) {
                   <Connector completed={isCompleted} vertical variant="sidebar" />
                 )}
               </div>
-              <div className={`pb-3 pt-1 ${isActive ? "opacity-100" : isCompleted ? "opacity-80" : "opacity-50"}`}>
+              <div className={`pb-3 pt-1 ${isActive ? "opacity-100" : "opacity-90"}`}>
                 <p className={`text-sm font-bold leading-tight ${isActive ? "text-white" : "text-white/90"}`}>
                   {step.title}
                 </p>
-                <p className="mt-0.5 text-xs text-white/70">{step.subtitle}</p>
+                <p className="mt-0.5 text-xs text-white/80">{step.subtitle}</p>
               </div>
             </li>
           )

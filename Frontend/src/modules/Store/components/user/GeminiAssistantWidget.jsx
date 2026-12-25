@@ -171,7 +171,7 @@ export default function GeminiAssistantWidget() {
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Ask the assistant"
-          className="flex h-[52px] w-[52px] items-center justify-center gap-2 rounded-full border-2 border-white bg-[linear-gradient(90deg,#58321D,#6D28D9)] text-white font-semibold text-sm shadow-[0_3px_10px_rgba(0,0,0,0.25)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown lg:h-auto lg:w-auto lg:px-4 lg:py-2.5 lg:border lg:border-white/20 lg:bg-gradient-to-r lg:from-purple-600 lg:via-indigo-600 lg:to-amber-500 lg:shadow-xl lg:hover:shadow-purple-500/25"
+          className="flex h-[52px] w-[52px] items-center justify-center gap-2 rounded-full border-2 border-white bg-app-primary text-white font-semibold text-sm shadow-[0_3px_10px_rgba(0,0,0,0.25)] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary lg:h-auto lg:w-auto lg:px-4 lg:py-2.5 lg:border lg:border-white/20 lg:shadow-lg"
         >
           <Sparkles className="w-6 h-6 lg:w-4 lg:h-4 lg:text-amber-300 lg:animate-pulse" aria-hidden="true" />
           <span className="hidden lg:inline">Ask the Assistant</span>
@@ -186,12 +186,12 @@ export default function GeminiAssistantWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 40, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-20 md:bottom-20 right-4 z-50 w-[92vw] sm:w-[420px] h-[580px] max-h-[80vh] flex flex-col rounded-3xl bg-slate-900 border border-indigo-500/30 shadow-2xl overflow-hidden backdrop-blur-xl text-white"
+            className="fixed bottom-20 md:bottom-20 right-4 z-50 w-[92vw] sm:w-[420px] h-[580px] max-h-[80vh] flex flex-col rounded-3xl bg-app-primary-darker border border-white/15 shadow-2xl overflow-hidden backdrop-blur-xl text-white"
           >
             {/* Header */}
-            <div className="px-5 py-3.5 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-white/10 flex items-center justify-between">
+            <div className="px-5 py-3.5 bg-app-primary-deep border-b border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-500 to-amber-400 flex items-center justify-center shadow-inner">
+                <div className="w-9 h-9 rounded-full bg-app-pop flex items-center justify-center shadow-inner">
                   <Bot className="w-5 h-5 text-slate-950" />
                 </div>
                 <div>

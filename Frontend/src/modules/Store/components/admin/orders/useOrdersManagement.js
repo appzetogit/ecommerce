@@ -460,7 +460,7 @@ export function useOrdersManagement(orders, statusKey, title, options = {}) {
         { label: "Name", value: sellerName },
         { label: "Delivery", value: deliveryType },
         { label: "Items", value: `${itemCount} item${itemCount === 1 ? "" : "s"}` },
-      ], [37, 99, 235])
+      ], [0, 115, 115])
       const deliveryCardHeight = drawInfoCard("Delivery Partner", 138, 53, 58, [
         { label: "Name", value: deliveryPartnerName },
         { label: "Phone", value: deliveryPartnerPhone },

@@ -43,7 +43,7 @@ import {
   chipClass,
 } from "@store/components/seller/onboardingStyles"
 
-const SELLER_THEME = "#FD920B"
+const SELLER_THEME = "#007373"
 
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
@@ -485,7 +485,7 @@ function TimeSelector({ label, value, onChange }) {
                   borderColor: "#d1d5db",
                 },
                 "&.Mui-focused fieldset": {
-                  borderColor: "#000",
+                  borderColor: "#007373",
                 },
               },
               "& .MuiInputBase-input": {
@@ -1773,7 +1773,7 @@ export default function SellerOnboarding() {
             return (
               <label
                 key={opt.id}
-                className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer ${checked ? "border-black bg-gray-50" : "border-gray-200"}`}
+                className={`flex items-start gap-3 rounded-xl border p-3 cursor-pointer ${checked ? "border-app-primary bg-app-tint" : "border-gray-200"}`}
               >
                 <input
                   type="checkbox"
@@ -3105,7 +3105,7 @@ export default function SellerOnboarding() {
             <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
               <div className="h-full w-1/2 animate-pulse rounded-full" style={{ backgroundColor: SELLER_THEME }} />
             </div>
-            <p className="text-[10px] text-gray-400 font-medium uppercase tracking-widest mt-2">
+            <p className="text-xs text-app-muted font-medium uppercase tracking-widest mt-2">
               Please do not refresh or close
             </p>
           </div>

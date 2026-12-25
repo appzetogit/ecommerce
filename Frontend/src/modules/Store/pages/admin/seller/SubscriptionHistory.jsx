@@ -793,7 +793,7 @@ export default function SubscriptionHistory() {
                 setPage(1);
                 setAmountFilters({ ...amountDraft });
               }}
-              className="px-4 py-2 text-sm font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800"
+              className="px-4 py-2 text-sm font-semibold rounded-lg bg-app-primary text-white hover:bg-app-primary-deep"
             >
               Apply amount
             </button>

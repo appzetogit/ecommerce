@@ -188,7 +188,7 @@ export default function CMSPage({ endpoint, title: defaultTitle, module = "USER"
                   <Clock className="w-5 h-5 text-wh-brand-ink mt-1" />
                   <div>
                     <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-widest mb-1">Operational Hours</h4>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">Available 24/7 for emergency support. General inquiries: 9 AM - 11 PM.</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">Send us a message any time and our support team will get back to you.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 p-4 rounded-2xl bg-gray-50 dark:bg-gray-900/30">
@@ -203,8 +203,7 @@ export default function CMSPage({ endpoint, title: defaultTitle, module = "USER"
           )}
         </motion.div>
 
-        <p className="text-center mt-10 text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] leading-relaxed">
-          Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} <br />
+        <p className="text-center mt-10 text-[13px] text-app-muted leading-relaxed">
           © {new Date().getFullYear()} {companyName}. All Rights Reserved.
         </p>
       </div>

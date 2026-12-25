@@ -103,26 +103,26 @@ export const ProfileV2 = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8f9fa] flex items-center justify-center font-poppins pb-32">
+      <div className="min-h-screen bg-app-page flex items-center justify-center font-app pb-32">
          <div className="flex flex-col items-center gap-3">
             <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Loading Profile...</span>
+            <span className="text-[12px] font-bold text-app-muted">Loading Profile...</span>
          </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-gray-900 font-poppins pb-32">
-      <div className="sticky top-0 z-[100] bg-[#f8f9fa]/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8 mb-4">
+    <div className="min-h-screen bg-app-page text-app-ink font-app pb-32">
+      <div className="sticky top-0 z-[100] bg-app-page/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8 mb-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-900 border border-gray-200 shadow-sm active:scale-95 transition-all">
+            <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-app-ink border border-gray-200 shadow-sm active:scale-95 transition-all">
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="text-xl font-black text-gray-900 tracking-tighter">PROFILE</h1>
-              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Your Milestones</p>
+              <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tighter">Profile</h1>
+              <p className="text-[12px] font-bold text-app-muted mt-0.5">Your account</p>
             </div>
           </div>
         </div>
@@ -136,10 +136,10 @@ export const ProfileV2 = () => {
         >
           <div className="flex-1 pr-4">
             <div className="flex items-center gap-2 mb-1">
-              <h2 className="text-3xl font-black tracking-tight text-gray-900">{profile?.name || "Partner"}</h2>
+              <h2 className="text-3xl font-app-display font-extrabold tracking-tight text-app-ink">{profile?.name || "Rider"}</h2>
               <ChevronRight className="w-5 h-5 text-gray-300 group-active:translate-x-1 transition-transform" />
             </div>
-            <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: "var(--module-theme-color, #00B761)" }}>{profile?.deliveryId || "ID NOT FOUND"}</p>
+            <p className="text-[12px] font-bold" style={{ color: "var(--module-theme-color, #007373)" }}>{profile?.deliveryId || "Rider ID not available"}</p>
           </div>
           <div className="relative shrink-0">
             {profile?.profileImage?.url ? (
@@ -149,7 +149,7 @@ export const ProfileV2 = () => {
                 <User className="w-10 h-10 text-gray-300" />
               </div>
             )}
-            <div className="absolute -bottom-2 -right-2 bg-white rounded-xl p-2.5 shadow-md border border-gray-100 text-gray-900">
+            <div className="absolute -bottom-2 -right-2 bg-white rounded-xl p-2.5 shadow-md border border-gray-100 text-app-ink">
               <Briefcase className="w-4 h-4" />
             </div>
           </div>
@@ -167,16 +167,16 @@ export const ProfileV2 = () => {
             <div
               className="w-14 h-14 rounded-[20px] flex items-center justify-center border transition-colors"
               style={{
-                backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
-                color: "var(--module-theme-color, #00B761)",
+                backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
+                color: "var(--module-theme-color, #007373)",
               }}
             >
               <History className="w-6 h-6" />
             </div>
             <div className="flex-1 text-left">
-               <span className="block text-base font-bold text-gray-900 mb-0.5">Trips History</span>
-               <span className="block text-[10px] font-black uppercase tracking-widest text-gray-400">View your deliveries</span>
+               <span className="block text-base font-bold text-app-ink mb-0.5">Trip history</span>
+               <span className="block text-[12px] font-bold text-app-muted">View your deliveries</span>
             </div>
             <ChevronRight className="w-5 h-5 text-gray-300" />
           </button>
@@ -186,23 +186,23 @@ export const ProfileV2 = () => {
         <div className="bg-white rounded-[28px] p-6 border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] flex flex-col gap-5 relative overflow-hidden">
           <div
             className="absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"
-            style={{ backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.12)" }}
+            style={{ backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.12)" }}
           />
           <div className="relative z-10 flex items-start justify-between gap-4">
              <div>
-               <h3 className="text-lg font-black text-gray-900 mb-1">
-                 Share & Earn
+               <h3 className="text-lg font-app-display font-extrabold text-app-ink mb-1">
+                 Invite a rider
                </h3>
                <p className="text-gray-500 text-xs font-medium leading-relaxed max-w-[200px]">
-                 Invite friends to join the delivery partner fleet{referralReward > 0 ? ` and get ₹${referralReward}` : ""}.
+                 Invite friends to ride with us{referralReward > 0 ? ` and get ₹${referralReward}` : ""}.
                </p>
              </div>
              <div
                className="w-12 h-12 rounded-[20px] flex items-center justify-center border shrink-0"
                style={{
-                 backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                 borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
-                 color: "var(--module-theme-color, #00B761)",
+                 backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                 borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
+                 color: "var(--module-theme-color, #007373)",
                }}
              >
                 <Share2 className="w-5 h-5" />
@@ -210,19 +210,15 @@ export const ProfileV2 = () => {
           </div>
           <button
             onClick={handleShareReferral}
-            className="relative z-10 w-full text-white py-4 rounded-[20px] text-[11px] font-black uppercase tracking-widest active:scale-[0.98] transition-transform"
-            style={{
-              background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,183,97), 0.88), var(--module-theme-color, #00B761))",
-              boxShadow: "0 8px 20px rgba(var(--module-theme-rgb, 0,183,97), 0.30)",
-            }}
+            className="az-btn az-btn-pop z-10 w-full"
           >
-            Share Link
+            Share link
           </button>
         </div>
 
-        {/* Support & Legal Section */}
+        {/* Help Section */}
         <div className="space-y-3">
-          <h3 className="text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] mb-3 px-2">Support & Legal</h3>
+          <h3 className="text-app-muted text-[12px] font-app-display font-extrabold mb-3 px-2">Help</h3>
           
           <div 
             onClick={() => navigate("/food/delivery/help/tickets")}
@@ -232,22 +228,22 @@ export const ProfileV2 = () => {
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center border"
                 style={{
-                  backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                  borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
-                  color: "var(--module-theme-color, #00B761)",
+                  backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                  borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
+                  color: "var(--module-theme-color, #007373)",
                 }}
               >
                  <HelpCircle className="w-5 h-5" />
               </div>
-              <span className="text-sm font-bold text-gray-900">Support Tickets</span>
+              <span className="text-sm font-bold text-app-ink">Help requests</span>
             </div>
             <ArrowRight className="w-4 h-4 text-gray-300" />
           </div>
         </div>
 
-        {/* Danger Zone Section */}
+        {/* Account Section */}
         <div className="space-y-3 pt-2">
-          <h3 className="text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] mb-3 px-2">Danger Zone</h3>
+          <h3 className="text-app-muted text-[12px] font-app-display font-extrabold mb-3 px-2">Account</h3>
           
           <div 
             onClick={() => setDeleteModalOpen(true)}
@@ -290,19 +286,19 @@ export const ProfileV2 = () => {
                <div className="w-16 h-16 bg-red-50 rounded-[24px] flex items-center justify-center mx-auto mb-5 border border-red-100">
                   <LogOut className="w-8 h-8 text-red-500 ml-1" />
                </div>
-               <h3 className="text-xl font-black text-gray-900 text-center mb-2 tracking-tight">Log out?</h3>
-               <p className="text-sm font-medium text-gray-500 text-center mb-8">You will be signed out from your delivery account and won't receive new orders.</p>
+               <h3 className="text-xl font-app-display font-extrabold text-app-ink text-center mb-2 tracking-tight">Log out?</h3>
+               <p className="text-sm font-medium text-gray-500 text-center mb-8">You will be signed out of your rider account and won't receive new orders.</p>
                <div className="flex flex-col gap-3">
                  <button
                    onClick={handleLogout}
                    disabled={logoutSubmitting}
-                   className="w-full h-14 rounded-[20px] bg-red-500 text-white font-black text-[11px] uppercase tracking-widest shadow-md shadow-red-500/20 active:scale-[0.98] transition-all disabled:opacity-60"
+                   className="w-full h-14 rounded-[20px] bg-red-600 text-white font-bold text-[16px] shadow-md shadow-red-500/20 active:scale-[0.98] transition-all disabled:opacity-60"
                  >
-                   {logoutSubmitting ? "Logging out..." : "Yes, Log out"}
+                   {logoutSubmitting ? "Logging out..." : "Yes, log out"}
                  </button>
                  <button
                    onClick={() => setShowLogoutConfirm(false)}
-                   className="w-full h-14 rounded-[20px] bg-gray-50 text-gray-900 font-black text-[11px] uppercase tracking-widest active:scale-[0.98] transition-all"
+                   className="w-full h-14 rounded-[20px] bg-app-alt text-app-ink font-bold text-[16px] active:scale-[0.98] transition-all"
                  >
                    Cancel
                  </button>

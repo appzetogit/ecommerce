@@ -56,10 +56,10 @@ const blankPromoCard = () => ({
   type: "hero",
   headline: "Up to 50% off",
   subtitle: "",
-  colorStart: "#58321D",
-  colorEnd: "#331A0D",
+  colorStart: "#007373",
+  colorEnd: "#032A27",
   badgeText: "",
-  badgeColor: "#58321D",
+  badgeColor: "#007373",
   productIds: [],
   categoryId: "",
   glitterEnabled: true,
@@ -139,7 +139,7 @@ function Toggle({ checked, onChange, text = "Active" }) {
   )
 }
 
-function ColorField({ title, value, fallback = "#58321D", onChange }) {
+function ColorField({ title, value, fallback = "#007373", onChange }) {
   const hex = /^#[0-9a-f]{6}$/i.test(String(value || "").trim()) ? value.trim() : fallback
   return (
     <label className="block">
@@ -479,7 +479,7 @@ export default function QuickHomeLayout() {
             type="button"
             onClick={save}
             disabled={saving || loading || !layout}
-            className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-slate-900 hover:bg-amber-600 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-app-pop px-4 py-2 text-sm font-bold text-app-ink hover:bg-wh-cta-hover disabled:opacity-50"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Save
           </button>
@@ -529,7 +529,7 @@ export default function QuickHomeLayout() {
                         <span
                           className="inline-block h-6 w-12 rounded-md border border-white/60 shadow-sm"
                           style={{
-                            background: `linear-gradient(135deg, ${pc.colorStart || "#58321D"}, ${pc.colorEnd || "#331A0D"})`,
+                            background: `linear-gradient(135deg, ${pc.colorStart || "#007373"}, ${pc.colorEnd || "#032A27"})`,
                           }}
                         />
                         <span className="font-semibold text-slate-900">
@@ -578,19 +578,19 @@ export default function QuickHomeLayout() {
                       <ColorField
                         title="Gradient start color"
                         value={pc.colorStart}
-                        fallback="#58321D"
+                        fallback="#007373"
                         onChange={(v) => set({ colorStart: v })}
                       />
                       <ColorField
                         title="Gradient end color"
                         value={pc.colorEnd}
-                        fallback="#331A0D"
+                        fallback="#032A27"
                         onChange={(v) => set({ colorEnd: v })}
                       />
                       <ColorField
                         title="Badge color"
                         value={pc.badgeColor}
-                        fallback="#58321D"
+                        fallback="#007373"
                         onChange={(v) => set({ badgeColor: v })}
                       />
                       <Field

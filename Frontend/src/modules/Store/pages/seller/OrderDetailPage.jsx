@@ -206,7 +206,7 @@ export default function OrderDetailPage({
             <button 
               type="button"
               onClick={handleClose}
-              className="w-full max-w-xs py-4 bg-gray-900 text-white rounded-2xl font-black shadow-xl shadow-gray-200 active:scale-95 transition-transform"
+              className="w-full max-w-xs py-4 bg-app-primary text-white rounded-2xl font-black shadow-xl shadow-gray-200 active:scale-95 transition-transform"
             >
               Back to Orders
             </button>
@@ -453,7 +453,7 @@ export default function OrderDetailPage({
                 type="button"
                 onClick={handleGenerateShipment}
                 disabled={generatingShipment || !canBookCourier}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-gray-900 hover:bg-black active:scale-[0.98] text-white rounded-xl text-xs font-black shadow-lg shadow-gray-200 transition-all disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 bg-app-primary hover:bg-app-primary-deep active:scale-[0.98] text-white rounded-xl text-xs font-black shadow-lg shadow-gray-200 transition-all disabled:opacity-50"
               >
                 {generatingShipment ? (
                   <>
@@ -588,8 +588,8 @@ export default function OrderDetailPage({
         {Array.isArray(order.statusHistory) && order.statusHistory.length > 0 && (
           <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm shadow-gray-100/50 space-y-4">
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-violet-50 rounded-2xl flex items-center justify-center">
-                <History className="w-5 h-5 text-violet-600" />
+              <div className="w-10 h-10 bg-blue-50 rounded-2xl flex items-center justify-center">
+                <History className="w-5 h-5 text-blue-600" />
               </div>
               <h3 className="text-sm font-black text-gray-900">Order Timeline</h3>
             </div>
@@ -667,7 +667,7 @@ export default function OrderDetailPage({
           <button 
             type="button"
             onClick={handleClose}
-            className="flex-1 bg-gray-900 text-white py-4 rounded-2xl font-black shadow-xl shadow-gray-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+            className="flex-1 bg-app-primary text-white py-4 rounded-2xl font-black shadow-xl shadow-gray-200 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-5 h-5" />
             Back to List

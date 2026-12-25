@@ -46,7 +46,7 @@ export default class PageErrorBoundary extends Component {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="rounded-full bg-[#ea580c] px-5 py-2 text-sm font-bold text-white hover:bg-[#d95d08]"
+            className="rounded-full bg-[#007373] px-5 py-2 text-sm font-bold text-white hover:bg-[#00605F]"
           >
             Reload
           </button>

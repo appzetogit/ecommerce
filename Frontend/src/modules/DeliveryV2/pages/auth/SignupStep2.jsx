@@ -536,9 +536,9 @@ export default function SignupStep2() {
     const controlsDisabled = isUploading || isSubmitting
 
     return (
-      <div className="bg-white rounded-lg p-4 border border-gray-200">
-        <label className="block text-sm font-medium text-gray-700 mb-2">
-          {label} {required && <span className="text-red-500">*</span>}
+      <div className="bg-white rounded-2xl p-4 border-2 border-app-line">
+        <label className="block text-[15px] font-semibold text-app-ink mb-2">
+          {label} {required && <span className="text-red-600">*</span>}
         </label>
 
         {uploaded && hasPreview ? (
@@ -558,24 +558,24 @@ export default function SignupStep2() {
             >
               <X className="w-4 h-4" />
             </button>
-            <div className="absolute bottom-2 left-2 bg-green-500 text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm">
+            <div className="absolute bottom-2 left-2 bg-app-ok text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm">
               <Check className="w-4 h-4" />
               <span>Uploaded</span>
             </div>
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-300 rounded-lg hover:border-green-500 transition-colors px-4">
+          <div className="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-app-line rounded-2xl hover:border-app-primary transition-colors px-4">
             <div className="flex flex-col items-center justify-center pt-5 pb-3">
               {isUploading ? (
                 <>
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-500 mb-2"></div>
-                  <p className="text-sm text-gray-500">Preparing preview...</p>
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-app-primary mb-2"></div>
+                  <p className="text-[15px] text-app-muted">Preparing preview...</p>
                 </>
               ) : (
                 <>
                   <Upload className="w-8 h-8 text-gray-400 mb-2" />
-                  <p className="text-sm text-gray-500 mb-1">Upload document</p>
-                  <p className="text-xs text-gray-400">PNG, JPG up to 5MB</p>
+                  <p className="text-[15px] text-app-muted mb-1">Upload document</p>
+                  <p className="text-[13px] text-app-muted">PNG, JPG up to 5MB</p>
                 </>
               )}
             </div>
@@ -586,10 +586,10 @@ export default function SignupStep2() {
                   type="button"
                   disabled={controlsDisabled}
                   onClick={() => handleTakeCameraPhoto(docType, label)}
-                  className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-xs font-bold transition-all ${
+                  className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-[14px] font-bold transition-all ${
                     controlsDisabled
                       ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-gray-900 cursor-pointer hover:bg-black active:scale-95"
+                      : "bg-app-primary-deep cursor-pointer hover:bg-app-primary-darker active:scale-95"
                   }`}
                 >
                   <Camera className="w-4 h-4" />
@@ -599,10 +599,10 @@ export default function SignupStep2() {
                   type="button"
                   disabled={controlsDisabled}
                   onClick={() => handlePickFromGallery(docType)}
-                  className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-xs font-bold transition-all ${
+                  className={`flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-[14px] font-bold transition-all ${
                     controlsDisabled
-                      ? "bg-[#8fd8b6] cursor-not-allowed"
-                      : "bg-[#00B761] cursor-pointer hover:bg-[#00A055] active:scale-95"
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-[#007373] cursor-pointer hover:bg-[#00605F] active:scale-95"
                   }`}
                 >
                   <ImageIcon className="w-4 h-4" />
@@ -649,18 +649,18 @@ export default function SignupStep2() {
     const openSelfieCamera = () => fileInputRefs.current[docType]?.click()
 
     return (
-      <div className="bg-white rounded-lg p-4 border border-gray-200">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Selfie Verification <span className="text-red-500">*</span>
+      <div className="bg-white rounded-2xl p-4 border-2 border-app-line">
+        <label className="block text-[15px] font-semibold text-app-ink mb-1">
+          Your selfie <span className="text-red-600">*</span>
         </label>
-        <p className="text-xs text-gray-500 mb-3">
+        <p className="text-[13.5px] text-app-muted mb-3">
           Take a clear selfie with your face fully visible. No caps, masks or sunglasses.
         </p>
 
         <div className="flex flex-col items-center gap-3">
           <div className="relative w-40 h-40 rounded-full overflow-hidden border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center">
             {isUploading ? (
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-500"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-app-primary"></div>
             ) : previewSrc ? (
               <img src={previewSrc} alt="Your selfie" className="w-full h-full object-cover" />
             ) : (
@@ -669,7 +669,7 @@ export default function SignupStep2() {
           </div>
 
           {previewSrc && !isUploading && (
-            <div className="bg-green-500 text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm">
+            <div className="bg-app-ok text-white px-3 py-1 rounded-full flex items-center gap-1 text-sm">
               <Check className="w-4 h-4" />
               <span>Selfie captured</span>
             </div>
@@ -679,12 +679,12 @@ export default function SignupStep2() {
             type="button"
             disabled={controlsDisabled}
             onClick={openSelfieCamera}
-            className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-xs font-bold transition-all ${
+            className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-white text-[14px] font-bold transition-all ${
               controlsDisabled
                 ? "bg-gray-400 cursor-not-allowed"
                 : previewSrc
-                  ? "bg-gray-900 cursor-pointer hover:bg-black active:scale-95"
-                  : "bg-[#00B761] cursor-pointer hover:bg-[#00A055] active:scale-95"
+                  ? "bg-app-primary-deep cursor-pointer hover:bg-app-primary-darker active:scale-95"
+                  : "bg-[#007373] cursor-pointer hover:bg-[#00605F] active:scale-95"
             }`}
           >
             <Camera className="w-4 h-4" />
@@ -725,23 +725,25 @@ export default function SignupStep2() {
   const disableSubmit = isSubmitting || isAnyUploading || !hasAllDocuments || !hasAllPreviews
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-app-page font-app text-app-ink">
       {/* Header */}
-      <div className="bg-white px-4 py-3 flex items-center gap-4 border-b border-gray-200">
+      <div className="bg-white px-4 py-3 flex items-center gap-3 border-b border-app-line">
         <button
+          type="button"
           onClick={goBack}
-          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+          aria-label="Back"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-app-alt text-app-ink active:scale-95"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-medium">Upload Documents</h1>
+        <h1 className="font-app-display text-[22px] font-extrabold leading-tight">Join as a rider</h1>
       </div>
 
       {/* Content */}
-      <div className="px-4 py-6">
+      <div className="mx-auto max-w-xl px-4 py-6">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Document Verification</h2>
-          <p className="text-sm text-gray-600">Please upload clear photos of your documents</p>
+          <h2 className="text-[24px] font-app-display font-extrabold text-app-ink mb-1">Your documents</h2>
+          <p className="text-[15.5px] text-app-muted">Step 2 of 2. Take clear photos so we can read them.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -756,12 +758,9 @@ export default function SignupStep2() {
           <button
             type="submit"
             disabled={disableSubmit}
-            className={`w-full py-4 rounded-lg font-bold text-white text-base transition-colors mt-6 ${disableSubmit
-              ? "bg-gray-400 cursor-not-allowed"
-              : "bg-[#00B761] hover:bg-[#00A055]"
-              }`}
+            className="az-btn az-btn-pop mt-6 w-full disabled:cursor-not-allowed disabled:opacity-55"
           >
-            {isSubmitting ? "Submitting..." : isAnyUploading ? "Preparing images..." : "Complete Signup"}
+            {isSubmitting ? "Submitting..." : isAnyUploading ? "Preparing images..." : "Send for approval"}
           </button>
         </form>
       </div>

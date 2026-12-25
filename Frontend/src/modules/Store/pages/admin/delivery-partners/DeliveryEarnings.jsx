@@ -233,7 +233,7 @@ export default function DeliveryEarnings() {
               body: tableRows,
               startY: 28,
               styles: { fontSize: 8, cellPadding: 2 },
-              headStyles: { fillColor: [37, 99, 235], textColor: [255, 255, 255] },
+              headStyles: { fillColor: [0, 115, 115], textColor: [255, 255, 255] },
             })
 
             doc.save(`delivery_earnings_${new Date().toISOString().split("T")[0]}.pdf`)

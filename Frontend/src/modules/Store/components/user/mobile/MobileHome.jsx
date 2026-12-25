@@ -12,7 +12,9 @@ import ShopPlanSection from "../home/ShopPlanSection"
 import { AccessoriseIt, DealsOnRepeat, FindYourFit } from "../home/ShopFitSections"
 import ShopHero from "../home/ShopHero"
 import ServiceMarquee from "../home/ServiceMarquee"
-import { CategoryGrid, FastFashionBar, PromiseStrip } from "../home/HomeHighlights"
+import { CategoryGrid } from "../home/HomeHighlights"
+import PhoneHero from "../home/PhoneHero"
+import { EarnWithUs, WaysToShop } from "../home/WaysToShop"
 import { CollectionCards, CuratedEdits, TopCategories, WardrobeCollections } from "../home/ShopCategorySections"
 import AppProductRail from "../home/AppProductRail"
 import ShopStoresRail from "../home/ShopStoresRail"
@@ -38,7 +40,7 @@ const shimmer = "animate-pulse bg-app-line"
 
 export function MobileHomeSkeleton() {
   return (
-    <div role="status" aria-label="Loading" className="space-y-5 bg-app-cream pb-6 pt-3 lg:hidden">
+    <div role="status" aria-label="Loading" className="space-y-5 bg-app-page pb-6 pt-3 lg:hidden">
       <div className={`mx-1.5 aspect-[2/1] rounded-[10px] ${shimmer}`} />
       <div className={`mx-4 h-4 rounded-full ${shimmer}`} />
       <div className="grid grid-cols-2 gap-3 px-4">
@@ -137,20 +139,15 @@ export default function MobileHome({ heroBanners = [], products = [], loading = 
   if (loading && !products.length) return <MobileHomeSkeleton />
 
   return (
-    <div className="bg-app-cream font-app lg:hidden">
-      <div className="space-y-7 pb-7 pt-1.5">
-        <PromiseStrip />
-        <div className="-mt-5!">
-          <ShopHero banners={heroBanners} loading={loading} />
-        </div>
-        <div className={heroBanners.length || loading ? "-mt-6!" : ""}>
-          <ServiceMarquee storeCount={featuredStores.length} />
-        </div>
+    <div className="bg-app-page font-app lg:hidden">
+      <div className="space-y-8 pb-7">
+        <PhoneHero products={products} />
 
         <div className="space-y-4">
           <CategoryGrid categories={categories} groups={groups} />
-          <FastFashionBar />
         </div>
+
+        <ShopHero banners={heroBanners} loading={loading} />
 
         {isQuick ? (
           <>
@@ -188,6 +185,10 @@ export default function MobileHome({ heroBanners = [], products = [], loading = 
         ))}
 
         {isQuick ? <CampaignBanner campaign={layout.campaigns[0]} /> : <DealsOnRepeat products={products} />}
+
+        <WaysToShop />
+        <ServiceMarquee />
+        <EarnWithUs brandName={brandName} />
 
         {products.length ? null : (
           <p className="px-4 text-center text-[14px] text-app-muted">

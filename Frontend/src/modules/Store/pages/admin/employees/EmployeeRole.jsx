@@ -117,7 +117,7 @@ export default function EmployeeRole() {
       </div>
 
       <div>
-        <button disabled={!canSave || saving} onClick={save} className="px-4 py-2 bg-black text-white rounded-lg">
+        <button disabled={!canSave || saving} onClick={save} className="px-4 py-2 bg-app-primary text-white rounded-lg">
           {saving ? "Saving..." : "Save Permissions"}
         </button>
       </div>

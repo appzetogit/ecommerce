@@ -145,7 +145,7 @@ export default function ProductReviewModeration() {
                 onClick={() => setStatus(t.key)}
                 aria-pressed={status === t.key}
                 className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
-                  status === t.key ? "border-wh-brand bg-wh-brand text-wh-text" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                  status === t.key ? "border-wh-brand bg-wh-brand text-white" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 {t.label}
@@ -286,7 +286,7 @@ export default function ProductReviewModeration() {
               type="button"
               disabled={submitting}
               onClick={confirm}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${action?.type === "delete" ? "bg-rose-600 text-white" : "bg-wh-brand text-wh-text"}`}
+              className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 ${action?.type === "delete" ? "bg-rose-600 text-white" : "bg-wh-brand text-white"}`}
             >
               {submitting ? "Saving…" : copy?.verb}
             </button>

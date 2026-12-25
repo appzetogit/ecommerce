@@ -112,10 +112,10 @@ export default function ShowIdCardV2() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] relative font-poppins flex flex-col items-center justify-center p-5 pt-16 pb-16">
+    <div className="min-h-screen bg-app-page relative font-app flex flex-col items-center justify-center p-5 pt-16 pb-16">
       
       {/* Top Floating Action Bar */}
-      <div className="fixed top-0 inset-x-0 h-20 bg-[#f8f9fa]/90 backdrop-blur-xl z-50 px-5 flex items-center justify-end pb-2 pt-6">
+      <div className="fixed top-0 inset-x-0 h-20 bg-app-page/90 backdrop-blur-xl z-50 px-5 flex items-center justify-end pb-2 pt-6">
         <button
           onClick={goBack}
           className="p-3 bg-white hover:bg-gray-50 border border-gray-100 shadow-sm rounded-[20px] transition-all active:scale-95"
@@ -129,7 +129,7 @@ export default function ShowIdCardV2() {
         <div className="bg-white rounded-[40px] shadow-[0_20px_60px_rgba(0,0,0,0.06)] border border-gray-100 overflow-hidden relative pb-10">
           
           {/* Card Header Pattern */}
-          <div className="h-32 bg-gray-900 relative overflow-hidden">
+          <div className="h-32 bg-app-primary-darker relative overflow-hidden">
              <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl" />
              <div className="absolute bottom-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full -ml-10 -mb-10 blur-xl" />
              <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px]" />
@@ -154,15 +154,15 @@ export default function ShowIdCardV2() {
           <div className="pt-[88px] px-6 relative z-0">
             <div className="flex flex-col items-center text-center">
               {/* Brand Name */}
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-orange-500 mb-1">{companyName}</p>
+              <p className="text-[12px] font-bold text-app-primary mb-1">{companyName}</p>
 
               {/* Delivery Partner Title */}
-              <h1 className="text-3xl font-black text-gray-900 tracking-tight leading-none mb-1">PARTNER</h1>
-              <h2 className="text-sm font-black text-gray-300 uppercase tracking-[0.3em] mb-5">ID CARD</h2>
+              <h1 className="text-3xl font-app-display font-extrabold text-app-ink tracking-tight leading-none mb-1">Rider</h1>
+              <h2 className="text-sm font-app-display font-extrabold text-app-muted mb-5">ID card</h2>
 
               {/* Active Status Badge */}
               <div className="mb-8">
-                <span className={`px-5 py-2.5 rounded-[16px] text-[10px] font-black uppercase tracking-widest border ${
+                <span className={`px-5 py-2.5 rounded-[16px] text-[12px] font-bold uppercase border ${
                   idCardData.status.toLowerCase() === 'active' || idCardData.status.toLowerCase() === 'approved' 
                   ? 'bg-emerald-50 text-emerald-600 border-emerald-100 shadow-[0_4px_20px_rgba(16,185,129,0.1)]'
                   : 'bg-orange-50 text-orange-600 border-orange-100'
@@ -174,30 +174,30 @@ export default function ShowIdCardV2() {
               {/* Details Grid */}
               <div className="w-full space-y-3">
                 <div className="flex flex-col items-center bg-gray-50/50 p-4 rounded-[28px] border border-gray-100/50">
-                   <h3 className="text-xl font-black text-gray-900 tracking-tight mb-0.5">{idCardData.name}</h3>
-                   <p className="text-[9px] font-black uppercase text-gray-400 tracking-[0.2em]">Full Name</p>
+                   <h3 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight mb-0.5">{idCardData.name}</h3>
+                   <p className="text-[12px] font-bold text-app-muted">Full Name</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 w-full">
                    <div className="flex flex-col items-center bg-gray-50/50 p-4 rounded-[28px] border border-gray-100/50">
-                      <span className="text-sm font-black text-gray-900 tracking-tight mb-0.5">{idCardData.id}</span>
-                      <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Partner ID</span>
+                      <span className="text-sm font-black text-app-ink tracking-tight mb-0.5">{idCardData.id}</span>
+                      <span className="text-[12px] font-bold text-app-muted">Rider ID</span>
                    </div>
                    <div className="flex flex-col items-center bg-gray-50/50 p-4 rounded-[28px] border border-gray-100/50">
-                      <span className="text-sm font-black text-gray-900 tracking-tight mb-0.5">{idCardData.phone}</span>
-                      <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Mobile</span>
+                      <span className="text-sm font-black text-app-ink tracking-tight mb-0.5">{idCardData.phone}</span>
+                      <span className="text-[12px] font-bold text-app-muted">Mobile</span>
                    </div>
                 </div>
 
                 {idCardData.vehicle && (
                   <div className="flex flex-col items-center bg-gray-50/50 p-4 rounded-[28px] border border-gray-100/50">
-                     <span className="text-sm font-black text-gray-900 tracking-tight uppercase mb-0.5">{idCardData.vehicle}</span>
-                     <span className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Registered Vehicle</span>
+                     <span className="text-sm font-black text-app-ink tracking-tight uppercase mb-0.5">{idCardData.vehicle}</span>
+                     <span className="text-[12px] font-bold text-app-muted">Registered Vehicle</span>
                   </div>
                 )}
 
                 <div className="pt-6 mt-6 border-t border-dashed border-gray-200">
-                   <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.15em] leading-relaxed">
+                   <p className="text-[12px] font-bold text-app-muted leading-relaxed">
                      This ID card is issued for essential delivery services only.<br/>
                      <span className="text-gray-300">Valid Till: {idCardData.validTill}</span>
                    </p>

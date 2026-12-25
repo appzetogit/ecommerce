@@ -115,7 +115,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
         >
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex items-center gap-2">
-              {kind === "enhance" ? <Sparkles className="w-5 h-5 text-violet-600" /> : <Shirt className="w-5 h-5 text-violet-600" />}
+              {kind === "enhance" ? <Sparkles className="w-5 h-5 text-blue-600" /> : <Shirt className="w-5 h-5 text-blue-600" />}
               <h2 className="text-lg font-bold text-gray-900">{copy.title}</h2>
             </div>
             <button onClick={close} aria-label="Close" className="p-1 rounded-full hover:bg-gray-100">
@@ -138,7 +138,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
                       <button
                         key={s.key}
                         onClick={() => setStyle(s.key)}
-                        className={`px-2 py-2 rounded-lg border text-xs font-semibold ${style === s.key ? "border-violet-600 bg-violet-50 text-violet-700" : "border-gray-200 text-gray-700"}`}
+                        className={`px-2 py-2 rounded-lg border text-xs font-semibold ${style === s.key ? "border-blue-600 bg-blue-50 text-blue-700" : "border-gray-200 text-gray-700"}`}
                       >
                         {s.label}
                       </button>
@@ -149,7 +149,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
 
               {phase === "failed" && <p className="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">{error}</p>}
 
-              <p className={`text-sm mb-2 rounded-lg px-3 py-2 ${cost.blocked ? "bg-amber-50 text-amber-800 border border-amber-200" : "bg-violet-50 text-violet-800"}`}>{cost.text}</p>
+              <p className={`text-sm mb-2 rounded-lg px-3 py-2 ${cost.blocked ? "bg-amber-50 text-amber-800 border border-amber-200" : "bg-blue-50 text-blue-800"}`}>{cost.text}</p>
               {left !== null && left !== undefined && (
                 <p className="text-xs text-gray-500 mb-3">{left} of {status.dailyCap} AI images left today.</p>
               )}
@@ -157,7 +157,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
               <button
                 onClick={generate}
                 disabled={outOfImages}
-                className="w-full py-3 rounded-xl bg-violet-600 text-white text-sm font-semibold disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold disabled:opacity-50"
               >
                 {cost.blocked ? "Monthly AI image limit reached" : outOfToday ? "Not enough AI images left today" : phase === "failed" ? "Try again" : copy.action}
               </button>
@@ -166,7 +166,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
 
           {phase === "working" && (
             <div className="py-10 text-center">
-              <Loader2 className="w-8 h-8 animate-spin text-violet-600 mx-auto mb-3" />
+              <Loader2 className="w-8 h-8 animate-spin text-blue-600 mx-auto mb-3" />
               <p className="text-sm font-medium text-gray-800">Making your {kind === "enhance" ? "photo" : "shots"}…</p>
               <p className="text-xs text-gray-500 mt-1">This usually takes 10–40 seconds.</p>
             </div>
@@ -180,12 +180,12 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
                   <figcaption className="text-xs text-gray-500 text-center mt-1">Before</figcaption>
                 </figure>
                 <figure>
-                  <img src={results[0]} alt="Enhanced" className="w-full aspect-[3/4] object-cover rounded-lg border border-violet-300" />
+                  <img src={results[0]} alt="Enhanced" className="w-full aspect-[3/4] object-cover rounded-lg border border-blue-300" />
                   <figcaption className="text-xs text-gray-500 text-center mt-1">Enhanced</figcaption>
                 </figure>
               </div>
               <div className="grid grid-cols-1 gap-2">
-                <button onClick={() => onUse({ replace: true, urls: [results[0]] })} className="py-3 rounded-xl bg-violet-600 text-white text-sm font-semibold">Use it instead of this photo</button>
+                <button onClick={() => onUse({ replace: true, urls: [results[0]] })} className="py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold">Use it instead of this photo</button>
                 {roomLeft > 0 && (
                   <button onClick={() => onUse({ replace: false, urls: [results[0]] })} className="py-3 rounded-xl border border-gray-300 text-gray-800 text-sm font-semibold">Add as an extra photo</button>
                 )}
@@ -199,10 +199,10 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
               <p className="text-xs text-gray-500 mb-2">Tap the shots to add. {roomLeft} more photo{roomLeft === 1 ? "" : "s"} fit on this item.</p>
               <div className="grid grid-cols-3 gap-2 mb-4">
                 {results.map((url) => (
-                  <button key={url} onClick={() => toggle(url)} className={`relative rounded-lg overflow-hidden border-2 ${picked.has(url) ? "border-violet-600" : "border-transparent"}`}>
+                  <button key={url} onClick={() => toggle(url)} className={`relative rounded-lg overflow-hidden border-2 ${picked.has(url) ? "border-blue-600" : "border-transparent"}`}>
                     <img src={url} alt="Mannequin shot" className="w-full aspect-[3/4] object-cover" />
                     {picked.has(url) && (
-                      <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-violet-600 flex items-center justify-center">
+                      <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-blue-600 flex items-center justify-center">
                         <Check className="w-3 h-3 text-white" />
                       </span>
                     )}
@@ -212,7 +212,7 @@ export default function AiImageStudioDialog({ kind, sourcePreview, prepareSource
               <button
                 onClick={() => onUse({ replace: false, urls: results.filter((u) => picked.has(u)) })}
                 disabled={picked.size === 0}
-                className="w-full py-3 rounded-xl bg-violet-600 text-white text-sm font-semibold disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-blue-600 text-white text-sm font-semibold disabled:opacity-50"
               >
                 Add {picked.size} photo{picked.size === 1 ? "" : "s"}
               </button>

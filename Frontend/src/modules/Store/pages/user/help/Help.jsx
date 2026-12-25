@@ -40,7 +40,7 @@ const helpCategories = [
       },
       {
         question: "Can I modify or cancel my order?",
-        answer: "You can modify or cancel your order within 5 minutes of placing it. After that, please contact support for assistance."
+        answer: "You can cancel an order until it leaves the store. After that, please contact support for assistance."
       },
       {
         question: "How do I track my order?",
@@ -48,7 +48,7 @@ const helpCategories = [
       },
       {
         question: "What is the minimum order amount?",
-        answer: "The minimum order amount varies by seller, typically ranging from $10 to $15. This information is displayed on each seller's page."
+        answer: "If a minimum order amount applies, you'll see it before you place your order."
       }
     ]
   },
@@ -62,7 +62,7 @@ const helpCategories = [
     topics: [
       {
         question: "What payment methods do you accept?",
-        answer: "We accept all major credit cards, debit cards, digital wallets (Apple Pay, Google Pay), and cash on delivery in select areas."
+        answer: "The ways to pay for your order are shown at checkout."
       },
       {
         question: "Is my payment information secure?",
@@ -88,11 +88,11 @@ const helpCategories = [
     topics: [
       {
         question: "What are your delivery times?",
-        answer: "Delivery times typically range from 30-60 minutes, depending on the seller and your location. Estimated time is shown before checkout."
+        answer: "Shop orders come by courier and Quick orders by a nearby rider. When an estimate is available for your address, it is shown on the product page and in your cart."
       },
       {
         question: "How much is the delivery fee?",
-        answer: "Delivery fees vary by seller and distance, typically ranging from $2.99 to $5.99. The exact fee is shown before you place your order."
+        answer: "The exact delivery fee is shown before you place your order."
       },
       {
         question: "Can I schedule a delivery for later?",
@@ -152,7 +152,7 @@ const helpCategories = [
       },
       {
         question: "What if I received the wrong order?",
-        answer: "Contact support immediately with your order number. We'll arrange a replacement or full refund, and you can keep the incorrect order."
+        answer: "Contact support immediately with your order number. We'll help you put it right."
       }
     ]
   },
@@ -208,7 +208,7 @@ export default function Help() {
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 dark:from-[#0a0a0a] dark:via-[#0a0a0a] dark:to-[#0a0a0a] p-4 md:p-6 lg:p-8">
+    <AnimatedPage className="min-h-screen bg-app-page dark:bg-[#0a0a0a] p-4 md:p-6 lg:p-8">
       <div className="max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl mx-auto space-y-4 md:space-y-5 lg:space-y-6">
         <ScrollReveal>
           <div className="text-center space-y-3 md:space-y-4 mb-6 md:mb-8">
@@ -243,7 +243,7 @@ export default function Help() {
             <Link to="/user/orders">
               <CardContent className="p-4 md:p-5 lg:p-6">
                 <div className="flex items-center gap-3 md:gap-4">
-                  <div className="p-2 md:p-3 bg-yellow-100 rounded-lg">
+                  <div className="p-2 md:p-3 bg-app-mist rounded-lg">
                     <Package className="h-5 w-5 md:h-6 md:w-6 text-wh-brand-ink" />
                   </div>
                   <div>
@@ -368,7 +368,7 @@ export default function Help() {
 
         {/* Contact Support Section */}
         <ScrollReveal delay={0.4}>
-          <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200 shadow-lg">
+          <Card className="bg-app-tint border-app-line shadow-lg">
             <CardHeader className="p-4 md:p-5 lg:p-6">
               <CardTitle className="text-xl md:text-2xl lg:text-3xl flex items-center gap-2">
                 <MessageCircle className="h-5 w-5 md:h-6 md:w-6 text-wh-brand-ink" />

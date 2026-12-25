@@ -319,7 +319,7 @@ export default function AdminSettings() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-black text-white hover:bg-neutral-900 h-11 px-8"
+                className="bg-app-primary text-white hover:bg-app-primary-deep h-11 px-8"
               >
                 {saving ? (
                   <>

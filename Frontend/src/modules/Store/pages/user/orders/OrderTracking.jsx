@@ -46,7 +46,7 @@ import { SELLER_PIN_SVG, CUSTOMER_PIN_SVG, RIDER_BIKE_SVG } from "@store/constan
 // Fallback definitions in case imports fail at runtime or are shadowed
 const DEFAULT_CUSTOMER_PIN = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2C8.13 2 5 5.13 5 9c0 4.17 4.42 9.92 6.24 12.11.4.48 1.08.48 1.52 0C14.58 18.92 19 13.17 19 9c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/><circle cx="12" cy="9" r="3" fill="#FFFFFF"/></svg>`;
 const SAFE_CUSTOMER_PIN = typeof CUSTOMER_PIN_SVG !== 'undefined' ? CUSTOMER_PIN_SVG : DEFAULT_CUSTOMER_PIN;
-const DEFAULT_SELLER_PIN = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#FF6B35"><path d="M12 2C8.13 2 5 5.13 5 9c0 4.17 4.42 9.92 6.24 12.11.4.48 1.08.48 1.52 0C14.58 18.92 19 13.17 19 9c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/><circle cx="12" cy="9" r="3" fill="#FFFFFF"/></svg>`;
+const DEFAULT_SELLER_PIN = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#00A6A6"><path d="M12 2C8.13 2 5 5.13 5 9c0 4.17 4.42 9.92 6.24 12.11.4.48 1.08.48 1.52 0C14.58 18.92 19 13.17 19 9c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/><circle cx="12" cy="9" r="3" fill="#FFFFFF"/></svg>`;
 const SAFE_SELLER_PIN = typeof SELLER_PIN_SVG !== 'undefined' ? SELLER_PIN_SVG : DEFAULT_SELLER_PIN;
 
 const debugLog = (...args) => console.log('[OrderTracking]', ...args)
@@ -456,7 +456,7 @@ export default function OrderTracking() {
 
   const [showConfirmation, setShowConfirmation] = useState(confirmed)
   const [orderStatus, setOrderStatus] = useState('placed')
-  const [estimatedTime, setEstimatedTime] = useState(29)
+  const [estimatedTime, setEstimatedTime] = useState(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [showCancelDialog, setShowCancelDialog] = useState(false)
   const [showOrderDetails, setShowOrderDetails] = useState(false)
@@ -957,24 +957,30 @@ export default function OrderTracking() {
       const estimatedMinutes =
         order.estimatedDeliveryTime ||
         order.estimatedTime ||
-        order.estimated_delivery_time ||
-        35;
+        order.estimated_delivery_time;
+      if (!estimatedMinutes) return null;
       const deliveryTime = new Date(orderTime.getTime() + estimatedMinutes * 60000);
       return Math.max(0, Math.floor((deliveryTime - new Date()) / 60000));
     };
 
+    // Without a real estimate, keep whatever the live map last reported.
+    const refresh = () => {
+      const remaining = calculateTimeRemaining();
+      if (remaining !== null) setEstimatedTime(remaining);
+    };
+
     // Set initial
-    setEstimatedTime(calculateTimeRemaining());
+    refresh();
 
     // Update every minute
     const timer = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
-      setEstimatedTime(calculateTimeRemaining());
+      refresh();
     }, 60000);
 
     const handleVisibilityChange = () => {
       if (typeof document !== 'undefined' && !document.hidden) {
-        setEstimatedTime(calculateTimeRemaining());
+        refresh();
       }
     };
     document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -1210,7 +1216,7 @@ export default function OrderTracking() {
           <h1 className="text-lg sm:text-xl md:text-2xl font-bold mb-4 dark:text-white">Order Not Found</h1>
           <p className="text-gray-600 dark:text-gray-400 mb-6">{error || 'The order you\'re looking for doesn\'t exist.'}</p>
           <Link to="/user/orders">
-            <Button className="text-wh-text border-0" style={{ backgroundColor: "var(--module-theme-color, #FD920B)" }}>Back to Orders</Button>
+            <Button className="bg-app-primary text-white border-0 hover:bg-app-primary-deep">Back to Orders</Button>
           </Link>
         </div>
       </AnimatedPage>
@@ -1307,9 +1313,9 @@ export default function OrderTracking() {
   const complaintOrderId = encodeURIComponent(
     String(order?.orderId || order?.id || orderId || "")
   )
-  const themeColor = "var(--module-theme-color, #FD920B)"
-  const themeRgb = "var(--module-theme-rgb, 253,146,11)"
-  const themeInk = "var(--module-theme-ink, #B45309)"
+  const themeColor = "var(--module-theme-color, #00A6A6)"
+  const themeRgb = "var(--module-theme-rgb, 0,115,115)"
+  const themeInk = "var(--module-theme-ink, #007373)"
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-[#0a0a0a]">
@@ -1732,8 +1738,7 @@ export default function OrderTracking() {
             <Button
               onClick={handleUpdateInstructions}
               disabled={isUpdatingInstructions}
-              className="w-full text-wh-text font-bold h-12 rounded-xl border-none"
-              style={{ backgroundImage: `linear-gradient(to right, ${themeColor}, rgba(${themeRgb}, 0.78))` }}
+              className="w-full bg-app-primary text-white font-bold h-12 rounded-xl border-none hover:bg-app-primary-deep"
             >
               {isUpdatingInstructions ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : "Save Instructions"}
             </Button>

@@ -242,8 +242,8 @@ export default function OutletTimings() {
                 className="px-4 py-2 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition-colors flex items-center gap-2 shrink-0"
                 style={{
                   background:
-                    "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
-                  boxShadow: "0 8px 20px rgba(var(--module-theme-rgb,37,99,235),0.28)",
+                    "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
+                  boxShadow: "0 8px 20px rgba(var(--module-theme-rgb,0,115,115),0.28)",
                 }}
               >
                 {isSaving ? (
@@ -265,7 +265,7 @@ export default function OutletTimings() {
             <div className="text-center mb-2 md:text-left">
               <h2
                 className="text-base font-semibold md:text-lg"
-                style={{ color: "var(--module-theme-color, #2563EB)" }}
+                style={{ color: "var(--module-theme-color, #007373)" }}
               >
                 {companyName} delivery
               </h2>
@@ -275,7 +275,7 @@ export default function OutletTimings() {
             </div>
             <div
               className="h-0.5 md:max-w-xs"
-              style={{ backgroundColor: "var(--module-theme-color, #2563EB)" }}
+              style={{ backgroundColor: "var(--module-theme-color, #007373)" }}
             />
           </div>
 
@@ -445,7 +445,7 @@ export default function OutletTimings() {
               <button
                 onClick={handleSave}
                 disabled={isSaving}
-                className="w-full md:w-auto md:min-w-[220px] flex items-center justify-center gap-2 bg-gray-900 hover:bg-gray-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-lg transition-colors text-sm shadow-lg shadow-gray-200"
+                className="w-full md:w-auto md:min-w-[220px] flex items-center justify-center gap-2 bg-app-primary hover:bg-app-primary-deep disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-lg transition-colors text-sm shadow-lg shadow-gray-200"
               >
                 {isSaving ? (
                   <>

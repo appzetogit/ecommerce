@@ -16,16 +16,16 @@ export default function ListingHeader({ title, subtitle = "" }) {
 
   const back = () => (window.history.length > 1 ? navigate(-1) : navigate(storePath("/")))
   const icon =
-    "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+    "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
   return (
-    <header className="sticky top-0 z-40 bg-app-cream/95 pt-[env(safe-area-inset-top)] font-app backdrop-blur lg:hidden">
+    <header className="sticky top-0 z-40 bg-app-page/95 pt-[env(safe-area-inset-top)] font-app backdrop-blur lg:hidden">
       <div className="flex min-h-[60px] items-center gap-0.5 px-1.5 py-1.5">
         <button type="button" onClick={back} aria-label="Back" className={icon}>
           <ArrowLeft className="h-6 w-6" aria-hidden="true" />
         </button>
         <div className="min-w-0 flex-1 px-1">
-          <h1 className="truncate font-app-display text-[26px] font-bold leading-[1.1] text-app-brown">{title}</h1>
+          <h1 className="truncate font-app-display text-[26px] font-bold leading-[1.1] text-app-primary">{title}</h1>
           {subtitle ? <p className="truncate text-[12.5px] leading-tight text-app-muted">{subtitle}</p> : null}
         </div>
         <Link to={storePath("/search")} aria-label="Search" className={icon}>
@@ -36,7 +36,7 @@ export default function ListingHeader({ title, subtitle = "" }) {
           {count > 0 ? (
             <span
               key={count}
-              className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-brown-badge px-1 text-[10px] font-bold text-white"
+              className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-primary-badge px-1 text-[10px] font-bold text-white"
             >
               {count > 9 ? "9+" : count}
             </span>

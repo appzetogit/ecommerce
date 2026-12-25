@@ -86,7 +86,7 @@ export default function CodRemittances() {
         <Banknote className="w-5 h-5 text-slate-600" />
         <h1 className="text-xl font-semibold text-slate-900">COD Remittances</h1>
         <div className="ml-auto">
-          <button type="button" onClick={() => { setForm(EMPTY); setPreview(null) }} className="px-3 py-1.5 rounded-md bg-slate-900 text-white text-sm inline-flex items-center gap-1">
+          <button type="button" onClick={() => { setForm(EMPTY); setPreview(null) }} className="px-3 py-1.5 rounded-md bg-app-primary text-white text-sm inline-flex items-center gap-1">
             <Upload className="w-4 h-4" /> Record remittance
           </button>
         </div>
@@ -205,7 +205,7 @@ export default function CodRemittances() {
             <div className="flex justify-end gap-2">
               <button type="button" className="px-3 py-1.5 rounded-md border" onClick={() => setForm(null)}>Close</button>
               <button type="button" disabled={!form.csv.trim()} onClick={runPreview} className="px-3 py-1.5 rounded-md border border-slate-900 disabled:opacity-50">Check matches</button>
-              <button type="submit" disabled={saving} className="px-3 py-1.5 rounded-md bg-slate-900 text-white disabled:opacity-60">{saving ? "Saving..." : "Save and mark remitted"}</button>
+              <button type="submit" disabled={saving} className="px-3 py-1.5 rounded-md bg-app-primary text-white disabled:opacity-60">{saving ? "Saving..." : "Save and mark remitted"}</button>
             </div>
           </form>
         </div>

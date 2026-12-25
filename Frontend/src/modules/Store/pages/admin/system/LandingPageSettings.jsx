@@ -14,7 +14,7 @@ export default function LandingPageSettings({ type = "admin" }) {
   const [adminActiveLanguage, setAdminActiveLanguage] = useState("default");
   const [adminHeaderContent, setAdminHeaderContent] = useState({
     enabled: true,
-    title: "Fashion Near You",
+    title: "The shops near you",
     subtitle: "Shop local stores, delivered fast",
     tagline: "Start Your Business or Download the App",
     buttonName: "Shop Now",
@@ -104,7 +104,7 @@ export default function LandingPageSettings({ type = "admin" }) {
     if (isAdmin) {
       setAdminHeaderContent({
         enabled: true,
-        title: "Fashion Near You",
+        title: "The shops near you",
         subtitle: "Shop local stores, delivered fast",
         tagline: "Start Your Business or Download the App",
         buttonName: "Shop Now",
@@ -1013,12 +1013,12 @@ export default function LandingPageSettings({ type = "admin" }) {
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
-                      defaultValue="#006fbd"
+                      defaultValue="#007373"
                       className="w-16 h-10 rounded border border-slate-300 cursor-pointer"
                     />
                     <input
                       type="text"
-                      placeholder="#006fbd"
+                      placeholder="#007373"
                       className="flex-1 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     />
                   </div>

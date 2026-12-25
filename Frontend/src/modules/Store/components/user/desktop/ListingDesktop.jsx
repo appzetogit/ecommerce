@@ -56,7 +56,7 @@ export function TileGrid({ children }) {
 /** One white filter card in the rail. */
 function RailSection({ title, children, extra = null }) {
   return (
-    <section className="rounded-2xl bg-white p-4 shadow-[0_1px_4px_rgba(25,20,17,0.05)]">
+    <section className="rounded-2xl bg-white p-4 shadow-[0_1px_4px_rgba(3,42,39,0.05)]">
       <div className="mb-2.5 flex items-center justify-between gap-2">
         <h3 className="text-[14px] font-bold text-app-ink">{title}</h3>
         {extra}
@@ -69,7 +69,7 @@ function RailSection({ title, children, extra = null }) {
 function Check({ checked, onChange, children }) {
   return (
     <label className="-mx-1.5 flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1.5 text-[13.5px] text-app-ink hover:bg-app-tint">
-      <input type="checkbox" checked={checked} onChange={onChange} className={cx("h-4 w-4 shrink-0 accent-app-brown", focusRing)} />
+      <input type="checkbox" checked={checked} onChange={onChange} className={cx("h-4 w-4 shrink-0 accent-app-primary", focusRing)} />
       <span className={cx("min-w-0 truncate", checked ? "font-semibold" : "")}>{children}</span>
     </label>
   )
@@ -126,7 +126,7 @@ function CategoryTree({ tree, selectedId, onSelect }) {
           className={cx(
             "w-full truncate rounded-lg px-2.5 py-1.5 text-left text-[13.5px] transition-colors",
             level === 1 ? "pl-5" : level === 2 ? "pl-8 text-[13px]" : "",
-            active ? "bg-app-tint font-bold text-app-brown" : "text-app-ink hover:bg-app-alt",
+            active ? "bg-app-tint font-bold text-app-primary" : "text-app-ink hover:bg-app-alt",
             focusRing,
           )}
           aria-current={active ? "true" : undefined}
@@ -143,7 +143,7 @@ function CategoryTree({ tree, selectedId, onSelect }) {
           <button
             type="button"
             onClick={() => onSelect(null)}
-            className={cx("flex items-center gap-1 rounded-lg px-1 py-1 text-[13px] font-semibold text-app-brown hover:underline", focusRing)}
+            className={cx("flex items-center gap-1 rounded-lg px-1 py-1 text-[13px] font-semibold text-app-primary hover:underline", focusRing)}
           >
             <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" /> Any category
           </button>
@@ -172,7 +172,7 @@ function CategoryTree({ tree, selectedId, onSelect }) {
 
 // Brown thumbs on the shared two-thumb slider (.wh-range in global.css).
 const thumb =
-  "[&::-webkit-slider-thumb]:border-app-brown! [&::-moz-range-thumb]:border-app-brown! focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-app-champagne [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-app-champagne"
+  "[&::-webkit-slider-thumb]:border-app-primary! [&::-moz-range-thumb]:border-app-primary! focus-visible:outline-none [&:focus-visible::-webkit-slider-thumb]:ring-2 [&:focus-visible::-webkit-slider-thumb]:ring-app-pop [&:focus-visible::-moz-range-thumb]:ring-2 [&:focus-visible::-moz-range-thumb]:ring-app-pop"
 
 /** Price: a brown two-thumb slider over the result's range, plus exact fields. */
 function PriceFilter({ range, minPrice, maxPrice, onApply }) {
@@ -202,7 +202,7 @@ function PriceFilter({ range, minPrice, maxPrice, onApply }) {
       <div className="relative h-8">
         <span className="absolute left-0 right-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-line" />
         <span
-          className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-brown"
+          className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-app-primary"
           style={{ left: `${((lo - floor) / span) * 100}%`, right: `${100 - ((hi - floor) / span) * 100}%` }}
         />
         <input
@@ -231,7 +231,7 @@ function PriceFilter({ range, minPrice, maxPrice, onApply }) {
       </div>
       <button
         type="submit"
-        className={cx("mt-3 h-9 w-full rounded-full bg-app-brown text-[13px] font-bold text-white transition-colors hover:bg-app-brown-deep", focusRing)}
+        className={cx("mt-3 h-9 w-full rounded-full bg-app-primary text-[13px] font-bold text-white transition-colors hover:bg-app-primary-deep", focusRing)}
       >
         Apply price
       </button>
@@ -247,7 +247,7 @@ function BrandFilter({ brands, selected, onToggle }) {
   return (
     <>
       {brands.length > 8 ? (
-        <label className="mb-2 flex h-9 items-center gap-2 rounded-full border border-app-line bg-app-alt px-3 focus-within:ring-2 focus-within:ring-app-champagne">
+        <label className="mb-2 flex h-9 items-center gap-2 rounded-full border border-app-line bg-app-alt px-3 focus-within:ring-2 focus-within:ring-app-pop">
           <Search className="h-4 w-4 text-app-muted" aria-hidden="true" />
           <span className="sr-only">Search brand</span>
           <input
@@ -333,13 +333,13 @@ function writeListingParams(searchParams, { sort, page, filters }) {
 /** Skeleton of the app card while results load. */
 function CardSkeleton() {
   return (
-    <div className="rounded-[14px] bg-white p-[5px] shadow-[0_2px_8px_rgba(25,20,17,0.06)]" aria-hidden="true">
-      <div className="aspect-[4/5] animate-pulse rounded-[10px] bg-app-sand/70" />
+    <div className="rounded-[14px] bg-white p-[5px] shadow-[0_2px_8px_rgba(3,42,39,0.06)]" aria-hidden="true">
+      <div className="aspect-[4/5] animate-pulse rounded-[10px] bg-app-mist/70" />
       <div className="space-y-1.5 px-1 pb-1 pt-2">
-        <div className="h-3 w-2/3 animate-pulse rounded bg-app-sand/70" />
-        <div className="h-3 w-4/5 animate-pulse rounded bg-app-sand/60" />
-        <div className="h-3 w-1/2 animate-pulse rounded bg-app-sand/60" />
-        <div className="mt-2 h-[38px] w-full animate-pulse rounded-[10px] bg-app-sand/60" />
+        <div className="h-3 w-2/3 animate-pulse rounded bg-app-mist/70" />
+        <div className="h-3 w-4/5 animate-pulse rounded bg-app-mist/60" />
+        <div className="h-3 w-1/2 animate-pulse rounded bg-app-mist/60" />
+        <div className="mt-2 h-[38px] w-full animate-pulse rounded-[10px] bg-app-mist/60" />
       </div>
     </div>
   )
@@ -525,7 +525,7 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
 
   if (categoryNotFound) {
     return (
-      <div className="min-h-screen bg-app-cream font-app text-app-ink">
+      <div className="min-h-screen bg-app-page font-app text-app-ink">
         <div className="mx-auto max-w-[1500px] px-3 py-10 sm:px-5">
           <AppEmptyState icon={SearchX} serif title="Category not found" text="This category may have been renamed or removed.">
             <Link to={storePath("/categories")} className={appOutlinedButton}>All categories</Link>
@@ -537,18 +537,18 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
   }
 
   const pageButton = cx(
-    "inline-flex h-10 items-center gap-1 rounded-full border border-app-brown bg-white px-4 text-[13.5px] font-semibold text-app-brown transition-colors hover:bg-app-tint disabled:cursor-not-allowed disabled:border-app-line disabled:text-[#BDB5AE] disabled:hover:bg-white",
+    "inline-flex h-10 items-center gap-1 rounded-full border border-app-primary bg-white px-4 text-[13.5px] font-semibold text-app-primary transition-colors hover:bg-app-tint disabled:cursor-not-allowed disabled:border-app-line disabled:text-[#A3BFBD] disabled:hover:bg-white",
     focusRing,
   )
 
   return (
-    <div className="min-h-screen bg-app-cream font-app text-app-ink">
+    <div className="min-h-screen bg-app-page font-app text-app-ink">
       <div className="mx-auto max-w-[1500px] px-3 pb-12 pt-5 sm:px-5">
         {/* Title, count and sort */}
         <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
             {eyebrow ? <p className="text-[11.5px] font-semibold uppercase tracking-[1.4px] text-app-muted">{eyebrow}</p> : null}
-            <h1 className="line-clamp-2 font-app-display text-[30px] font-bold leading-[1.1] text-app-brown xl:text-[34px]">{heading}</h1>
+            <h1 className="line-clamp-2 font-app-display text-[30px] font-bold leading-[1.1] text-app-primary xl:text-[34px]">{heading}</h1>
             <p className="mt-1 text-[13px] text-app-muted" aria-live="polite">
               {loading ? (q ? "Searching…" : "Loading…") : (
                 <>
@@ -566,13 +566,13 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
                 value={sort}
                 onChange={(e) => { const value = e.target.value; setListing((c) => ({ ...c, sort: value, page: 1 })) }}
                 className={cx(
-                  "h-10 cursor-pointer appearance-none rounded-full border-[1.5px] border-app-brown bg-white pl-4 pr-10 text-[13px] font-semibold text-app-brown",
+                  "h-10 cursor-pointer appearance-none rounded-full border-[1.5px] border-app-primary bg-white pl-4 pr-10 text-[13px] font-semibold text-app-primary",
                   focusRing,
                 )}
               >
                 {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-app-brown" aria-hidden="true" />
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-app-primary" aria-hidden="true" />
             </span>
           </label>
         </header>
@@ -636,10 +636,10 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 px-1">
                   <p className="flex items-center gap-2 text-[15px] font-bold text-app-ink">
-                    <SlidersHorizontal className="h-4 w-4 text-app-brown" aria-hidden="true" /> Filters
+                    <SlidersHorizontal className="h-4 w-4 text-app-primary" aria-hidden="true" /> Filters
                   </p>
                   {anyFilter ? (
-                    <button type="button" onClick={() => update(EMPTY_FILTERS)} className={cx("rounded text-[12.5px] font-semibold text-app-brown hover:underline", focusRing)}>
+                    <button type="button" onClick={() => update(EMPTY_FILTERS)} className={cx("rounded text-[12.5px] font-semibold text-app-primary hover:underline", focusRing)}>
                       Clear all
                     </button>
                   ) : null}
@@ -673,7 +673,7 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
                             onClick={() => toggleAttr(a.name, v.value)}
                             className={cx(
                               "min-w-[44px] rounded-full border px-3 py-1.5 text-[12.5px] transition-colors",
-                              on ? "border-app-brown bg-app-brown font-bold text-white" : "border-transparent bg-app-sand font-medium text-app-ink hover:border-app-champagne",
+                              on ? "border-app-primary bg-app-primary font-bold text-white" : "border-transparent bg-app-mist font-medium text-app-ink hover:border-app-pop",
                               focusRing,
                             )}
                           >
@@ -700,7 +700,7 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
                     key={chip.id}
                     type="button"
                     onClick={() => { setRemovedChips((prev) => [...prev, chip.id]); if (page > 1) setListing((c) => ({ ...c, page: 1 })) }}
-                    className={cx("inline-flex h-8 items-center gap-1 rounded-full bg-app-sand px-3 text-[12.5px] font-medium text-app-ink hover:bg-app-champagne/60", focusRing)}
+                    className={cx("inline-flex h-8 items-center gap-1 rounded-full bg-app-mist px-3 text-[12.5px] font-medium text-app-ink hover:bg-app-pop/60", focusRing)}
                     aria-label={`Remove filter ${chip.label}`}
                   >
                     {chip.label} <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -717,12 +717,12 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
                     type="button"
                     onClick={p.remove}
                     aria-label={`Remove filter ${p.label}`}
-                    className={cx("inline-flex h-8 items-center gap-1 rounded-full border border-app-brown bg-app-tint px-3 text-[12.5px] font-semibold text-app-brown hover:bg-app-tint-strong", focusRing)}
+                    className={cx("inline-flex h-8 items-center gap-1 rounded-full border border-app-primary bg-app-tint px-3 text-[12.5px] font-semibold text-app-primary hover:bg-app-tint-strong", focusRing)}
                   >
                     {p.label} <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 ))}
-                <button type="button" onClick={() => update(EMPTY_FILTERS)} className={cx("rounded px-1 text-[12.5px] font-semibold text-app-muted hover:text-app-brown hover:underline", focusRing)}>
+                <button type="button" onClick={() => update(EMPTY_FILTERS)} className={cx("rounded px-1 text-[12.5px] font-semibold text-app-muted hover:text-app-primary hover:underline", focusRing)}>
                   Clear all
                 </button>
               </div>
@@ -771,7 +771,7 @@ export function DesktopProductListing({ q = "", smart = false, categoryId = null
                 <button type="button" disabled={page <= 1} onClick={() => goToPage(Math.max(1, page - 1))} className={pageButton}>
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Previous
                 </button>
-                <span className="rounded-full bg-app-sand px-4 py-2 text-[13px] font-semibold text-app-ink">
+                <span className="rounded-full bg-app-mist px-4 py-2 text-[13px] font-semibold text-app-ink">
                   Page {page} of {pages}
                 </span>
                 <button type="button" disabled={page >= pages} onClick={() => goToPage(page + 1)} className={pageButton}>

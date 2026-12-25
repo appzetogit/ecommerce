@@ -171,7 +171,7 @@ export default function SearchOverlay({ isOpen, onClose, searchValue, onSearchCh
               <button
                 type="button"
                 onClick={startVoiceSearch}
-                className={`absolute right-4 top-1/2 transform -translate-y-1/2 p-1.5 rounded-full transition-all ${isListening ? 'bg-wh-brand text-wh-text animate-pulse' : 'text-gray-400 hover:text-wh-brand-ink hover:bg-wh-brand/5'}`}
+                className={`absolute right-4 top-1/2 transform -translate-y-1/2 p-1.5 rounded-full transition-all ${isListening ? 'bg-wh-brand text-white animate-pulse' : 'text-gray-400 hover:text-wh-brand-ink hover:bg-wh-brand/5'}`}
               >
                 <Mic className="h-5 w-5" />
               </button>
@@ -291,7 +291,7 @@ export default function SearchOverlay({ isOpen, onClose, searchValue, onSearchCh
             <div className="absolute w-32 h-32 bg-wh-brand/30 rounded-full animate-pulse" />
             
             {/* Mic Icon Container */}
-            <div className="relative bg-gradient-to-tr from-wh-brand to-wh-brand-600 p-8 rounded-full text-wh-text shadow-[0_0_40px_rgba(253,146,11,0.4)] border-4 border-white dark:border-gray-800">
+            <div className="relative bg-gradient-to-tr from-wh-brand to-wh-brand-600 p-8 rounded-full text-white shadow-[0_0_40px_rgba(0,166,166,0.4)] border-4 border-white dark:border-gray-800">
               <Mic className="h-12 w-12" />
             </div>
 

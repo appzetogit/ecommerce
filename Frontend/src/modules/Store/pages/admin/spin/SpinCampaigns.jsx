@@ -4,7 +4,7 @@ import { toast } from "sonner"
 import { spinAdminAPI } from "@store/api"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@store/components/ui/dialog"
 
-const PALETTE = ["#58321D", "#E9C19A", "#A15C35", "#F8F1EA", "#3A2619", "#D8A577", "#7A4A2C", "#F1E4D6"]
+const PALETTE = ["#007373", "#FFF200", "#008080", "#F2FAF9", "#04504E", "#7FD6D1", "#00605F", "#DDF3F1"]
 
 const blankSegment = (i = 0) => ({ label: "", type: "coins", value: 10, weight: 10, color: PALETTE[i % PALETTE.length] })
 
@@ -226,7 +226,7 @@ export default function SpinCampaigns() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-lg bg-app-primary px-4 py-2 text-sm font-semibold text-white"
           >
             <Plus className="h-4 w-4" /> New wheel
           </button>
@@ -487,7 +487,7 @@ export default function SpinCampaigns() {
               <button type="button" onClick={() => setDialogOpen(false)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700">
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-app-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
                 {saving && <Loader2 className="h-4 w-4 animate-spin" />}
                 {editing ? "Save changes" : "Create wheel"}
               </button>

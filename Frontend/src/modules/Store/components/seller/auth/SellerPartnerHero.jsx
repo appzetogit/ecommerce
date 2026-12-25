@@ -1,102 +1,18 @@
-import { motion, useReducedMotion } from "framer-motion"
-import { ShieldCheck, Shirt, TrendingUp, Clock } from "lucide-react"
+import { brandLogoOnLight } from "@/config/brandMark"
+import { ShopfrontScene } from "@/shared/brand/Scenes"
 import { useCompanyName } from "@store/hooks/useCompanyName"
 
-const DEFAULT_THEME = "#FD920B"
-
-const HIGHLIGHTS = [
-  { icon: Shirt, text: "Manage products, orders & store timings" },
-  { icon: TrendingUp, text: "Track earnings and subscription insights" },
-  { icon: Clock, text: "Go live faster with guided onboarding" },
-]
-
-export default function SellerPartnerHero({ compact = false, themeColor = DEFAULT_THEME }) {
+/** Side panel of the seller onboarding steps. */
+export default function SellerPartnerHero({ compact = false }) {
   const companyName = useCompanyName()
-  const prefersReducedMotion = useReducedMotion()
-
-  const fadeUp = (delay = 0) =>
-    prefersReducedMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.4, delay, ease: "easeOut" },
-        }
-
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#141018]">
-      <div className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute -left-16 -top-16 h-72 w-72 rounded-full blur-3xl"
-          style={{ backgroundColor: `${themeColor}40` }}
-        />
-        <div
-          className="absolute bottom-0 right-0 h-56 w-56 rounded-full blur-3xl"
-          style={{ backgroundColor: `${themeColor}25` }}
-        />
-      </div>
-
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className={`relative z-10 flex h-full flex-col ${compact ? "p-6 xl:p-8" : "justify-between p-8 xl:p-10"}`}>
-        <motion.div {...fadeUp(0)} className="flex items-center gap-3">
-          <div
-            className="flex h-9 w-9 items-center justify-center rounded-lg"
-            style={{ backgroundColor: `${themeColor}20` }}
-          >
-            <ShieldCheck className="h-4 w-4" style={{ color: themeColor }} aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-xs font-medium text-white/50">Partner Portal</p>
-            <p className="text-base font-semibold text-white">{companyName}</p>
-          </div>
-        </motion.div>
-
-        <div className={`flex flex-col gap-6 ${compact ? "mt-8 flex-1" : "py-8"}`}>
-          <motion.div {...fadeUp(0.08)}>
-            <h1
-              className={`font-bold leading-tight tracking-tight text-white ${compact ? "text-2xl xl:text-3xl" : "text-3xl xl:text-4xl"}`}
-            >
-              Grow your seller
-              <span className="block" style={{ color: themeColor }}>
-                with {companyName}
-              </span>
-            </h1>
-            {!compact && (
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/60">
-                Sign in to manage orders, update your products, track finances, and onboard your store in minutes.
-              </p>
-            )}
-          </motion.div>
-
-          <motion.ul {...fadeUp(0.16)} className="space-y-3">
-            {HIGHLIGHTS.map((item) => (
-              <li key={item.text} className="flex items-start gap-3">
-                <div
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                  style={{ backgroundColor: `${themeColor}20` }}
-                >
-                  <item.icon className="h-4 w-4" style={{ color: themeColor }} aria-hidden="true" />
-                </div>
-                <span className="pt-1 text-sm leading-snug text-white/55">{item.text}</span>
-              </li>
-            ))}
-          </motion.ul>
-        </div>
-
-        {!compact && (
-          <motion.p {...fadeUp(0.24)} className="text-[11px] text-white/30">
-            &copy; {new Date().getFullYear()} {companyName}
-          </motion.p>
-        )}
-      </div>
+    <div className={`flex h-full w-full flex-col overflow-hidden bg-[#29AD81] ${compact ? "p-6 xl:p-8" : "p-8 xl:p-10"}`}>
+      <span className="self-start rounded-2xl bg-white px-4 py-2">
+        <img src={brandLogoOnLight()} alt={companyName} className="h-[60px] w-auto max-w-[220px] object-contain" />
+      </span>
+      <h1 className="mt-8 font-app-display text-[36px] font-extrabold leading-[1.05] text-app-ink xl:text-[44px]">Set up shop.</h1>
+      <p className="mt-2 text-[17px] font-medium text-app-ink">Fill in each step. You can edit most of it later.</p>
+      <ShopfrontScene className="az-scene mt-8 w-full max-w-[320px]" />
     </div>
   )
 }

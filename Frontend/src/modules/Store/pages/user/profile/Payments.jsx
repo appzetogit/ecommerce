@@ -42,7 +42,7 @@ export default function Payments() {
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 via-white to-orange-50/20 p-4 sm:p-6 md:p-8 lg:p-10 lg:bg-none lg:bg-app-cream lg:font-app">
+    <AnimatedPage className="min-h-screen bg-app-page p-4 sm:p-6 md:p-8 lg:p-10 lg:bg-none lg:bg-app-page lg:font-app">
       <div className="max-w-4xl md:max-w-5xl lg:max-w-4xl xl:max-w-4xl mx-auto space-y-4 sm:space-y-6 md:space-y-8 lg:space-y-10">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 sm:gap-4">
           <div>
@@ -52,7 +52,7 @@ export default function Payments() {
             </p>
           </div>
           <Link to="/user/profile/payments/new" className="w-full sm:w-auto">
-            <Button className="w-full sm:w-auto bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white text-sm sm:text-base">
+            <Button className="w-full sm:w-auto bg-app-primary hover:bg-app-primary-deep text-white text-sm sm:text-base">
               <Plus className="h-4 w-4 mr-2" />
               Add Payment Method
             </Button>
@@ -67,7 +67,7 @@ export default function Payments() {
                 Add your first payment method to get started with orders
               </p>
               <Link to="/user/profile/payments/new">
-                <Button className="bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 text-white">
+                <Button className="bg-app-primary hover:bg-app-primary-deep text-white">
                   <Plus className="h-4 w-4 mr-2" />
                   Add Your First Payment Method
                 </Button>
@@ -80,22 +80,22 @@ export default function Payments() {
               <Card
                 key={payment.id}
                 className={`shadow-lg ${
-                  payment.isDefault ? "border-yellow-500 border-2 bg-yellow-50/50" : ""
+                  payment.isDefault ? "border-app-primary border-2 bg-app-tint" : ""
                 }`}
               >
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <CardTitle className="flex items-center gap-2">
-                      <CreditCard className={`h-5 w-5 ${payment.isDefault ? "text-yellow-600" : "text-muted-foreground"}`} />
+                      <CreditCard className={`h-5 w-5 ${payment.isDefault ? "text-app-primary" : "text-muted-foreground"}`} />
                       {getCardTypeName(payment.type)} Card
                     </CardTitle>
                     {payment.isDefault && (
-                      <Badge className="bg-yellow-500 text-white">Default</Badge>
+                      <Badge className="bg-app-primary text-white">Default</Badge>
                     )}
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                  <div className="p-4 bg-app-tint rounded-lg border border-app-line">
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-3">
                         <span className="text-3xl">{getCardTypeIcon(payment.type)}</span>
@@ -107,7 +107,7 @@ export default function Payments() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-6 text-sm pt-3 border-t border-yellow-200">
+                    <div className="flex items-center gap-6 text-sm pt-3 border-t border-app-line">
                       <div>
                         <span className="text-muted-foreground">Expires: </span>
                         <span className="font-semibold">

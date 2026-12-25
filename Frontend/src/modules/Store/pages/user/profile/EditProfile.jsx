@@ -562,7 +562,7 @@ export default function EditProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-cream lg:font-app">
+    <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-page lg:font-app">
       {/* Header */}
       <div className="bg-white dark:bg-[#1a1a1a] sticky top-0 z-10 border-b border-gray-100 dark:border-gray-800">
         <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 sm:px-6 md:px-8 lg:max-w-3xl lg:px-10 xl:px-12 py-4 md:py-5 lg:py-6">
@@ -588,7 +588,7 @@ export default function EditProfile() {
                   alt={formData.name || 'User'}
                 />
               )}
-              <AvatarFallback className="bg-wh-brand text-wh-text text-3xl font-semibold">
+              <AvatarFallback className="bg-wh-brand text-white text-3xl font-semibold">
                 <User className="h-10 w-10 text-wh-text" />
               </AvatarFallback>
             </Avatar>
@@ -791,7 +791,7 @@ export default function EditProfile() {
           onClick={handleUpdate}
           disabled={!hasChanges || isSaving || isUploadingImage || hasValidationErrors}
           className={`w-full h-14 rounded-xl font-semibold text-base transition-all mb-2 ${hasChanges && !isSaving && !isUploadingImage && !hasValidationErrors
-              ? 'bg-wh-brand hover:bg-wh-brand-600 text-wh-text'
+              ? 'bg-wh-brand hover:bg-wh-brand-600 text-white'
               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
             }`}
         >

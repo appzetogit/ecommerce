@@ -61,7 +61,7 @@ export default function MobileWishlist() {
   const gone = loading ? [] : saved.filter((s) => !products[String(s.id)])
 
   return (
-    <div className="min-h-screen bg-app-cream pb-8 font-app text-app-ink lg:hidden">
+    <div className="min-h-screen bg-app-page pb-8 font-app text-app-ink lg:hidden">
       <MobileTopBar
         title="My Wishlist"
         subtitle={loading ? "" : `${live.length} item${live.length === 1 ? "" : "s"}`}
@@ -89,12 +89,12 @@ export default function MobileWishlist() {
           </div>
         ) : (
           <div className="flex flex-col items-center rounded-2xl border border-app-line bg-white px-6 py-10 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-app-brown/10">
-              <Heart className="h-7 w-7 text-app-brown" aria-hidden="true" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-app-primary/10">
+              <Heart className="h-7 w-7 text-app-primary" aria-hidden="true" />
             </span>
             <p className="mt-3 text-[16px] font-semibold text-app-ink">Your wishlist is empty</p>
             <p className="mt-1 text-[13px] text-app-muted">Tap the heart on anything you like to keep it here.</p>
-            <Link to={storePath("/")} className="mt-4 rounded-xl bg-app-brown px-5 py-2.5 text-[14px] font-semibold text-white active:bg-app-brown-deep">
+            <Link to={storePath("/")} className="mt-4 rounded-xl bg-app-primary px-5 py-2.5 text-[14px] font-semibold text-white active:bg-app-primary-deep">
               Start Shopping
             </Link>
           </div>
@@ -108,7 +108,7 @@ export default function MobileWishlist() {
             <button
               type="button"
               onClick={() => gone.forEach((g) => removeDishFavorite(g.id, g.sellerId))}
-              className="mt-1 text-[13px] font-semibold text-app-brown"
+              className="mt-1 text-[13px] font-semibold text-app-primary"
             >
               Remove {gone.length === 1 ? "it" : "them"}
             </button>

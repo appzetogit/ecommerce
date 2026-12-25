@@ -1302,7 +1302,7 @@ export default function AddSeller() {
                       return { ...prev, openDays: [...prev.openDays, day] }
                     })
                   }}
-                  className={`aspect-square flex items-center justify-center rounded-md text-[11px] font-medium ${active ? "bg-black text-white" : "bg-gray-100 text-gray-800"}`}
+                  className={`aspect-square flex items-center justify-center rounded-md text-[11px] font-medium ${active ? "bg-app-primary text-white" : "bg-gray-100 text-gray-800"}`}
                 >
                   {day.charAt(0)}
                 </button>
@@ -1364,7 +1364,7 @@ export default function AddSeller() {
           <button
             type="button"
             onClick={() => setStep3({ ...step3, gstRegistered: true })}
-            className={`px-3 py-1.5 text-xs rounded-full ${step3.gstRegistered ? "bg-black text-white" : "bg-gray-100 text-gray-800"}`}
+            className={`px-3 py-1.5 text-xs rounded-full ${step3.gstRegistered ? "bg-app-primary text-white" : "bg-gray-100 text-gray-800"}`}
           >
             Yes
           </button>
@@ -1380,7 +1380,7 @@ export default function AddSeller() {
                 gstImage: null,
               })
             }
-            className={`px-3 py-1.5 text-xs rounded-full ${!step3.gstRegistered ? "bg-black text-white" : "bg-gray-100 text-gray-800"}`}
+            className={`px-3 py-1.5 text-xs rounded-full ${!step3.gstRegistered ? "bg-app-primary text-white" : "bg-gray-100 text-gray-800"}`}
           >
             No
           </button>
@@ -1460,7 +1460,7 @@ export default function AddSeller() {
           <Button
             onClick={handleNext}
             disabled={isSubmitting}
-            className="text-sm bg-black text-white px-6"
+            className="text-sm bg-app-primary text-white px-6"
           >
             {step === 3 ? (isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Creating... </> : "Create Seller") : isSubmitting ? "Saving..." : "Continue"}
           </Button>

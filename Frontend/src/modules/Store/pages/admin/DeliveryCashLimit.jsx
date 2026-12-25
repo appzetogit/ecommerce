@@ -261,7 +261,7 @@ export default function DeliveryCashLimit() {
                   <button
                     onClick={saveWithdrawalLimit}
                     disabled={loading || savingWithdrawal}
-                    className="px-4 py-2.5 text-sm font-medium rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="px-4 py-2.5 text-sm font-medium rounded-lg bg-app-primary text-white hover:bg-app-primary-deep transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {savingWithdrawal && <Loader2 className="w-4 h-4 animate-spin" />}
                     Save
@@ -271,14 +271,14 @@ export default function DeliveryCashLimit() {
             </div>
           </div>
 
-          <div className="p-4 bg-sky-50 border border-sky-200 rounded-lg mt-6">
+          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg mt-6">
             <div className="flex items-start gap-3">
-              <Wallet className="w-5 h-5 text-sky-700 mt-0.5" />
+              <Wallet className="w-5 h-5 text-blue-700 mt-0.5" />
               <div className="flex-1">
-                <label htmlFor="delivery-withdrawal-max-percent" className="block font-semibold text-sky-900 mb-1">
+                <label htmlFor="delivery-withdrawal-max-percent" className="block font-semibold text-blue-900 mb-1">
                   Max withdrawal per request (% of wallet)
                 </label>
-                <div className="text-sm text-sky-800/80 mb-3">
+                <div className="text-sm text-blue-800/80 mb-3">
                   A delivery partner can take at most this share of their current wallet balance in one withdrawal
                   request (1–100%). For example, 10% of a ₹571 balance allows up to ₹57.10.
                 </div>
@@ -293,7 +293,7 @@ export default function DeliveryCashLimit() {
                       step="1"
                       value={withdrawalMaxPercent}
                       onChange={(e) => setWithdrawalMaxPercent(e.target.value)}
-                      className="w-full px-4 py-2.5 border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm border-sky-200"
+                      className="w-full px-4 py-2.5 border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm border-blue-200"
                       placeholder={loading ? "Loading..." : "e.g., 10"}
                       disabled={loading || savingMaxPercent}
                     />
@@ -301,7 +301,7 @@ export default function DeliveryCashLimit() {
                   <button
                     onClick={saveMaxPercent}
                     disabled={loading || savingMaxPercent}
-                    className="px-4 py-2.5 text-sm font-medium rounded-lg bg-sky-600 text-white hover:bg-sky-700 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="px-4 py-2.5 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {savingMaxPercent && <Loader2 className="w-4 h-4 animate-spin" />}
                     Save

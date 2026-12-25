@@ -21,8 +21,8 @@ const SORTS = [
 ]
 
 const chipBase =
-  "flex h-[38px] shrink-0 items-center gap-1.5 rounded-[22px] px-4 text-[12.5px] font-semibold shadow-[0_2px_6px_rgba(25,20,17,0.08)] transition-colors"
-const chipOn = "bg-app-brown-chip text-white"
+  "flex h-[38px] shrink-0 items-center gap-1.5 rounded-[22px] px-4 text-[12.5px] font-semibold shadow-[0_2px_6px_rgba(3,42,39,0.08)] transition-colors"
+const chipOn = "bg-app-primary-chip text-white"
 const chipOff = "bg-white text-app-ink lg:hover:bg-app-tint"
 
 function SortSheet({ value, onPick, onClose }) {
@@ -64,7 +64,7 @@ function SortSheet({ value, onPick, onClose }) {
                   aria-checked={on}
                   onClick={() => onPick(s.id)}
                   className={`flex w-full items-center justify-between border-b border-app-line py-3 text-left text-[13.5px] ${
-                    on ? "font-bold text-app-brown" : "text-app-ink"
+                    on ? "font-bold text-app-primary" : "text-app-ink"
                   }`}
                 >
                   {s.label}
@@ -113,12 +113,12 @@ export default function MoreToExplore({ products = [] }) {
   }
 
   return (
-    <section aria-label="More to explore" className="bg-app-cream pb-6 pt-7 font-app">
+    <section aria-label="More to explore" className="bg-app-page pb-6 pt-7 font-app">
       <AppSectionHeading title="More to Explore" subtitle="Fresh picks from across the store" />
       <div className="flex items-center gap-2 pb-3 pl-4 pr-4 pt-1 lg:px-0 lg:pb-5">
         <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <button type="button" aria-pressed={!filter} onClick={() => pick("")} className={`${chipBase} ${!filter ? chipOn : chipOff}`}>
-            <LayoutGrid className={`h-4 w-4 ${!filter ? "" : "text-app-brown-chip"}`} aria-hidden="true" />
+            <LayoutGrid className={`h-4 w-4 ${!filter ? "" : "text-app-primary-chip"}`} aria-hidden="true" />
             All
           </button>
           {chips.map((name) => (
@@ -135,7 +135,7 @@ export default function MoreToExplore({ products = [] }) {
         </div>
         {/* Sort stays in reach however far the chips scroll. */}
         <button type="button" aria-haspopup="dialog" onClick={() => setSheetOpen(true)} className={`${chipBase} ${sort !== "relevance" ? chipOn : chipOff}`}>
-          <ArrowUpDown className={`h-4 w-4 ${sort !== "relevance" ? "" : "text-app-brown-chip"}`} aria-hidden="true" />
+          <ArrowUpDown className={`h-4 w-4 ${sort !== "relevance" ? "" : "text-app-primary-chip"}`} aria-hidden="true" />
           Sort
         </button>
       </div>
@@ -149,7 +149,7 @@ export default function MoreToExplore({ products = [] }) {
           <button
             type="button"
             onClick={() => setShown((n) => n + PAGE)}
-            className="h-10 rounded-full border border-app-brown px-6 text-[13px] font-bold text-app-brown active:scale-[0.98] lg:h-11 lg:px-8 lg:transition-colors lg:hover:bg-app-brown lg:hover:text-white"
+            className="h-10 rounded-full border border-app-primary px-6 text-[13px] font-bold text-app-primary active:scale-[0.98] lg:h-11 lg:px-8 lg:transition-colors lg:hover:bg-app-primary lg:hover:text-white"
           >
             Show more
           </button>

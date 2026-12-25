@@ -85,7 +85,7 @@ function chipTone(o) {
   const r = o?.latestReturn?.status
   if (CANCELLED.includes(s) || r === "rejected") return { bg: "bg-[#FFEAED]", fg: "text-[#E11D48]", dot: "bg-[#E11D48]", Icon: X }
   if (r === "refunded" || (s === "delivered" && !o?.latestReturn)) return { bg: "bg-[#DCFCE7]", fg: "text-[#16A34A]", dot: "bg-[#16A34A]", Icon: Check }
-  if (!o?.latestReturn && s !== "delivered" && stepOf(o) >= 2) return { bg: "bg-[#FFEDD5]", fg: "text-[#EA580C]", dot: "bg-[#EA580C]", Icon: Truck }
+  if (!o?.latestReturn && s !== "delivered" && stepOf(o) >= 2) return { bg: "bg-[#FFFBC2]", fg: "text-[#007373]", dot: "bg-[#007373]", Icon: Truck }
   return { bg: "bg-[#FEF3C7]", fg: "text-[#D97706]", dot: "bg-[#D97706]", Icon: Clock }
 }
 
@@ -100,7 +100,7 @@ function matchesQuery(o, q) {
 }
 
 const BROWN_BTN = "flex h-[34px] shrink-0 items-center justify-center gap-1 rounded-[20px] px-3 text-[12px] font-bold active:scale-[0.98]"
-const BROWN_OUTLINE = `${BROWN_BTN} border-[1.2px] border-[#4A2C19] text-[#4A2C19] active:bg-[#F5EFE8]`
+const BROWN_OUTLINE = `${BROWN_BTN} border-[1.2px] border-[#04504E] text-[#04504E] active:bg-[#EAF6F5]`
 
 function OrderCard({ order, onChanged }) {
   const navigate = useNavigate()
@@ -125,13 +125,13 @@ function OrderCard({ order, onChanged }) {
     : ""
 
   return (
-    <article className="rounded-[18px] border border-[#EFE8E2] bg-white p-[14px] shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+    <article className="rounded-[18px] border border-[#CFE5E3] bg-white p-[14px] shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
       <Link to={`/orders/${id}/details`} className="flex gap-[14px] rounded-[14px]">
         <span className="relative h-[96px] w-[86px] shrink-0 overflow-hidden rounded-[14px] bg-app-alt">
           {first.image ? (
             <img src={mediaUrl(first.image)} alt="" className="h-full w-full object-cover" />
           ) : (
-            <Package className="absolute inset-0 m-auto h-7 w-7 text-[#B9AEA6]" aria-hidden="true" />
+            <Package className="absolute inset-0 m-auto h-7 w-7 text-app-muted" aria-hidden="true" />
           )}
         </span>
         <span className="min-w-0 flex-1">
@@ -149,7 +149,7 @@ function OrderCard({ order, onChanged }) {
               {first.name}
               {items.length > 1 ? ` +${items.length - 1} more` : ""}
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-[#9E958E]" aria-hidden="true" />
+            <ChevronRight className="h-5 w-5 shrink-0 text-[#6B8583]" aria-hidden="true" />
           </span>
           <span className="mt-[3px] block truncate text-[12px] font-medium text-app-muted">
             {`Qty: ${qty}  |  Size: ${first.variantName || "Free Size"}`}
@@ -179,15 +179,15 @@ function OrderCard({ order, onChanged }) {
             <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" /> Buy Again
           </button>
         )}
-        <Link to={`/orders/${id}/details`} className={`${BROWN_BTN} bg-[#4A2C19] text-white`}>
+        <Link to={`/orders/${id}/details`} className={`${BROWN_BTN} bg-[#04504E] text-white`}>
           View Details
         </Link>
       </div>
 
       {canCancel || canReturn ? (
-        <div className="mt-2.5 flex flex-wrap justify-end gap-x-4 gap-y-1 border-t border-[#F3EDE8] pt-2.5 text-[12px] font-semibold">
+        <div className="mt-2.5 flex flex-wrap justify-end gap-x-4 gap-y-1 border-t border-[#EAF6F5] pt-2.5 text-[12px] font-semibold">
           {canReturn ? (
-            <Link to={`/orders/${id}/details#returns`} className="text-[#4A2C19] underline underline-offset-2">
+            <Link to={`/orders/${id}/details#returns`} className="text-[#04504E] underline underline-offset-2">
               Return / Replace
             </Link>
           ) : null}
@@ -285,34 +285,34 @@ export default function MobileOrders() {
   )
 
   return (
-    <div className="min-h-screen bg-[#FBF8F5] pb-8 font-app lg:hidden">
+    <div className="min-h-screen bg-app-page pb-8 font-app lg:hidden">
       <MobileTopBar title="" subtitle={loading || failed ? "" : `${totalCount} order${totalCount === 1 ? "" : "s"}`} actions={["search", "cart"]} />
 
       <div className="px-4 pb-3 pt-3">
-        <h2 className="text-[28px] font-extrabold leading-tight text-[#3E271D]">My Orders</h2>
-        <p className="mt-[3px] text-[14px] font-medium text-[#8C7F77]">Track, manage and buy again</p>
+        <h2 className="text-[28px] font-extrabold leading-tight text-[#04504E]">My Orders</h2>
+        <p className="mt-[3px] text-[14px] font-medium text-[#56706E]">Track, manage and buy again</p>
       </div>
 
       <div className="px-4">
-        <label className="flex h-[46px] items-center gap-2 rounded-[14px] border border-[#EDE7E1] bg-white px-[14px] shadow-[0_1px_6px_rgba(0,0,0,0.024)]">
-          <Search className="h-5 w-5 shrink-0 text-[#9E958E]" aria-hidden="true" />
+        <label className="flex h-[46px] items-center gap-2 rounded-[14px] border border-[#CFE5E3] bg-white px-[14px] shadow-[0_1px_6px_rgba(0,0,0,0.024)]">
+          <Search className="h-5 w-5 shrink-0 text-[#6B8583]" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search orders by product, order ID..."
             aria-label="Search orders"
-            className="min-w-0 flex-1 bg-transparent text-[13.5px] text-app-ink outline-none placeholder:text-[#A79C94]"
+            className="min-w-0 flex-1 bg-transparent text-[13.5px] text-app-ink outline-none placeholder:text-[#6B8583]"
           />
           {query ? (
-            <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="flex h-6 w-6 items-center justify-center rounded-full text-[#9E958E] active:bg-[#F5EFE8]">
+            <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="flex h-6 w-6 items-center justify-center rounded-full text-[#6B8583] active:bg-[#EAF6F5]">
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           ) : null}
         </label>
       </div>
 
-      <div className="sticky top-14 z-30 flex gap-2 overflow-x-auto bg-[#FBF8F5] px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
+      <div className="sticky top-14 z-30 flex gap-2 overflow-x-auto bg-app-page px-4 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist">
         {TABS.map((t) => (
           <button
             key={t}
@@ -320,10 +320,10 @@ export default function MobileOrders() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold ${tab === t ? "bg-[#4A2C19] text-white" : "bg-[#F5EFE8] text-[#3E271D]"}`}
+            className={`shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold ${tab === t ? "bg-[#04504E] text-white" : "bg-[#EAF6F5] text-[#04504E]"}`}
           >
             {t}
-            {!loading && counts[t] ? <span className={`ml-1 text-[11px] ${tab === t ? "text-white/75" : "text-[#8C7F77]"}`}>{counts[t]}</span> : null}
+            {!loading && counts[t] ? <span className={`ml-1 text-[11px] ${tab === t ? "text-white/75" : "text-[#56706E]"}`}>{counts[t]}</span> : null}
           </button>
         ))}
       </div>
@@ -331,7 +331,7 @@ export default function MobileOrders() {
       <div className="space-y-[14px] px-4 pt-1">
         {loading ? (
           Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="rounded-[18px] border border-[#EFE8E2] bg-white p-[14px]" role="status" aria-label="Loading orders">
+            <div key={i} className="rounded-[18px] border border-[#CFE5E3] bg-white p-[14px]" role="status" aria-label="Loading orders">
               <div className="flex gap-[14px]">
                 <div className="h-[96px] w-[86px] animate-pulse rounded-[14px] bg-app-alt" />
                 <div className="flex-1 space-y-2 pt-1">
@@ -349,7 +349,7 @@ export default function MobileOrders() {
             </div>
           ))
         ) : failed ? (
-          <p className="rounded-[18px] border border-[#EFE8E2] bg-white p-8 text-center text-[14px] text-app-muted">
+          <p className="rounded-[18px] border border-[#CFE5E3] bg-white p-8 text-center text-[14px] text-app-muted">
             Couldn&apos;t load your orders. Pull down or try again in a moment.
           </p>
         ) : shown.length ? (
@@ -361,11 +361,11 @@ export default function MobileOrders() {
             />
           ))
         ) : (
-          <div className="flex flex-col items-center rounded-[18px] border border-[#EFE8E2] bg-white px-6 py-10 text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F5EFE8]">
-              <Package className="h-7 w-7 text-[#4A2C19]" aria-hidden="true" />
+          <div className="flex flex-col items-center rounded-[18px] border border-[#CFE5E3] bg-white px-6 py-10 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#EAF6F5]">
+              <Package className="h-7 w-7 text-[#04504E]" aria-hidden="true" />
             </span>
-            <p className="mt-3 text-[16px] font-bold text-[#3E271D]">
+            <p className="mt-3 text-[16px] font-bold text-[#04504E]">
               {q
                 ? "No orders match your search"
                 : tab === "All"
@@ -375,11 +375,11 @@ export default function MobileOrders() {
                     : `Nothing ${tab.toLowerCase()} right now`}
             </p>
             {q ? (
-              <button type="button" onClick={() => setQuery("")} className="mt-4 h-[38px] rounded-[20px] border-[1.2px] border-[#4A2C19] px-5 text-[13px] font-bold text-[#4A2C19]">
+              <button type="button" onClick={() => setQuery("")} className="mt-4 h-[38px] rounded-[20px] border-[1.2px] border-[#04504E] px-5 text-[13px] font-bold text-[#04504E]">
                 Clear search
               </button>
             ) : tab === "All" ? (
-              <Link to="/" className="mt-4 flex h-[40px] items-center rounded-[20px] bg-[#4A2C19] px-6 text-[14px] font-bold text-white">
+              <Link to="/" className="mt-4 flex h-[40px] items-center rounded-[20px] bg-[#04504E] px-6 text-[14px] font-bold text-white">
                 Start Shopping
               </Link>
             ) : null}
@@ -390,7 +390,7 @@ export default function MobileOrders() {
             type="button"
             onClick={loadMore}
             disabled={loadingMore}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[20px] border-[1.2px] border-[#4A2C19] bg-white text-[14px] font-bold text-[#4A2C19] active:bg-[#F5EFE8] disabled:opacity-60"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-[20px] border-[1.2px] border-[#04504E] bg-white text-[14px] font-bold text-[#04504E] active:bg-[#EAF6F5] disabled:opacity-60"
           >
             {loadingMore ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
             {loadingMore ? "Loading…" : `Load more orders (${Math.max(0, totalCount - orders.length)} more)`}

@@ -100,7 +100,7 @@ export default function StockByChannelEditor({ categories = [], onStockUpdated }
             type="button"
             onClick={() => setChannel(c)}
             className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition ${
-              channel === c ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-300"
+              channel === c ? "bg-app-primary text-white border-app-primary" : "bg-white text-slate-600 border-slate-300"
             }`}
           >
             {CHANNEL_INFO[c].label}

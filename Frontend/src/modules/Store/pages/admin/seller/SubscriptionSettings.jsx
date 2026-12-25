@@ -15,7 +15,7 @@ import {
   Info,
 } from "lucide-react"
 
-const THEME = "#FD920B"
+const THEME = "#007373"
 const GST_RATE = 0.18
 
 const formatMoney = (value) =>
@@ -206,7 +206,7 @@ const SubscriptionSettings = () => {
             onClick={handleSave}
             disabled={saving}
             variant="ghost"
-            className="h-11 shrink-0 cursor-pointer rounded-xl border-0 px-6 text-sm font-semibold text-wh-text shadow-sm transition-all hover:opacity-90"
+            className="h-11 shrink-0 cursor-pointer rounded-xl border-0 px-6 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-90"
             style={{ backgroundColor: THEME }}
           >
             {saving ? (
@@ -235,11 +235,11 @@ const SubscriptionSettings = () => {
       <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
         <div
           className="border-b px-6 py-5"
-          style={{ background: `linear-gradient(135deg, rgba(253,146,11,0.08) 0%, rgba(253,146,11,0.02) 100%)` }}
+          style={{ background: `linear-gradient(135deg, rgba(0,166,166,0.08) 0%, rgba(0,166,166,0.02) 100%)` }}
         >
           <div className="flex items-start gap-4">
             <div
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-wh-text shadow-sm"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white shadow-sm"
               style={{ backgroundColor: THEME }}
             >
               <Wallet className="h-5 w-5" />
@@ -384,7 +384,7 @@ const SubscriptionSettings = () => {
           onClick={handleSave}
           disabled={saving}
           variant="ghost"
-          className="h-11 min-w-[160px] cursor-pointer rounded-xl border-0 text-sm font-semibold text-wh-text shadow-sm transition-all hover:opacity-90"
+          className="h-11 min-w-[160px] cursor-pointer rounded-xl border-0 text-sm font-semibold text-white shadow-sm transition-all hover:opacity-90"
           style={{ backgroundColor: THEME }}
         >
           {saving ? (

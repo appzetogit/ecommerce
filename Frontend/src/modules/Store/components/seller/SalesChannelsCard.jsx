@@ -82,7 +82,7 @@ export default function SalesChannelsCard({ className = "" }) {
                   type="button"
                   onClick={() => apply(c)}
                   disabled={applying !== null}
-                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black text-white text-xs font-semibold disabled:opacity-50"
+                  className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-app-primary text-white text-xs font-semibold disabled:opacity-50"
                 >
                   {applying === c && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {status === "rejected" ? "Re-apply" : "Apply"}

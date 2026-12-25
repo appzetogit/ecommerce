@@ -557,7 +557,7 @@ export default function EditSeller() {
                       onClick={() => setDetailsForm((p) => ({ ...p, billingExempt: true }))}
                       className={`px-3 py-1.5 text-xs rounded-full border ${
                         detailsForm.billingExempt === true
-                          ? "bg-amber-600 text-white border-amber-600"
+                          ? "bg-amber-700 text-white border-amber-700"
                           : "bg-white text-slate-700 border-slate-300"
                       }`}
                     >
@@ -568,7 +568,7 @@ export default function EditSeller() {
                       onClick={() => setDetailsForm((p) => ({ ...p, billingExempt: false }))}
                       className={`px-3 py-1.5 text-xs rounded-full border ${
                         detailsForm.billingExempt === false
-                          ? "bg-slate-900 text-white border-slate-900"
+                          ? "bg-app-primary text-white border-app-primary"
                           : "bg-white text-slate-700 border-slate-300"
                       }`}
                     >

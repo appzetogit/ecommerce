@@ -358,7 +358,7 @@ export default function Subscription() {
             {aiUsage && (aiUsage.imagesEnabled || aiUsage.usedThisMonth > 0) && (
               <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm md:shadow-md md:border-slate-200">
                 <div className="flex items-center gap-2 mb-3">
-                  <Sparkles className="w-4 h-4 text-violet-600" />
+                  <Sparkles className="w-4 h-4 text-blue-600" />
                   <h2 className="text-sm font-bold text-gray-900 md:text-base">AI usage — this month</h2>
                 </div>
                 <div className="grid grid-cols-3 gap-3">
@@ -388,7 +388,7 @@ export default function Subscription() {
                 onClick={() => setActiveTab("invoices")}
                 className={`flex-1 px-4 py-2.5 rounded-lg font-medium text-sm transition-colors md:flex-none md:rounded-full md:px-6 ${
                   activeTab === "invoices"
-                    ? "bg-black text-white md:bg-white md:text-slate-900"
+                    ? "bg-app-primary text-white md:bg-white md:text-slate-900"
                     : "bg-white text-gray-600 border border-gray-200 md:bg-transparent md:border-0 md:text-slate-300 hover:md:text-white"
                 }`}
               >
@@ -398,7 +398,7 @@ export default function Subscription() {
                 onClick={() => setActiveTab("timeline")}
                 className={`flex-1 px-4 py-2.5 rounded-lg font-medium text-sm transition-colors md:flex-none md:rounded-full md:px-6 ${
                   activeTab === "timeline"
-                    ? "bg-black text-white md:bg-white md:text-slate-900"
+                    ? "bg-app-primary text-white md:bg-white md:text-slate-900"
                     : "bg-white text-gray-600 border border-gray-200 md:bg-transparent md:border-0 md:text-slate-300 hover:md:text-white"
                 }`}
               >

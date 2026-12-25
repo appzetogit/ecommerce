@@ -162,10 +162,10 @@ export default function AttributesPage() {
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-8 animate-fadeIn">
       {/* Header */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-8 text-white shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl bg-app-primary p-8 text-white">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-3">
               <FolderTree className="w-4 h-4 text-blue-200" /> Multi-Vendor Catalogue
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight">Attributes & Sets</h1>
@@ -177,7 +177,7 @@ export default function AttributesPage() {
 
           <button
             onClick={fetchAll}
-            className="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-sm font-semibold transition-all flex items-center gap-2 shadow-sm self-start"
+            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-sm font-semibold transition-all flex items-center gap-2 shadow-sm self-start"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
             Refresh

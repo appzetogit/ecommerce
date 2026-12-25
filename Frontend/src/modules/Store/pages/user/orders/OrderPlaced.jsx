@@ -87,7 +87,7 @@ export default function OrderPlaced() {
           <button type="button" onClick={load} className="flex items-center gap-1.5 rounded-xl border border-app-line bg-white px-4 py-2 text-[13px] font-semibold text-app-ink">
             <RefreshCw className="h-4 w-4" aria-hidden="true" /> Try again
           </button>
-          <Link to="/orders" className="rounded-xl bg-app-brown px-4 py-2 text-[13px] font-semibold text-white">
+          <Link to="/orders" className="rounded-xl bg-app-primary px-4 py-2 text-[13px] font-semibold text-white">
             My orders
           </Link>
         </div>
@@ -139,8 +139,8 @@ export default function OrderPlaced() {
       <ConfettiBurst />
       <div className="mx-auto max-w-xl px-4 pb-6 pt-2 lg:max-w-5xl lg:px-8 lg:pt-8">
         <BagHero />
-        <h1 className="text-center text-[26px] font-bold leading-tight text-app-ink lg:font-app-display lg:text-[40px] lg:text-app-brown-deep">Order Placed Successfully!</h1>
-        <p className="mt-1.5 text-center text-[14.5px] text-[#4A423D]">
+        <h1 className="text-center text-[26px] font-bold leading-tight text-app-ink lg:font-app-display lg:text-[40px] lg:text-app-primary-deep">Order Placed Successfully!</h1>
+        <p className="mt-1.5 text-center text-[14.5px] text-[#3D5654]">
           {name ? `Thank you for shopping with us, ${name}` : "Thank you for shopping with us"}
         </p>
         <p className="mx-auto mt-1 max-w-sm text-center text-[12.5px] text-app-muted">The store will confirm your order soon — we'll notify you.</p>
@@ -151,7 +151,7 @@ export default function OrderPlaced() {
           <OrderNumberCard label={several ? "Order Numbers" : "Order Number"} orderNo={orderNumbers} date={orderDate} />
           <PlacedTimeline steps={timeline} />
           {range ? (
-            <p className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-app-brown lg:col-span-2">
+            <p className="flex items-center justify-center gap-1.5 text-[13px] font-semibold text-app-primary lg:col-span-2">
               <CalendarDays className="h-4 w-4" aria-hidden="true" /> {arrivalText(range)}
             </p>
           ) : null}
@@ -166,7 +166,7 @@ export default function OrderPlaced() {
               <section key={o._id} className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2 px-1 pt-2">
                   <h2 className="flex min-w-0 items-center gap-2 text-[15.5px] font-bold text-app-ink">
-                    {several ? <Store className="h-4 w-4 shrink-0 text-app-brown" aria-hidden="true" /> : null}
+                    {several ? <Store className="h-4 w-4 shrink-0 text-app-primary" aria-hidden="true" /> : null}
                     <span className="truncate">
                       {several ? storeNameOf(o) || "Store" : `${lines.length} ${lines.length === 1 ? "Item" : "Items"} in this order`}
                     </span>
@@ -195,7 +195,7 @@ export default function OrderPlaced() {
 
           <div className="space-y-3 lg:sticky lg:top-28 lg:col-start-2 lg:row-start-2">
           <DetailCard className="flex items-center gap-3 p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-brown">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-primary">
               <CreditCard className="h-5 w-5" aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -220,13 +220,13 @@ export default function OrderPlaced() {
             <Link
               to={viewTo}
               replace
-              className="flex h-12 flex-1 items-center justify-center rounded-xl bg-app-brown text-[14.5px] font-bold text-white hover:bg-app-brown-deep"
+              className="flex h-12 flex-1 items-center justify-center rounded-xl bg-app-primary text-[14.5px] font-bold text-white hover:bg-app-primary-deep"
             >
               {several ? "View my orders" : "View order"}
             </Link>
             <Link
               to="/"
-              className="flex h-12 flex-1 items-center justify-center rounded-xl border-[1.5px] border-app-brown bg-white text-[14.5px] font-bold text-app-brown hover:bg-app-tint"
+              className="flex h-12 flex-1 items-center justify-center rounded-xl border-[1.5px] border-app-primary bg-white text-[14.5px] font-bold text-app-primary hover:bg-app-tint"
             >
               Continue shopping
             </Link>

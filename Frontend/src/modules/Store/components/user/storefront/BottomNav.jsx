@@ -85,7 +85,7 @@ export default function BottomNav() {
   return (
     <nav
       aria-label="Main Navigation"
-      className={`fixed inset-x-0 bottom-0 z-[90] border-t border-app-line bg-app-cream pb-[env(safe-area-inset-bottom)] font-app transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-[90] border-t border-app-line bg-app-page pb-[env(safe-area-inset-bottom)] font-app transition-transform duration-300 ease-in-out motion-reduce:transition-none md:hidden ${
         hidden ? "translate-y-full" : "translate-y-0"
       }`}
     >
@@ -98,11 +98,11 @@ export default function BottomNav() {
                 to={to}
                 aria-current={active ? "page" : undefined}
                 tabIndex={hidden ? -1 : undefined}
-                className="flex h-full flex-col items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown"
+                className="flex h-full flex-col items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary"
               >
                 <span className="relative">
                   <Icon
-                    className={`h-6 w-6 ${active ? "text-app-brown" : "text-app-muted"}`}
+                    className={`h-6 w-6 ${active ? "text-app-primary" : "text-app-muted"}`}
                     strokeWidth={active ? 2.1 : 1.7}
                     fill={active ? "currentColor" : "none"}
                     fillOpacity={active ? 0.18 : undefined}
@@ -114,14 +114,14 @@ export default function BottomNav() {
                 </span>
                 <span
                   className={`mt-[3px] truncate text-[10.5px] leading-tight ${
-                    active ? "font-extrabold text-app-brown-ink" : "font-medium text-app-muted"
+                    active ? "font-extrabold text-app-primary-ink" : "font-medium text-app-muted"
                   }`}
                 >
                   {label}
                 </span>
                 <span
                   aria-hidden="true"
-                  className={`mt-0.5 h-[3px] w-4 rounded-[2px] ${active ? "bg-app-brown-ink" : "bg-transparent"}`}
+                  className={`mt-0.5 h-[3px] w-4 rounded-[2px] ${active ? "bg-app-primary-ink" : "bg-transparent"}`}
                 />
               </Link>
             </li>

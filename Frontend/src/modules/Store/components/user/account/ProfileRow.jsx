@@ -45,7 +45,7 @@ export default function ProfileRow({ icon: Icon, title, subtitle, to, onClick, t
       onClick={onClick}
       className="flex items-center gap-3.5 px-4 py-3.5 transition-colors active:bg-app-alt hover:bg-app-alt/60"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-app-brown/10 text-app-brown">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-app-primary/10 text-app-primary">
         <Icon className="h-[19px] w-[19px]" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
@@ -65,21 +65,21 @@ export function StatCard({ icon: Icon, label, value, to, onClick }) {
       onClick={onClick}
       className={`flex items-center gap-2.5 rounded-2xl bg-white p-3.5 ${cardShadow} transition-transform active:scale-[0.98]`}
     >
-      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-app-brown/12 text-app-brown">
+      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-app-primary/12 text-app-primary">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[11.5px] text-app-muted">{label}</span>
         <span className="mt-0.5 block truncate text-[14.5px] font-bold text-app-ink">{value}</span>
       </span>
-      <ChevronRight className="h-4 w-4 shrink-0 text-app-brown" aria-hidden="true" />
+      <ChevronRight className="h-4 w-4 shrink-0 text-app-primary" aria-hidden="true" />
     </Tap>
   )
 }
 
 export function OrderQuickLink({ icon: Icon, label, to, tone = "brown" }) {
   const tones = {
-    brown: "bg-app-brown/12 text-app-brown",
+    brown: "bg-app-primary/12 text-app-primary",
     ok: "bg-app-ok/12 text-app-ok",
     danger: "bg-[#B3261E]/12 text-[#B3261E]",
   }

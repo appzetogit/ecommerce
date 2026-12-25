@@ -9,7 +9,7 @@ import { ArrowLeft } from "lucide-react"
  * history (or calls `onBack` when given).
  */
 export const appBarIcon =
-  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
 export default function AccountAppBar({ title, subtitle, backTo, onBack, right = null, className = "" }) {
   const navigate = useNavigate()
@@ -25,7 +25,7 @@ export default function AccountAppBar({ title, subtitle, backTo, onBack, right =
   )
 
   return (
-    <div className={`sticky top-0 z-40 border-b border-app-line bg-app-cream/95 font-app text-app-ink backdrop-blur ${className}`}>
+    <div className={`sticky top-0 z-40 border-b border-app-line bg-app-page/95 font-app text-app-ink backdrop-blur ${className}`}>
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-1 px-2">
         {back}
         <div className="min-w-0 flex-1 px-1">

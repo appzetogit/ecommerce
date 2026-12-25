@@ -259,19 +259,19 @@ export default function MobileListing({ categorySlug = "", q = "", minDiscount =
   }, [groupByCategory, q, sort, nFilters, state.products])
 
   const pill = (on) =>
-    `flex h-[34px] shrink-0 items-center rounded-[20px] px-4 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown ${
-      on ? "bg-app-brown font-bold text-white" : "bg-app-sand font-medium text-app-ink active:bg-app-champagne/50"
+    `flex h-[34px] shrink-0 items-center rounded-[20px] px-4 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary ${
+      on ? "bg-app-primary font-bold text-white" : "bg-app-mist font-medium text-app-ink active:bg-app-pop/50"
     }`
   const grid = "grid grid-cols-2 gap-x-3 gap-y-4"
   const outlined =
-    "inline-flex h-11 items-center justify-center rounded-full border border-app-brown px-6 text-[13.5px] font-bold text-app-brown active:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown disabled:opacity-50"
+    "inline-flex h-11 items-center justify-center rounded-full border border-app-primary px-6 text-[13.5px] font-bold text-app-primary active:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary disabled:opacity-50"
 
   return (
-    <div className="min-h-screen bg-app-cream pb-[calc(84px+env(safe-area-inset-bottom))] font-app text-app-ink lg:hidden">
+    <div className="min-h-screen bg-app-page pb-[calc(84px+env(safe-area-inset-bottom))] font-app text-app-ink lg:hidden">
       {withTopBar ? <ListingHeader title={heading} subtitle={subtitle} /> : title ? (
         // Under the big search header (a deals page): the title, without a second back bar.
         <div className="px-4 pb-1 pt-3">
-          <h1 className="font-app-display text-[26px] font-bold leading-[1.1] text-app-brown">{title}</h1>
+          <h1 className="font-app-display text-[26px] font-bold leading-[1.1] text-app-primary">{title}</h1>
           {subtitle ? <p className="text-[12.5px] text-app-muted">{subtitle}</p> : null}
         </div>
       ) : null}
@@ -279,7 +279,7 @@ export default function MobileListing({ categorySlug = "", q = "", minDiscount =
       {chips.length ? (
         <nav
           aria-label="Sub-categories"
-          className={`${withTopBar ? "sticky top-[calc(60px+env(safe-area-inset-top))] z-30" : ""} flex h-[42px] items-center gap-2 overflow-x-auto bg-app-cream/95 px-3 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          className={`${withTopBar ? "sticky top-[calc(60px+env(safe-area-inset-top))] z-30" : ""} flex h-[42px] items-center gap-2 overflow-x-auto bg-app-page/95 px-3 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
         >
           <button
             type="button"
@@ -317,7 +317,7 @@ export default function MobileListing({ categorySlug = "", q = "", minDiscount =
             <button
               type="button"
               onClick={() => setFilters(EMPTY_MOBILE_FILTERS)}
-              className="flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[12.5px] font-semibold text-app-brown focus-visible:outline-2 focus-visible:outline-app-brown"
+              className="flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[12.5px] font-semibold text-app-primary focus-visible:outline-2 focus-visible:outline-app-primary"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" /> Clear filters
             </button>
@@ -330,27 +330,27 @@ export default function MobileListing({ categorySlug = "", q = "", minDiscount =
           <div className={grid} aria-hidden="true">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="overflow-hidden rounded-2xl bg-white">
-                <div className="aspect-[4/5] animate-pulse bg-app-sand/70" />
+                <div className="aspect-[4/5] animate-pulse bg-app-mist/70" />
                 <div className="space-y-1.5 p-2.5">
-                  <div className="h-3 w-4/5 animate-pulse rounded bg-app-sand/70" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-app-sand/70" />
-                  <div className="h-8 w-full animate-pulse rounded-full bg-app-sand/70" />
+                  <div className="h-3 w-4/5 animate-pulse rounded bg-app-mist/70" />
+                  <div className="h-3 w-1/2 animate-pulse rounded bg-app-mist/70" />
+                  <div className="h-8 w-full animate-pulse rounded-full bg-app-mist/70" />
                 </div>
               </div>
             ))}
           </div>
         ) : notFound ? (
           <div className="mt-10 flex flex-col items-center px-6 text-center">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-sand text-app-brown" aria-hidden="true">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-mist text-app-primary" aria-hidden="true">
               <SearchX className="h-9 w-9" />
             </span>
-            <p className="mt-5 font-app-display text-[24px] font-bold leading-tight text-app-brown">Category not found</p>
+            <p className="mt-5 font-app-display text-[24px] font-bold leading-tight text-app-primary">Category not found</p>
             <p className="mt-1 max-w-[260px] text-[13px] text-app-muted">It may have been renamed or removed.</p>
             <div className="mt-6 flex gap-3">
               <Link to={storePath("/categories")} className={outlined}>All categories</Link>
               <Link
                 to={storePath("/")}
-                className="inline-flex h-11 items-center justify-center rounded-full bg-app-brown px-6 text-[13.5px] font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+                className="inline-flex h-11 items-center justify-center rounded-full bg-app-primary px-6 text-[13.5px] font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
               >
                 Home
               </Link>
@@ -390,7 +390,7 @@ export default function MobileListing({ categorySlug = "", q = "", minDiscount =
           </>
         ) : (
           <div className="mt-10 flex flex-col items-center px-6 text-center">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-sand text-app-brown" aria-hidden="true">
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-mist text-app-primary" aria-hidden="true">
               {nFilters ? <FilterX className="h-9 w-9" /> : <PackageOpen className="h-9 w-9" />}
             </span>
             <p className="mt-5 text-[17px] font-bold text-app-ink">

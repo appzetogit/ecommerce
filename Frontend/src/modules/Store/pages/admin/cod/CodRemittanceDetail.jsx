@@ -50,7 +50,7 @@ export default function CodRemittanceDetail() {
 
       <div className="flex flex-wrap gap-1 text-sm">
         {FILTERS.map((f) => (
-          <button key={f} type="button" onClick={() => setFilter(f)} className={`px-3 py-1 rounded-full border capitalize ${filter === f ? "bg-slate-900 text-white border-slate-900" : "border-slate-200"}`}>{f}</button>
+          <button key={f} type="button" onClick={() => setFilter(f)} className={`px-3 py-1 rounded-full border capitalize ${filter === f ? "bg-app-primary text-white border-app-primary" : "border-slate-200"}`}>{f}</button>
         ))}
       </div>
 

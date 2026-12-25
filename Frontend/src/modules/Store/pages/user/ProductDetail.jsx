@@ -411,7 +411,7 @@ export default function ProductDetail() {
             {isQuick ? (
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                 <Zap className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                Quick 20-30 Mins
+                Quick delivery
               </span>
             ) : (
               <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
@@ -473,8 +473,8 @@ export default function ProductDetail() {
             )}
 
             {/* Coins Promotional Card */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-wh-brand/10 border border-amber-500/20 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-wh-brand to-wh-brand-600 text-wh-text flex items-center justify-center shrink-0 shadow-md">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-app-mist to-app-tint border border-app-line flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-wh-brand to-wh-brand-600 text-white flex items-center justify-center shrink-0 shadow-md">
                 <Coins className="w-5 h-5" />
               </div>
               <div>
@@ -482,7 +482,7 @@ export default function ProductDetail() {
                   Platform Coins Usable
                 </h4>
                 <p className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">
-                  Use up to <strong>50% Coins</strong> on this order at checkout! Earn refund coins for instant savings.
+                  Coins can be used at checkout.
                 </p>
               </div>
             </div>
@@ -602,7 +602,7 @@ export default function ProductDetail() {
                               disabled={!valEnabled}
                               className={`${valEnabled ? "" : "opacity-40 line-through cursor-not-allowed "}px-4 py-2 rounded-xl text-xs font-bold transition-all border ${
                                 isSelected
-                                  ? "border-orange-500 bg-orange-500 text-white shadow-sm"
+                                  ? "border-app-primary bg-app-primary text-white shadow-sm"
                                   : "border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:border-gray-300"
                               }`}
                             >
@@ -640,7 +640,7 @@ export default function ProductDetail() {
               <Button
                 onClick={handleAddToCart}
                 disabled={(!isAvailable || notInThisStore) && missingOptions.length === 0}
-                className="flex-1 py-3.5 px-8 rounded-2xl bg-app-brown hover:bg-app-brown-deep text-white font-extrabold shadow-lg shadow-[#58321D]/25 transition-all text-sm flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 px-8 rounded-2xl bg-app-primary hover:bg-app-primary-deep text-white font-extrabold shadow-lg shadow-[#007373]/25 transition-all text-sm flex items-center justify-center gap-2"
               >
                 <ShoppingBag className="w-5 h-5" />
                 {notInThisStore ? `Not available in ${CHANNEL_COPY[channel].label}` : (isAvailable ? "Add to Cart" : "Currently Out of Stock")}
@@ -656,7 +656,7 @@ export default function ProductDetail() {
                 </p>
                 {altAvail.inStock && (
                   <Link to={altPath} className="mt-1 inline-flex items-center gap-1 font-semibold text-orange-600 hover:text-orange-700">
-                    Available in {CHANNEL_COPY[altChannel].label} — {CHANNEL_COPY[altChannel].eta} <ChevronRight className="w-4 h-4" />
+                    Available in {CHANNEL_COPY[altChannel].label} <ChevronRight className="w-4 h-4" />
                   </Link>
                 )}
               </div>
@@ -673,11 +673,12 @@ export default function ProductDetail() {
                     <h4 className="font-bold text-sm text-gray-900 dark:text-white">
                       Sold by {seller.sellerName}
                     </h4>
-                    <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      <span className="font-bold text-gray-700 dark:text-gray-300">{seller.rating || "4.8"}</span>
-                      <span>• Verified Multi-Vendor Partner</span>
-                    </p>
+                    {Number(seller.rating) > 0 ? (
+                      <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
+                        <Star className="w-3.5 h-3.5 fill-app-ok text-app-ok" />
+                        <span className="font-bold text-gray-700 dark:text-gray-300">{Number(seller.rating).toFixed(1)}</span>
+                      </p>
+                    ) : null}
                   </div>
                 </div>
 

@@ -13,16 +13,26 @@ import {
 } from "@store/services/publicAppConfig";
 
 const SETTINGS_KEY = 'store_business_settings';
-const BRAND_THEME_COLOR = "#FD920B";
-const BRAND_THEME_INK = "#B45309";
-const OLD_USER_DEFAULT_THEME_COLORS = ["#FA0272", "#EB590E"];
+// The logo's teal, and the deeper teal used for text and for white-on-colour.
+const BRAND_THEME_COLOR = "#00A6A6";
+const BRAND_THEME_INK = "#007373";
+// Defaults the backend and earlier brands saved into settings documents. They
+// were never chosen by an admin, so they count as "not customised".
+const OLD_DEFAULT_THEME_COLORS = {
+  user: ["#FA0272", "#EB590E", "#FD920B", "#58321D"],
+  seller: ["#2563EB", "#58321D"],
+  delivery: ["#00B761", "#58321D"],
+};
+const DEFAULT_FONT = "Mukta";
+const OLD_DEFAULT_FONT = "Poppins";
 const DEFAULT_MODULE_POWER_SCANNING = {
-  user: { themeColor: BRAND_THEME_COLOR, fontFamily: "Poppins" },
-  seller: { themeColor: "#2563EB", fontFamily: "Poppins" },
-  delivery: { themeColor: "#00B761", fontFamily: "Poppins" },
+  user: { themeColor: BRAND_THEME_COLOR, fontFamily: DEFAULT_FONT },
+  seller: { themeColor: "#17734F", fontFamily: DEFAULT_FONT },
+  delivery: { themeColor: "#007373", fontFamily: DEFAULT_FONT },
 };
 
 const FONT_STACKS = {
+  "Mukta": "'Mukta', sans-serif",
   "Poppins": "'Poppins', sans-serif",
   "Outfit": "'Outfit', sans-serif",
   "Inter": "'Inter', sans-serif",
@@ -56,7 +66,7 @@ const LEGACY_BRAND_HEXES = [
 const hexToRgbTuple = (hex) => {
   const raw = String(hex || "").trim();
   const normalized = raw.startsWith("#") ? raw.slice(1) : raw;
-  if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) return "253,146,11";
+  if (!/^[0-9A-Fa-f]{6}$/.test(normalized)) return "0,166,166";
   const r = parseInt(normalized.slice(0, 2), 16);
   const g = parseInt(normalized.slice(2, 4), 16);
   const b = parseInt(normalized.slice(4, 6), 16);
@@ -163,7 +173,10 @@ const buildThemeOverrideCss = () => {
 
   return `
     html, body, #root, #root * {
-      font-family: var(--module-font-family, 'Poppins', sans-serif) !important;
+      font-family: var(--module-font-family, 'Mukta', sans-serif) !important;
+    }
+    #root h1, #root h1 *, #root h2, #root h2 *, #root .font-app-display, #root .font-app-display * {
+      font-family: var(--font-app-display) !important;
     }
     .theme-text {
       color: var(--module-theme-ink, var(--module-theme-color)) !important;
@@ -420,26 +433,37 @@ export const getModulePowerScanning = (moduleName = "user", settingsOverride = n
   const moduleConfig = settings?.powerScanning?.[moduleKey] || DEFAULT_MODULE_POWER_SCANNING[moduleKey] || DEFAULT_MODULE_POWER_SCANNING.user;
 
   const rawColor = String(moduleConfig?.themeColor || "").trim();
-  // The customer storefront's old default colours (pink, then orange) are still
-  // saved in many settings documents; treat them as "not customised" so the
-  // storefront shows the current brand. A genuinely custom colour still wins.
-  const isOldUserDefault =
-    moduleKey === "user" && OLD_USER_DEFAULT_THEME_COLORS.includes(rawColor.toUpperCase());
-  const themeColor = /^#[0-9A-Fa-f]{6}$/.test(rawColor) && !isOldUserDefault ? rawColor : DEFAULT_MODULE_POWER_SCANNING[moduleKey]?.themeColor || DEFAULT_MODULE_POWER_SCANNING.user.themeColor;
-  const fontFamily = String(moduleConfig?.fontFamily || "").trim() || (DEFAULT_MODULE_POWER_SCANNING[moduleKey]?.fontFamily || DEFAULT_MODULE_POWER_SCANNING.user.fontFamily);
+  // A genuinely custom colour or font still wins over the brand's.
+  const isOldDefault = (OLD_DEFAULT_THEME_COLORS[moduleKey] || []).includes(rawColor.toUpperCase());
+  const themeColor = /^#[0-9A-Fa-f]{6}$/.test(rawColor) && !isOldDefault ? rawColor : DEFAULT_MODULE_POWER_SCANNING[moduleKey]?.themeColor || DEFAULT_MODULE_POWER_SCANNING.user.themeColor;
+  const savedFont = String(moduleConfig?.fontFamily || "").trim();
+  const fontFamily = (savedFont === OLD_DEFAULT_FONT ? "" : savedFont) || (DEFAULT_MODULE_POWER_SCANNING[moduleKey]?.fontFamily || DEFAULT_MODULE_POWER_SCANNING.user.fontFamily);
   return { themeColor, fontFamily };
+};
+
+/** Fetches a font an admin picked. The brand's own fonts are already in index.html. */
+const loadFont = (family) => {
+  if (family === DEFAULT_FONT || !FONT_STACKS[family]) return;
+  const id = `font-${family.replace(/\s+/g, "-").toLowerCase()}`;
+  if (document.getElementById(id)) return;
+  const link = document.createElement("link");
+  link.id = id;
+  link.rel = "stylesheet";
+  link.href = `https://fonts.googleapis.com/css2?family=${family.replace(/\s+/g, "+")}:wght@400;700&display=swap`;
+  document.head.appendChild(link);
 };
 
 export const applyModulePowerScanning = (moduleName = "user", settingsOverride = null) => {
   if (typeof document === "undefined") return;
   const { themeColor, fontFamily } = getModulePowerScanning(moduleName, settingsOverride);
-  const fontStack = FONT_STACKS[fontFamily] || FONT_STACKS["Poppins"];
+  const fontStack = FONT_STACKS[fontFamily] || FONT_STACKS[DEFAULT_FONT];
+  loadFont(fontFamily);
   const rgbTuple = hexToRgbTuple(themeColor);
 
   document.documentElement.style.setProperty("--module-theme-color", themeColor);
   document.documentElement.style.setProperty("--module-theme-rgb", rgbTuple);
-  // Text/icon colour for the theme on light backgrounds. The brand orange is too
-  // light for text (about 2.2:1 on white), so it gets the darker brand ink.
+  // Text/icon colour for the theme on light backgrounds: the logo's teal is only
+  // 3:1 on white, so text gets the deeper shade.
   document.documentElement.style.setProperty(
     "--module-theme-ink",
     themeColor.toUpperCase() === BRAND_THEME_COLOR ? BRAND_THEME_INK : themeColor,

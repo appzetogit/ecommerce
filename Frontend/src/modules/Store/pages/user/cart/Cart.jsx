@@ -375,7 +375,7 @@ export default function Cart() {
     ? `In ${quickEta} min`
     : shopEstimate?.maxDays
       ? `Get by ${shopEstimate.minDays}-${shopEstimate.maxDays} days`
-      : "Get by 2-4 Days"
+      : ""
   const [deliverySectionTab, setDeliverySectionTab] = useState("instructions")
   const [deliveryMode, setDeliveryMode] = useState("basic")
   const [selectedDeliveryInstruction, setSelectedDeliveryInstruction] = useState(null)
@@ -2842,19 +2842,19 @@ export default function Cart() {
   if (cart.length === 0 && !showOrderSuccess && !showPlacingOrder) {
     if (!isDesktop) {
       return (
-        <AnimatedPage className="min-h-screen bg-app-cream font-app dark:bg-[#0a0a0a]">
+        <AnimatedPage className="min-h-screen bg-app-page font-app dark:bg-[#0a0a0a]">
           <StepHeader title="Cart" onBack={handleBack}>
             <CartSwitch className={phoneCartSwitchClass} />
           </StepHeader>
           <div className="flex flex-col items-center justify-center px-4 py-20">
-            <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-app-sand">
-              <ShoppingBag className="h-10 w-10 text-app-brown" />
+            <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-app-mist">
+              <ShoppingBag className="h-10 w-10 text-app-primary" />
             </div>
             <h2 className="mb-1 text-[16px] font-semibold text-app-ink dark:text-white">Your cart is empty</h2>
             <p className="mb-5 text-center text-[12.5px] text-app-muted">Find something you like and it will show up here</p>
             <Link
               to={storePath("/")}
-              className="inline-flex h-[42px] items-center justify-center rounded-[10px] bg-app-brown px-6 text-[14px] font-bold text-white"
+              className="inline-flex h-[42px] items-center justify-center rounded-[10px] bg-app-primary px-6 text-[14px] font-bold text-white"
             >
               Start shopping
             </Link>
@@ -2866,19 +2866,19 @@ export default function Cart() {
       )
     }
     return (
-      <AnimatedPage className="min-h-screen bg-app-cream font-app dark:bg-[#0a0a0a]">
+      <AnimatedPage className="min-h-screen bg-app-page font-app dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-[1200px] px-8 pt-8">
           <DesktopCartHeading count={0} />
         </div>
         <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center justify-center rounded-[18px] border border-app-line bg-white px-6 py-16 dark:border-gray-800 dark:bg-[#1a1a1a]">
-          <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-app-sand">
-            <ShoppingBag className="h-10 w-10 text-app-brown" />
+          <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-app-mist">
+            <ShoppingBag className="h-10 w-10 text-app-primary" />
           </div>
           <h2 className="mb-1 text-[18px] font-semibold text-app-ink dark:text-white">Your cart is empty</h2>
           <p className="mb-5 text-center text-[13px] text-app-muted">Find something you like and it will show up here</p>
           <Link
             to={storePath("/")}
-            className="inline-flex h-11 items-center justify-center rounded-[10px] bg-app-brown px-8 text-[14px] font-bold text-white hover:bg-app-brown-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+            className="inline-flex h-11 items-center justify-center rounded-[10px] bg-app-primary px-8 text-[14px] font-bold text-white hover:bg-app-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
           >
             Start shopping
           </Link>
@@ -2891,7 +2891,7 @@ export default function Cart() {
   }
 
   return (
-    <div className={`relative min-h-screen dark:bg-[#0a0a0a] bg-app-cream font-app`}>
+    <div className={`relative min-h-screen dark:bg-[#0a0a0a] bg-app-page font-app`}>
       {/* Header (phone): customer-app step bar with the Shop/Quick switch */}
       {!isDesktop && (
         <StepHeader title={`Cart (${getCartCount()})`} step="STEP 1/2" onBack={handleBack} onShare={handleShare}>
@@ -2910,7 +2910,7 @@ export default function Cart() {
       )}
 
       {/* Scrollable Content Area */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden pb-24 lg:pb-10 relative z-10 bg-app-cream dark:bg-[#0a0a0a] lg:bg-wh-page">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden pb-24 lg:pb-10 relative z-10 bg-app-page dark:bg-[#0a0a0a] lg:bg-wh-page">
         <CartAutoCouponBanner
           appliedCoupon={appliedCoupon?.autoApplied ? appliedCoupon : null}
           savings={itemDiscountAmount}
@@ -2974,11 +2974,11 @@ export default function Cart() {
                             roomy={isDesktop}
                           />
                         ))}
-                        <div className="flex items-center justify-between gap-2 bg-app-tint px-3 py-2 text-[11px] font-medium text-app-brown dark:bg-[#222] dark:text-gray-300 lg:px-4 lg:py-2.5 lg:text-[12px]">
+                        <div className="flex items-center justify-between gap-2 bg-app-tint px-3 py-2 text-[11px] font-medium text-app-primary dark:bg-[#222] dark:text-gray-300 lg:px-4 lg:py-2.5 lg:text-[12px]">
                           <span>
                             {inQuick
                               ? `Packed by ${group.sellerName} and brought over by a rider`
-                              : formatDeliveryWindow(shopEstimate, "Delivered in 2-4 days")}
+                              : formatDeliveryWindow(shopEstimate)}
                           </span>
                           <span className="font-bold">{inQuick ? "Quick" : "Courier"}</span>
                         </div>
@@ -2990,7 +2990,7 @@ export default function Cart() {
                   <button
                     type="button"
                     onClick={handleBack}
-                    className={`flex items-center gap-1.5 shrink-0 rounded-full border px-3 py-2 text-[12px] font-semibold border-app-brown/40 bg-white text-app-brown dark:border-gray-700 dark:bg-[#141414] dark:text-gray-300`}
+                    className={`flex items-center gap-1.5 shrink-0 rounded-full border px-3 py-2 text-[12px] font-semibold border-app-primary/40 bg-white text-app-primary dark:border-gray-700 dark:bg-[#141414] dark:text-gray-300`}
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add Items
@@ -3000,8 +3000,8 @@ export default function Cart() {
                     onClick={() => setShowNoteSheet(true)}
                     className={`flex items-center gap-1.5 shrink-0 rounded-full border px-3 py-2 text-[12px] font-semibold ${
                       note.trim()
-                        ? "border-app-brown/40 bg-app-tint text-app-brown"
-                        : "border-app-brown/40 bg-white text-app-brown dark:border-gray-700 dark:bg-[#141414] dark:text-gray-300"
+                        ? "border-app-primary/40 bg-app-tint text-app-primary"
+                        : "border-app-primary/40 bg-white text-app-primary dark:border-gray-700 dark:bg-[#141414] dark:text-gray-300"
                     }`}
                   >
                     <Pencil className="h-3.5 w-3.5" />
@@ -3022,7 +3022,7 @@ export default function Cart() {
                   minus what is already in the cart (renders nothing when empty) */}
               {!isDesktop && cart.length > 0 && (
                 <RecommendationRail
-                  className="order-1 rounded-2xl bg-[#FFF7F2] px-3 pb-1 font-app dark:bg-[#1a1a1a]"
+                  className="order-1 rounded-2xl bg-[#F2FAF9] px-3 pb-1 font-app dark:bg-[#1a1a1a]"
                   productId={cart[0].productId || cart[0].itemId || cart[0].id}
                   type="frequently_bought"
                   title="Add these to your order"
@@ -3034,7 +3034,7 @@ export default function Cart() {
               {/* Delivery modes & instructions */}
               <div className="order-3 overflow-hidden rounded-[14px] border border-[#EBEBEB] bg-white dark:border-gray-800 dark:bg-[#1a1a1a] lg:rounded-[18px] lg:border-app-line">
                 <div className="p-3">
-                  <div className={`flex items-center rounded-full p-1 bg-app-sand dark:bg-[#222222]`}>
+                  <div className={`flex items-center rounded-full p-1 bg-app-mist dark:bg-[#222222]`}>
                     {hasDeliveryModes ? (
                     <button
                       type="button"
@@ -3047,7 +3047,7 @@ export default function Cart() {
                     >
                       <span className="whitespace-nowrap">Delivery Modes</span>
                       <span
-                        className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wide px-1 sm:px-1.5 py-0.5 rounded-full shrink-0 bg-app-brown text-white"
+                        className="text-[8px] sm:text-[9px] font-bold uppercase tracking-wide px-1 sm:px-1.5 py-0.5 rounded-full shrink-0 bg-app-primary text-white"
                       >
                         New
                       </span>
@@ -3058,7 +3058,7 @@ export default function Cart() {
                       onClick={() => setDeliverySectionTab("instructions")}
                       className={`flex-1 rounded-full px-2 sm:px-3 py-2 text-[11px] sm:text-[12px] font-semibold whitespace-nowrap transition-colors ${
                         deliverySectionTab === "instructions"
-                          ? "bg-white dark:bg-[#1a1a1a] text-app-brown shadow-sm"
+                          ? "bg-white dark:bg-[#1a1a1a] text-app-primary shadow-sm"
                           : "text-gray-500 dark:text-gray-400"
                       }`}
                     >
@@ -3075,16 +3075,16 @@ export default function Cart() {
                       className="w-full flex items-start gap-3 text-left pb-3 border-b border-gray-100 dark:border-gray-800"
                     >
                       <div className={`mt-0.5 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        deliveryMode === "quick" ? "border-app-brown" : "border-gray-300 dark:border-gray-600"
+                        deliveryMode === "quick" ? "border-app-primary" : "border-gray-300 dark:border-gray-600"
                       }`}>
-                        {deliveryMode === "quick" ? <div className="h-2.5 w-2.5 rounded-full bg-app-brown" /> : null}
+                        {deliveryMode === "quick" ? <div className="h-2.5 w-2.5 rounded-full bg-app-primary" /> : null}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <p className="text-sm font-semibold text-gray-900 dark:text-white">
-                            Priority <Zap className="inline h-3.5 w-3.5 text-app-brown mb-0.5" />
+                            Priority <Zap className="inline h-3.5 w-3.5 text-app-primary mb-0.5" />
                           </p>
-                          <p className={`text-xs font-semibold shrink-0 ${deliveryMode === "quick" ? "text-app-brown" : "text-gray-500"}`}>
+                          <p className={`text-xs font-semibold shrink-0 ${deliveryMode === "quick" ? "text-app-primary" : "text-gray-500"}`}>
                             +{RUPEE_SYMBOL}{configuredQuickDeliveryFee}
                           </p>
                         </div>
@@ -3100,9 +3100,9 @@ export default function Cart() {
                       className="w-full flex items-start gap-3 text-left pt-3"
                     >
                       <div className={`mt-0.5 h-5 w-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        deliveryMode === "basic" ? "border-app-brown" : "border-gray-300 dark:border-gray-600"
+                        deliveryMode === "basic" ? "border-app-primary" : "border-gray-300 dark:border-gray-600"
                       }`}>
-                        {deliveryMode === "basic" ? <div className="h-2.5 w-2.5 rounded-full bg-app-brown" /> : null}
+                        {deliveryMode === "basic" ? <div className="h-2.5 w-2.5 rounded-full bg-app-primary" /> : null}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-gray-900 dark:text-white">
@@ -3118,7 +3118,7 @@ export default function Cart() {
                       <button
                         type="button"
                         onClick={() => setShowAddressSheet(true)}
-                        className="w-full text-left text-sm font-medium text-app-brown pt-1"
+                        className="w-full text-left text-sm font-medium text-app-primary pt-1"
                       >
                         Select a delivery location to continue
                       </button>
@@ -3147,12 +3147,12 @@ export default function Cart() {
                             }}
                             className={`shrink-0 w-[92px] rounded-xl border p-3 text-center transition-colors ${
                               isSelected
-                                ? "border-app-brown bg-app-tint dark:bg-emerald-950/20"
+                                ? "border-app-primary bg-app-tint dark:bg-emerald-950/20"
                                 : "border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414]"
                             }`}
                           >
-                            <Icon className={`h-5 w-5 mx-auto mb-2 ${isSelected ? "text-app-brown" : "text-gray-600 dark:text-gray-300"}`} />
-                            <p className={`text-[10px] font-semibold leading-tight ${isSelected ? "text-app-brown dark:text-emerald-300" : "text-gray-700 dark:text-gray-300"}`}>
+                            <Icon className={`h-5 w-5 mx-auto mb-2 ${isSelected ? "text-app-primary" : "text-gray-600 dark:text-gray-300"}`} />
+                            <p className={`text-[10px] font-semibold leading-tight ${isSelected ? "text-app-primary dark:text-emerald-300" : "text-gray-700 dark:text-gray-300"}`}>
                               {label}
                             </p>
                           </button>
@@ -3166,12 +3166,12 @@ export default function Cart() {
                         }}
                         className={`shrink-0 w-[92px] rounded-xl border p-3 text-center transition-colors ${
                           deliveryInstructionMode === "custom"
-                            ? "border-app-brown bg-app-tint dark:bg-emerald-950/20"
+                            ? "border-app-primary bg-app-tint dark:bg-emerald-950/20"
                             : "border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414]"
                         }`}
                       >
-                        <Pencil className={`h-5 w-5 mx-auto mb-2 ${deliveryInstructionMode === "custom" ? "text-app-brown" : "text-gray-600 dark:text-gray-300"}`} />
-                        <p className={`text-[10px] font-semibold leading-tight ${deliveryInstructionMode === "custom" ? "text-app-brown dark:text-emerald-300" : "text-gray-700 dark:text-gray-300"}`}>
+                        <Pencil className={`h-5 w-5 mx-auto mb-2 ${deliveryInstructionMode === "custom" ? "text-app-primary" : "text-gray-600 dark:text-gray-300"}`} />
+                        <p className={`text-[10px] font-semibold leading-tight ${deliveryInstructionMode === "custom" ? "text-app-primary dark:text-emerald-300" : "text-gray-700 dark:text-gray-300"}`}>
                           Add Custom
                         </p>
                       </button>
@@ -3183,7 +3183,7 @@ export default function Cart() {
                         onChange={(e) => setCustomDeliveryInstruction(e.target.value)}
                         rows={3}
                         placeholder="Type delivery instructions for your partner..."
-                        className="mt-3 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#111111] px-3 py-2.5 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:border-app-brown resize-none"
+                        className="mt-3 w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#111111] px-3 py-2.5 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:border-app-primary resize-none"
                       />
                     ) : null}
 
@@ -3214,7 +3214,7 @@ export default function Cart() {
                     type="button"
                     onClick={handleRecipientEditToggle}
                     className="text-xs font-bold uppercase tracking-wide shrink-0"
-                    style={{ color: "var(--app-brown)" }}
+                    style={{ color: "var(--app-primary)" }}
                   >
                     {isEditingRecipient ? "Save" : "Change"}
                   </button>
@@ -3251,14 +3251,14 @@ export default function Cart() {
                           }))
                         }
                         placeholder="Enter recipient name"
-                        className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111111] px-3 py-2.5 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:border-app-brown"
+                        className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111111] px-3 py-2.5 text-sm text-gray-900 dark:text-gray-100 focus:outline-none focus:border-app-primary"
                       />
                     </div>
                     <div>
                       <label className="block text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1.5">
                         Phone Number
                       </label>
-                      <div className="flex items-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111111] overflow-hidden focus-within:border-app-brown">
+                      <div className="flex items-center rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#111111] overflow-hidden focus-within:border-app-primary">
                         <span className="px-3 text-sm text-gray-500 border-r border-gray-200 dark:border-gray-700">+91</span>
                         <input
                           type="tel"
@@ -3373,8 +3373,8 @@ export default function Cart() {
                         onClick={() => setUseCoins(!useCoins)}
                         className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm ${
                           useCoins
-                            ? "bg-app-brown text-white"
-                            : "border border-app-brown text-app-brown dark:text-amber-300"
+                            ? "bg-app-primary text-white"
+                            : "border border-app-primary text-app-primary dark:text-amber-300"
                         }`}
                       >
                         {useCoins ? "Applied ✓" : "Apply Coins"}
@@ -3537,7 +3537,7 @@ export default function Cart() {
                         className="h-full bg-gradient-to-r from-wh-brand to-wh-brand-600 rounded-full transition-all duration-100 ease-linear"
                         style={{
                           width: `${orderProgress}%`,
-                          boxShadow: '0 0 10px rgba(253, 146, 11, 0.5)'
+                          boxShadow: '0 0 10px rgba(0, 166, 166, 0.5)'
                         }}
                       />
                     </div>
@@ -3585,7 +3585,7 @@ export default function Cart() {
                     style={{
                       left: `${Math.random() * 100}%`,
                       top: `-10%`,
-                      backgroundColor: ['#FD920B', '#3b82f6', '#f59e0b', '#ef4444', '#E07F00', '#ec4899'][Math.floor(Math.random() * 6)],
+                      backgroundColor: ['#00A6A6', '#007373', '#FFF200', '#29AD81', '#008C8C', '#17734F'][Math.floor(Math.random() * 6)],
                       animation: `confettiFall ${2 + Math.random() * 2}s linear ${Math.random() * 2}s infinite`,
                       transform: `rotate(${Math.random() * 360}deg)`,
                     }}
@@ -3627,7 +3627,7 @@ export default function Cart() {
                   {[...Array(6)].map((_, i) => (
                     <div
                       key={i}
-                      className="absolute w-2 h-2 bg-yellow-400 dark:bg-yellow-300 rounded-full"
+                      className="absolute w-2 h-2 bg-app-pop rounded-full"
                       style={{
                         top: '50%',
                         left: '50%',
@@ -3670,7 +3670,7 @@ export default function Cart() {
                 {/* Action Button */}
                 <button
                   onClick={handleGoToOrders}
-                  className="mt-10 bg-wh-brand hover:bg-wh-brand-600 text-wh-text font-semibold py-4 px-12 rounded-xl shadow-lg shadow-orange-200/70 dark:shadow-orange-950/40 transition-all hover:shadow-xl hover:scale-105"
+                  className="mt-10 bg-wh-brand hover:bg-wh-brand-600 text-white font-semibold py-4 px-12 rounded-xl shadow-lg shadow-orange-200/70 dark:shadow-orange-950/40 transition-all hover:shadow-xl hover:scale-105"
                   style={{ animation: 'slideUp 0.5s ease-out 1s both' }}
                 >
                   Track Your Order
@@ -3743,7 +3743,7 @@ export default function Cart() {
                               onClick={() => handleSelectAddressFromSheet(address)}
                               className={`w-full flex items-start gap-3 p-3.5 rounded-2xl border text-left transition-colors ${
                                 isSelected
-                                  ? "border-app-brown/40 bg-app-tint dark:bg-wh-brand/10"
+                                  ? "border-app-primary/40 bg-app-tint dark:bg-wh-brand/10"
                                   : "border-gray-100 dark:border-gray-800 bg-white dark:bg-[#222222] hover:border-gray-200"
                               }`}
                             >
@@ -3842,7 +3842,7 @@ export default function Cart() {
                         type="button"
                         onClick={() => setShowNoteSheet(false)}
                         className={`flex-1 h-11 rounded-xl text-sm font-bold text-white`}
-                        style={{ backgroundColor: "var(--app-brown)" }}
+                        style={{ backgroundColor: "var(--app-primary)" }}
                       >
                         Save
                       </button>
@@ -3861,11 +3861,11 @@ export default function Cart() {
                 animate={{ x: 0 }}
                 exit={{ x: "100%" }}
                 transition={{ type: "spring", damping: 32, stiffness: 320 }}
-                className={`fixed inset-0 z-[95] dark:bg-[#0a0a0a] flex flex-col bg-app-cream font-app`}
+                className={`fixed inset-0 z-[95] dark:bg-[#0a0a0a] flex flex-col bg-app-page font-app`}
               >
                 <div
                   className="sticky top-0 z-10 text-white shadow-sm"
-                  style={{ backgroundColor: "var(--app-brown)" }}
+                  style={{ backgroundColor: "var(--app-primary)" }}
                 >
                   <div className="flex items-center gap-3 px-4 py-3 lg:px-[max(1rem,calc(50%-21rem))] lg:py-4">
                     <Button
@@ -3922,7 +3922,7 @@ export default function Cart() {
                         type="button"
                         onClick={handleApplyCouponCode}
                         className={`h-11 px-4 rounded-xl text-sm font-bold shrink-0 text-white`}
-                        style={{ backgroundColor: "var(--app-brown)" }}
+                        style={{ backgroundColor: "var(--app-primary)" }}
                       >
                         Apply
                       </button>
@@ -3976,7 +3976,7 @@ export default function Cart() {
                                 type="button"
                                 onClick={() => handleApplyCoupon(coupon)}
                                 disabled={isDisabled}
-                                className={`shrink-0 border rounded-full border-app-brown text-app-brown px-4 py-1.5 text-xs font-bold uppercase disabled:opacity-40 disabled:cursor-not-allowed`}
+                                className={`shrink-0 border rounded-full border-app-primary text-app-primary px-4 py-1.5 text-xs font-bold uppercase disabled:opacity-40 disabled:cursor-not-allowed`}
                               >
                                 {isApplied ? "Applied" : "Apply"}
                               </button>
@@ -4130,7 +4130,7 @@ export default function Cart() {
                       </div>
                       <Button
                         onClick={() => setShowPaymentSheet(false)}
-                        className="flex-1 bg-wh-brand hover:bg-wh-brand-600 text-wh-text h-11 rounded-xl text-sm font-bold shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98]"
+                        className="flex-1 bg-wh-brand hover:bg-wh-brand-600 text-white h-11 rounded-xl text-sm font-bold shadow-lg shadow-orange-500/20 transition-all active:scale-[0.98]"
                       >
                         Confirm Order
                       </Button>
@@ -4321,18 +4321,18 @@ export default function Cart() {
                 )}
                 {unavailableLine.altAvailable && (
                   <Button
-                    className={`w-full text-white bg-app-brown hover:bg-app-brown-light`}
+                    className={`w-full text-white bg-app-primary hover:bg-app-primary-light`}
                     onClick={() => {
                       if (addToOtherStoreCart(line, alt)) {
                         removeFromCart(line.id)
-                        toast.success(`Moved to your ${CHANNEL_COPY[alt].label} cart (${CHANNEL_COPY[alt].eta})`)
+                        toast.success(`Moved to your ${CHANNEL_COPY[alt].label} cart`)
                       } else {
                         toast.error("Couldn't move the item. Please try again.")
                       }
                       close()
                     }}
                   >
-                    Move to {CHANNEL_COPY[alt].label} cart — {CHANNEL_COPY[alt].eta}
+                    Move to {CHANNEL_COPY[alt].label} cart
                   </Button>
                 )}
                 <Button variant="outline" className="w-full" onClick={() => { removeFromCart(line.id); close() }}>

@@ -133,7 +133,7 @@ export function QuickZoneCheck({ sellerId, onStatus }) {
           type="button"
           onClick={assign}
           disabled={assigning}
-          className="rounded-md bg-amber-600 px-3 py-1.5 font-semibold text-white hover:bg-amber-700 disabled:opacity-50"
+          className="rounded-md bg-amber-700 px-3 py-1.5 font-semibold text-white hover:bg-amber-800 disabled:opacity-50"
         >
           {assigning ? "Assigning…" : `Assign ${check.zoneForLocation?.name}`}
         </button>

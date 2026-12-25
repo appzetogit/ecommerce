@@ -610,9 +610,9 @@ export default function Home() {
               return true
             })
             .map((seller, index) => {
-              // Use seller data if available, otherwise use defaults
+              // Only a delivery time the seller data really has
               const deliveryTime =
-                seller.estimatedDeliveryTime || "25-30 mins";
+                seller.estimatedDeliveryTime || "";
 
               // Same Haversine + coordinate parsing as delivery new-order / cart fees.
               let distance = "—";

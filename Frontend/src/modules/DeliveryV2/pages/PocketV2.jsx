@@ -251,23 +251,23 @@ export const PocketV2 = () => {
   };
 
   if (loading) return (
-    <div className="min-h-screen bg-[#f8f9fa] flex flex-col items-center justify-center font-poppins">
+    <div className="min-h-screen bg-app-page flex flex-col items-center justify-center font-app">
        <div className="w-12 h-12 border-4 border-orange-500 border-t-transparent rounded-full animate-spin mb-4" />
-       <p className="text-xs font-bold uppercase tracking-widest text-gray-400">Syncing Ledger...</p>
+       <p className="text-xs font-bold tracking-wide text-gray-400">Syncing Ledger...</p>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] pb-32 font-poppins relative overflow-hidden">
-       <div className="sticky top-0 z-[100] bg-[#f8f9fa]/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8 mb-4">
+    <div className="min-h-screen bg-app-page pb-32 font-app relative overflow-hidden">
+       <div className="sticky top-0 z-[100] bg-app-page/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8 mb-4">
          <div className="flex items-center justify-between">
            <div className="flex items-center gap-4">
-             <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-900 border border-gray-200 shadow-sm active:scale-95 transition-all">
+             <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-app-ink border border-gray-200 shadow-sm active:scale-95 transition-all">
                <ArrowLeft className="w-5 h-5" />
              </button>
              <div>
-               <h1 className="text-xl font-black text-gray-900 tracking-tighter">POCKET</h1>
-               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Your Milestones</p>
+               <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tighter">Earnings</h1>
+               <p className="text-[12px] font-bold text-app-muted mt-0.5">Your money and payouts</p>
              </div>
            </div>
          </div>
@@ -285,14 +285,14 @@ export const PocketV2 = () => {
                  <FileText className="w-6 h-6" />
               </div>
               <div className="flex-1">
-                 <h3 className="text-[13px] font-black text-yellow-800 uppercase tracking-wider mb-0.5">Submit Bank Details</h3>
-                 <p className="text-[11px] text-yellow-600/80 font-bold leading-tight">PAN & Bank details required for payouts</p>
+                 <h3 className="text-[15px] font-app-display font-extrabold text-yellow-900 mb-0.5">Add bank details</h3>
+                 <p className="text-[12px] text-yellow-800 font-medium leading-tight">We need your PAN and bank details to pay you</p>
               </div>
               <button 
                 onClick={() => navigate('/food/delivery/profile/details')}
-                className="bg-yellow-500 text-white px-4 py-2 rounded-xl font-bold text-[11px] uppercase tracking-wider active:scale-95 transition-transform shadow-md shadow-yellow-500/30"
+                className="bg-app-primary text-white px-4 py-3 rounded-xl font-bold text-[14px] active:scale-95 transition-transform"
               >
-                 Submit
+                 Add
               </button>
            </div>
          </motion.div>
@@ -307,8 +307,8 @@ export const PocketV2 = () => {
             onClick={() => navigate('/food/delivery/earnings')}
             className="relative bg-white rounded-[32px] p-8 border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] text-center transition-all active:scale-[0.98] overflow-hidden"
           >
-             <p className="relative text-gray-400 text-[10px] font-black uppercase tracking-[0.2em] mb-3">Earnings • {getCurrentWeekRange()}</p>
-             <h2 className="relative text-5xl font-black text-gray-900 tracking-tighter">
+             <p className="relative text-app-muted text-[12px] font-bold mb-3">Earnings • {getCurrentWeekRange()}</p>
+             <h2 className="relative text-5xl font-app-display font-extrabold text-app-ink tracking-tighter">
                 <span className="text-gray-300 mr-1">₹</span>
                 {walletState.weeklyEarnings.toFixed(0)}
              </h2>
@@ -321,24 +321,24 @@ export const PocketV2 = () => {
             animate={{ opacity: 1, y: 0 }}
             className="bg-white rounded-[32px] overflow-hidden border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.03)] relative"
           >
-             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-400 to-emerald-300" />
+             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-app-teal to-app-green" />
              
              <div className="p-6 border-b border-gray-50 flex items-center justify-between">
                 <div>
-                  <h3 className="text-base font-black text-gray-900 uppercase tracking-wider mb-1">Earnings Guarantee</h3>
+                  <h3 className="text-base font-app-display font-extrabold text-app-ink mb-1">Earnings guarantee</h3>
                   <div className="flex items-center gap-2">
-                     <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Till {formatOfferValidTill(activeOffer.validTill)}</span>
+                     <span className="text-[12px] font-bold text-app-muted">Till {formatOfferValidTill(activeOffer.validTill)}</span>
                      {activeOffer.isLive && (
                        <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-100">
                           <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                          <span className="text-[9px] font-black text-emerald-600 uppercase tracking-wider">Live</span>
+                          <span className="text-[12px] font-bold text-emerald-600">Live</span>
                        </div>
                      )}
                   </div>
                 </div>
                 <div className="bg-gray-50 px-4 py-2 rounded-2xl text-center border border-gray-100">
-                   <p className="text-base font-black text-gray-900 leading-none mb-1">₹{activeOffer.targetAmount}</p>
-                   <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">{activeOffer.targetOrders} orders</p>
+                   <p className="text-base font-black text-app-ink leading-none mb-1">₹{activeOffer.targetAmount}</p>
+                   <p className="text-[12px] font-bold text-app-muted">{activeOffer.targetOrders} orders</p>
                 </div>
              </div>
 
@@ -349,16 +349,16 @@ export const PocketV2 = () => {
                       <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
                          <circle cx="50" cy="50" r="45" fill="none" stroke="#f1f5f9" strokeWidth="8" />
                          <motion.circle 
-                            cx="50" cy="50" r="45" fill="none" stroke="#1e293b" strokeWidth="8" strokeLinecap="round"
+                            cx="50" cy="50" r="45" fill="none" stroke="#007373" strokeWidth="8" strokeLinecap="round"
                             initial={{ pathLength: 0 }} animate={{ pathLength: ordersProgress }} transition={{ duration: 1.5, ease: "easeOut" }}
                          />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                         <span className="text-xl font-black text-gray-900 leading-none">{activeOffer.currentOrders}</span>
-                         <span className="text-[8px] font-black text-gray-400 uppercase tracking-widest mt-1">of {activeOffer.targetOrders}</span>
+                         <span className="text-xl font-black text-app-ink leading-none">{activeOffer.currentOrders}</span>
+                         <span className="text-[12px] font-bold text-app-muted mt-1">of {activeOffer.targetOrders}</span>
                       </div>
                    </div>
-                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-4">Orders</p>
+                   <p className="text-[12px] font-bold text-app-muted mt-4">Orders</p>
                 </div>
 
                 {/* Divider */}
@@ -370,16 +370,16 @@ export const PocketV2 = () => {
                       <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
                          <circle cx="50" cy="50" r="45" fill="none" stroke="#f1f5f9" strokeWidth="8" />
                          <motion.circle 
-                            cx="50" cy="50" r="45" fill="none" stroke="#10b981" strokeWidth="8" strokeLinecap="round"
+                            cx="50" cy="50" r="45" fill="none" stroke="#29AD81" strokeWidth="8" strokeLinecap="round"
                             initial={{ pathLength: 0 }} animate={{ pathLength: earningsProgress }} transition={{ duration: 1.5, ease: "easeOut" }}
                          />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
-                         <span className="text-xl font-black text-gray-900 leading-none">₹{activeOffer.currentEarnings}</span>
-                         <span className="text-[8px] font-black text-emerald-500 uppercase tracking-widest mt-1">Earned</span>
+                         <span className="text-xl font-black text-app-ink leading-none">₹{activeOffer.currentEarnings}</span>
+                         <span className="text-[12px] font-bold text-emerald-500 mt-1">Earned</span>
                       </div>
                    </div>
-                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mt-4">Status</p>
+                   <p className="text-[12px] font-bold text-app-muted mt-4">Earnings</p>
                 </div>
              </div>
           </motion.div>
@@ -395,20 +395,20 @@ export const PocketV2 = () => {
                    <div
                      className="w-12 h-12 rounded-2xl flex items-center justify-center border"
                      style={{
-                       backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                       color: "var(--module-theme-color, #00B761)",
-                       borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                       backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                       color: "var(--module-theme-color, #007373)",
+                       borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                      }}
                    >
                       <Wallet className="w-6 h-6" />
                    </div>
                    <div className="text-left">
-                      <span className="text-sm font-bold text-gray-900 block">Pocket balance</span>
-                      <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-0.5">Withdrawal Hub</p>
+                      <span className="text-sm font-bold text-app-ink block">Pocket balance</span>
+                      <p className="text-[12px] text-app-muted font-bold mt-0.5">See balance and withdraw</p>
                    </div>
                 </div>
                 <div className="flex items-center gap-3">
-                   <span className="text-base font-black text-gray-900">₹{walletState.totalBalance.toFixed(2)}</span>
+                   <span className="text-base font-black text-app-ink">₹{walletState.totalBalance.toFixed(2)}</span>
                    <ChevronRight className="w-5 h-5 text-gray-300" />
                 </div>
              </button>
@@ -422,20 +422,20 @@ export const PocketV2 = () => {
                      <div
                        className="w-12 h-12 rounded-2xl flex items-center justify-center border"
                        style={{
-                         backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                         color: "var(--module-theme-color, #00B761)",
-                         borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                         backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                         color: "var(--module-theme-color, #007373)",
+                         borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                        }}
                      >
                         <ShieldCheck className="w-6 h-6" />
                      </div>
                      <div className="text-left">
-                        <span className="text-sm font-bold text-gray-900 block">Available cash limit</span>
-                        <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-0.5">Spend Control</p>
+                        <span className="text-sm font-bold text-app-ink block">Available cash limit</span>
+                        <p className="text-[12px] text-app-muted font-bold mt-0.5">How much cash you can still collect</p>
                      </div>
                   </div>
                   <div className="flex items-center gap-3">
-                     <span className="text-base font-black text-gray-900">₹{walletState.availableCashLimit.toFixed(2)}</span>
+                     <span className="text-base font-black text-app-ink">₹{walletState.availableCashLimit.toFixed(2)}</span>
                      <ChevronRight className="w-5 h-5 text-gray-300" />
                   </div>
                </button>
@@ -445,11 +445,7 @@ export const PocketV2 = () => {
                <div className="p-4">
                   <button 
                      onClick={() => setShowDepositPopup(true)}
-                     className="w-full py-4 text-white rounded-[24px] font-black text-sm uppercase tracking-widest active:scale-[0.98] transition-transform flex items-center justify-center gap-2"
-                     style={{
-                       background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,183,97), 0.9), var(--module-theme-color, #00B761))",
-                       boxShadow: "0 8px 20px rgba(var(--module-theme-rgb, 0,183,97), 0.32)",
-                     }}
+                     className="az-btn az-btn-pop w-full"
                   >
                      <IndianRupee className="w-4 h-4" /> Deposit Cash
                   </button>
@@ -463,16 +459,16 @@ export const PocketV2 = () => {
                 <div
                   className="w-10 h-10 rounded-2xl flex items-center justify-center mb-4 border group-active:scale-95 transition-transform"
                   style={{
-                    backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                    color: "var(--module-theme-color, #00B761)",
-                    borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                    backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                    color: "var(--module-theme-color, #007373)",
+                    borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                   }}
                 >
                    <IndianRupee className="w-5 h-5" />
                 </div>
-                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">Last Payout</p>
-                <p className="text-2xl font-black text-gray-900 leading-none mb-1">₹{walletState.payoutAmount}</p>
-                <p className="text-[9px] text-gray-400 font-bold uppercase tracking-tight">Prev Week Info</p>
+                <p className="text-[12px] font-bold text-app-muted mb-1.5">Last Payout</p>
+                <p className="text-2xl font-black text-app-ink leading-none mb-1">₹{walletState.payoutAmount}</p>
+                <p className="text-[12px] text-app-muted font-bold">Previous week</p>
              </div>
 
              {codControlEnabled && (
@@ -480,14 +476,14 @@ export const PocketV2 = () => {
                   <div
                     className="w-10 h-10 rounded-2xl flex items-center justify-center mb-4 border group-active:scale-95 transition-transform"
                     style={{
-                      backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                      color: "var(--module-theme-color, #00B761)",
-                      borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                      color: "var(--module-theme-color, #007373)",
+                      borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                     }}
                   >
                      <Receipt className="w-5 h-5" />
                   </div>
-                  <p className="text-sm font-bold text-gray-700 leading-tight">Limit<br/>Settlement</p>
+                  <p className="text-sm font-bold text-gray-700 leading-tight">Cash limit<br/>settlement</p>
                </div>
              )}
 
@@ -495,28 +491,28 @@ export const PocketV2 = () => {
                 <div
                   className="w-10 h-10 rounded-2xl flex items-center justify-center mb-4 border group-active:scale-95 transition-transform"
                   style={{
-                    backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                    color: "var(--module-theme-color, #00B761)",
-                    borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                    backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                    color: "var(--module-theme-color, #007373)",
+                    borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                   }}
                 >
                    <FileText className="w-5 h-5" />
                 </div>
-                <p className="text-sm font-bold text-gray-700 leading-tight">Deduction<br/>List</p>
+                <p className="text-sm font-bold text-gray-700 leading-tight">Deductions</p>
              </div>
 
              <div onClick={() => navigate('/food/delivery/pocket/details')} className="bg-white p-5 rounded-[28px] border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)] active:bg-gray-50 transition-colors flex flex-col justify-between group">
                 <div
                   className="w-10 h-10 rounded-2xl flex items-center justify-center mb-4 border group-active:scale-95 transition-transform"
                   style={{
-                    backgroundColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.10)",
-                    color: "var(--module-theme-color, #00B761)",
-                    borderColor: "rgba(var(--module-theme-rgb, 0,183,97), 0.22)",
+                    backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                    color: "var(--module-theme-color, #007373)",
+                    borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.22)",
                   }}
                 >
                    <LayoutGrid className="w-5 h-5" />
                 </div>
-                <p className="text-sm font-bold text-gray-700 leading-tight">Pocket<br/>Statement</p>
+                <p className="text-sm font-bold text-gray-700 leading-tight">Earnings<br/>statement</p>
              </div>
           </div>
        </div>
@@ -537,28 +533,28 @@ export const PocketV2 = () => {
                    <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-8" />
                    
                    <div className="text-center mb-8">
-                      <div className="w-20 h-20 bg-orange-50 rounded-[28px] flex items-center justify-center mx-auto mb-5 border border-orange-100 text-orange-500 relative shadow-inner">
+                      <div className="w-20 h-20 bg-app-tint rounded-[28px] flex items-center justify-center mx-auto mb-5 border border-app-line text-app-primary relative shadow-inner">
                          <IndianRupee className="w-10 h-10 relative z-10" />
                       </div>
-                      <h3 className="text-2xl font-black text-gray-900 tracking-tight mb-1">Deposit Cash</h3>
-                      <p className="text-xs text-gray-400 font-black uppercase tracking-[0.2em]">Settle Hand Dues</p>
+                      <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight mb-1">Deposit Cash</h3>
+                      <p className="text-[14px] text-app-muted font-medium">Pay back the cash you collected</p>
                    </div>
                    
                    <div className="bg-gray-50 rounded-[28px] p-6 mb-8 border border-gray-100 relative overflow-hidden">
                       <div className="flex justify-between items-center mb-4 relative z-10">
-                         <span className="text-[10px] font-black text-gray-500 uppercase tracking-widest">Cash in Hand</span>
-                         <span className="text-sm font-black text-gray-900">₹{walletState.cashInHand}</span>
+                         <span className="text-[12px] font-bold text-gray-500">Cash in Hand</span>
+                         <span className="text-sm font-black text-app-ink">₹{walletState.cashInHand}</span>
                       </div>
                       <div className="relative z-10">
                          <IndianRupee className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                          <input 
                             type="number" value={depositAmount} onChange={(e) => setDepositAmount(e.target.value)}
                             placeholder="Amount to deposit"
-                            className="w-full bg-white border border-gray-200 rounded-[20px] py-5 pl-14 pr-5 text-xl font-black text-gray-900 placeholder-gray-400 focus:border-orange-500 focus:ring-4 focus:ring-orange-500/10 outline-none transition-all shadow-sm"
+                            className="w-full bg-white border border-gray-200 rounded-[20px] py-5 pl-14 pr-5 text-xl font-black text-app-ink placeholder-gray-400 focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 outline-none transition-all shadow-sm"
                          />
                       </div>
-                      <p className="text-[9px] font-black text-gray-400 mt-4 text-center uppercase tracking-widest relative z-10">
-                         Min Deposit ₹1 • Instant Limit Update
+                      <p className="text-[12px] font-bold text-app-muted mt-4 text-center relative z-10">
+                         Minimum deposit ₹1
                       </p>
                    </div>
                    
@@ -566,16 +562,16 @@ export const PocketV2 = () => {
                       <button 
                          onClick={handleDeposit}
                          disabled={depositing}
-                         className="w-full py-5 bg-gradient-to-br from-orange-400 to-orange-500 text-white rounded-[24px] font-black text-sm tracking-widest uppercase shadow-[0_8px_20px_rgba(249,115,22,0.3)] active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:from-gray-200 disabled:to-gray-300 disabled:text-gray-400 disabled:shadow-none"
+                         className="az-btn az-btn-pop w-full disabled:cursor-not-allowed disabled:opacity-55"
                       >
                          {depositing ? <Loader2 className="w-5 h-5 animate-spin" /> : <ShieldCheck className="w-5 h-5" />}
-                         {depositing ? 'Processing...' : 'Proceed to Pay'}
+                         {depositing ? 'Processing...' : 'Continue to pay'}
                       </button>
                       <button 
                         onClick={() => setShowDepositPopup(false)} 
-                        className="w-full py-4 text-gray-400 font-black text-[11px] uppercase tracking-[0.2em] hover:text-gray-600 transition-colors"
+                        className="w-full py-4 text-app-muted font-bold text-[15px] hover:text-app-ink transition-colors"
                       >
-                        Maybe Later
+                        Not now
                       </button>
                    </div>
                 </motion.div>

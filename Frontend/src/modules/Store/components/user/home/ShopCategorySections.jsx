@@ -54,16 +54,16 @@ export function CollectionCards({ categories = [], groups }) {
           <Link
             key={c.id}
             to={storePath(`/category/${categorySlugOf(c)}`)}
-            className={`group relative block overflow-hidden rounded-[10px] bg-app-brown-deep shadow-[0_6px_14px_rgba(25,20,17,0.15)] active:scale-[0.98] lg:h-[360px] lg:rounded-2xl ${
+            className={`group relative block overflow-hidden rounded-[10px] bg-app-primary-deep shadow-[0_6px_14px_rgba(3,42,39,0.15)] active:scale-[0.98] lg:h-[360px] lg:rounded-2xl ${
               single ? "h-[168px]" : "h-[190px]"
             }`}
           >
             {image ? <img src={image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover lg:object-top lg:transition-transform lg:duration-500 lg:group-hover:scale-[1.03]" /> : null}
-            <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(20,14,10,0.9),transparent)]" />
+            <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(3,42,39,0.9),transparent)]" />
             <span className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-1 p-3 lg:gap-2 lg:p-7">
               <span className="font-app-display text-[22px] font-bold leading-none text-white lg:text-[44px]">{c.name}</span>
-              {sub ? <span className="line-clamp-2 text-[11.5px] leading-snug text-[#E9DED4] lg:text-[14px]">{sub}</span> : null}
-              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11.5px] font-extrabold text-app-brown lg:mt-2 lg:px-5 lg:py-2 lg:text-[13px] lg:transition-colors lg:group-hover:bg-app-champagne">
+              {sub ? <span className="line-clamp-2 text-[11.5px] leading-snug text-[#CFE5E3] lg:text-[14px]">{sub}</span> : null}
+              <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-[11.5px] font-extrabold text-app-primary lg:mt-2 lg:px-5 lg:py-2 lg:text-[13px] lg:transition-colors lg:group-hover:bg-app-pop">
                 Shop now <span aria-hidden="true">→</span>
               </span>
             </span>
@@ -82,8 +82,8 @@ export function TopCategories({ categories = [], groups }) {
   return (
     <section aria-label="Top categories" className="font-app">
       <div className="mb-3 flex items-center justify-between gap-3 px-4 lg:mb-4 lg:px-0">
-        <h2 className="text-[18px] font-bold text-app-ink lg:text-[24px]">Top Categories</h2>
-        <Link to={storePath("/categories")} className="text-[12.5px] font-semibold text-app-brown-badge lg:text-[14px] lg:hover:underline">
+        <h2 className="font-app-display text-[26px] font-bold leading-tight text-app-ink lg:text-[36px]">Top categories</h2>
+        <Link to={storePath("/categories")} className="text-[12.5px] font-semibold text-app-primary-badge lg:text-[14px] lg:hover:underline">
           View All <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -95,7 +95,7 @@ export function TopCategories({ categories = [], groups }) {
             <Link
               key={c.id}
               to={storePath(`/category/${categorySlugOf(c)}`)}
-              className="group flex h-[162px] w-[112px] shrink-0 flex-col overflow-hidden rounded-[14px] border border-app-line bg-white active:scale-[0.97] lg:h-auto lg:w-auto lg:shadow-[0_2px_8px_rgba(25,20,17,0.06)] lg:transition-shadow lg:hover:shadow-[0_6px_16px_rgba(25,20,17,0.12)]"
+              className="group flex h-[162px] w-[112px] shrink-0 flex-col overflow-hidden rounded-[14px] border border-app-line bg-white active:scale-[0.97] lg:h-auto lg:w-auto lg:shadow-[0_2px_8px_rgba(3,42,39,0.06)] lg:transition-shadow lg:hover:shadow-[0_6px_16px_rgba(3,42,39,0.12)]"
             >
               <span className="block min-h-0 flex-1 bg-app-alt lg:aspect-[4/5] lg:flex-none lg:overflow-hidden">
                 {image ? <img src={image} alt="" loading="lazy" className="h-full w-full object-cover lg:object-top lg:transition-transform lg:duration-300 lg:group-hover:scale-[1.04]" /> : null}
@@ -132,7 +132,7 @@ export function WardrobeCollections({ categories = [] }) {
             <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.75),transparent_60%)]" />
             <span className="absolute inset-x-0 bottom-0 p-3 lg:p-4">
               <span className="block truncate text-[13.5px] font-extrabold text-white lg:text-[16px]">{c.name}</span>
-              <span className="block text-[11px] font-bold text-app-champagne lg:text-[12.5px]">
+              <span className="block text-[11px] font-bold text-app-pop lg:text-[12.5px]">
                 Explore <span aria-hidden="true">→</span>
               </span>
             </span>

@@ -163,7 +163,7 @@ export const exportToExcel = (orders, filename = "orders") => {
             text-align: left; 
           }
           th { 
-            background-color: #3b82f6; 
+            background-color: #008C8C; 
             color: white; 
             font-weight: bold; 
             text-align: center;

@@ -455,7 +455,7 @@ export default function DeliveryLiveTracking() {
                   onClick={() => setStatusFilter(filter)}
                   className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold capitalize transition ${
                     statusFilter === filter
-                      ? "bg-slate-900 text-white"
+                      ? "bg-app-primary text-white"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >

@@ -126,12 +126,14 @@ export default function Offers() {
                         </div>
                         
                         {/* Rating Badge */}
-                        <div className="flex items-center gap-1 mb-1">
-                          <div className="bg-green-600 text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
-                            {dish.sellerRating?.toFixed(1) || '0.0'}
-                            <Star className="h-2.5 w-2.5 fill-white" />
+                        {Number(dish.sellerRating) > 0 ? (
+                          <div className="flex items-center gap-1 mb-1">
+                            <div className="bg-app-ok text-white text-xs font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                              {Number(dish.sellerRating).toFixed(1)}
+                              <Star className="h-2.5 w-2.5 fill-white" />
+                            </div>
                           </div>
-                        </div>
+                        ) : null}
                         
                         {/* Seller Info */}
                         <h3 className="font-semibold text-gray-900 dark:text-gray-100 text-sm line-clamp-1">
@@ -140,10 +142,12 @@ export default function Offers() {
                         <p className="text-xs text-gray-600 dark:text-gray-400 line-clamp-1 mb-1">
                           {dish.dishName} - ₹{dish.discountedPrice}
                         </p>
-                        <div className="flex items-center gap-1 text-gray-500 dark:text-gray-400 text-xs">
-                          <Clock className="h-3 w-3" />
-                          <span>{dish.deliveryTime}</span>
-                        </div>
+                        {dish.deliveryTime ? (
+                          <div className="flex items-center gap-1 text-gray-500 dark:text-gray-400 text-xs">
+                            <Clock className="h-3 w-3" />
+                            <span>{dish.deliveryTime}</span>
+                          </div>
+                        ) : null}
                       </div>
                     </Link>
                   ))}

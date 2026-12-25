@@ -362,7 +362,7 @@ export default function UnregisteredSellers() {
         <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200" onClick={() => { setShowViewDialog(false); setSelectedForView(null); }}>
           <div className="bg-white rounded-[2rem] shadow-2xl max-w-lg w-full border border-slate-100 overflow-hidden transform transition-all duration-300 animate-in zoom-in-95" onClick={(e) => e.stopPropagation()}>
             {/* Modal Header */}
-            <div className="px-6 py-5 bg-gradient-to-r from-orange-500/10 to-amber-500/10 border-b border-slate-100 flex items-center justify-between">
+            <div className="px-6 py-5 bg-app-tint border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-600">
                   <Building2 className="w-5 h-5" />

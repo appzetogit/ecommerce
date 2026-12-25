@@ -7,7 +7,7 @@ import { copyToClipboard } from "./OrderDetailCards"
  * app's order success screen (warehouse_user order_success_screen.dart).
  */
 
-const CONFETTI_COLORS = ["#E9C19A", "#A15C35", "#58321D", "#3F7D55", "#F1E4D6", "#2E9D57", "#C08A1E"]
+const CONFETTI_COLORS = ["#FFF200", "#008080", "#007373", "#3F7D55", "#DDF3F1", "#2E9D57", "#29AD81"]
 
 const reducedMotion = () =>
   typeof window !== "undefined" && Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches)
@@ -55,10 +55,10 @@ export function ConfettiBurst({ pieces = 36, duration = 2600 }) {
 export function BagHero() {
   return (
     <div className="relative mx-auto flex h-[180px] w-full items-center justify-center">
-      <span aria-hidden="true" className="absolute bottom-3 h-8 w-[150px] rounded-full bg-app-brown/10 blur-[2px]" />
+      <span aria-hidden="true" className="absolute bottom-3 h-8 w-[150px] rounded-full bg-app-primary/10 blur-[2px]" />
       <span className="relative motion-safe:animate-[wh-bag-pop_700ms_cubic-bezier(.34,1.56,.64,1)_both]">
         <style>{`@keyframes wh-bag-pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}`}</style>
-        <span className="flex h-[128px] w-[128px] items-center justify-center rounded-full bg-gradient-to-br from-[#8A5A3C] to-app-brown text-white shadow-[0_10px_24px_rgba(88,50,29,0.35)]">
+        <span className="flex h-[128px] w-[128px] items-center justify-center rounded-full bg-gradient-to-br from-[#1B8A66] to-app-primary text-white shadow-[0_10px_24px_rgba(0,115,115,0.35)]">
           <ShoppingBag className="h-14 w-14" strokeWidth={1.75} aria-hidden="true" />
         </span>
         <span className="absolute -bottom-0.5 -right-0.5 flex h-[42px] w-[42px] items-center justify-center rounded-full border-[3px] border-white bg-[#2E9D57] text-white">
@@ -72,7 +72,7 @@ export function BagHero() {
 /** Order number(s) with copy, and the order date. */
 export function OrderNumberCard({ label = "Order Number", orderNo, date }) {
   return (
-    <section className="flex items-stretch rounded-2xl border border-app-line bg-white p-3.5 shadow-[0_2px_8px_rgba(25,20,17,0.07)]">
+    <section className="flex items-stretch rounded-2xl border border-app-line bg-white p-3.5 shadow-[0_2px_8px_rgba(3,42,39,0.07)]">
       <div className="min-w-0 flex-1">
         <p className="text-[12.5px] text-app-muted">{label}</p>
         <div className="mt-1 flex items-center gap-1.5">
@@ -81,7 +81,7 @@ export function OrderNumberCard({ label = "Order Number", orderNo, date }) {
             type="button"
             onClick={() => copyToClipboard(orderNo, "Order number copied")}
             aria-label="Copy order number"
-            className="shrink-0 rounded-md p-1 text-app-brown hover:bg-app-tint-strong"
+            className="shrink-0 rounded-md p-1 text-app-primary hover:bg-app-tint-strong"
           >
             <Copy className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -108,14 +108,14 @@ const STEP_ICONS = [ShoppingBag, Package, Truck, Home]
  */
 export function PlacedTimeline({ steps = [] }) {
   return (
-    <section className="rounded-2xl border border-app-line bg-white px-2 pb-3 pt-3.5 shadow-[0_2px_8px_rgba(25,20,17,0.07)]">
+    <section className="rounded-2xl border border-app-line bg-white px-2 pb-3 pt-3.5 shadow-[0_2px_8px_rgba(3,42,39,0.07)]">
       <ol className="flex items-start" aria-label="Order progress">
         {steps.map((step, i) => {
           const Icon = STEP_ICONS[i] || Package
           const dash = (done) => (
             <span
               aria-hidden="true"
-              className={`h-0 flex-1 border-t-2 border-dashed ${done ? "border-app-brown" : "border-[#CFCBC7]"}`}
+              className={`h-0 flex-1 border-t-2 border-dashed ${done ? "border-app-primary" : "border-[#B9D0CE]"}`}
             />
           )
           return (
@@ -124,18 +124,18 @@ export function PlacedTimeline({ steps = [] }) {
                 {i === 0 ? <span className="flex-1" /> : dash(step.done)}
                 <span
                   className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
-                    step.done ? "bg-app-brown text-white" : "bg-[#EFEDEB] text-[#8E8882]"
+                    step.done ? "bg-app-primary text-white" : "bg-app-alt text-app-muted"
                   }`}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 {i === steps.length - 1 ? <span className="flex-1" /> : dash(steps[i + 1]?.done)}
               </span>
-              <span className={`mt-2 px-0.5 text-center text-[11.5px] font-bold leading-tight ${step.done ? "text-app-brown" : "text-app-ink"}`}>
+              <span className={`mt-2 px-0.5 text-center text-[11.5px] font-bold leading-tight ${step.done ? "text-app-primary" : "text-app-ink"}`}>
                 {step.label}
               </span>
               {step.sub ? (
-                <span className={`px-0.5 text-center text-[10.5px] leading-snug ${step.done ? "text-app-brown" : "text-app-muted"}`}>{step.sub}</span>
+                <span className={`px-0.5 text-center text-[10.5px] leading-snug ${step.done ? "text-app-primary" : "text-app-muted"}`}>{step.sub}</span>
               ) : null}
             </li>
           )

@@ -345,7 +345,7 @@ export default function BottomPopup({
             {(title || showCloseButton) && (
               <div className={`flex items-center justify-between px-4 pb-3 border-b border-gray-100 ${!showHandle ? 'pt-5' : ''}`}>
                 {title && (
-                  <h3 className="text-lg font-semibold text-gray-900">
+                  <h3 className="text-lg font-semibold text-app-ink">
                     {title}
                   </h3>
                 )}

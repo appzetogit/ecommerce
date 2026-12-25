@@ -173,10 +173,10 @@ export default function ZoneSetup() {
 
       const polygon = new window.google.maps.Polygon({
         paths: path,
-        strokeColor: "#2563eb",
+        strokeColor: "#007373",
         strokeOpacity: 0.9,
         strokeWeight: 2,
-        fillColor: "#3b82f6",
+        fillColor: "#008C8C",
         fillOpacity: 0.18,
         clickable: false,
         zIndex: 1,
@@ -867,7 +867,7 @@ export default function ZoneSetup() {
             >
               <ArrowLeft className="w-5 h-5 text-[#141820]" />
             </button>
-            <div className="w-10 h-10 rounded-2xl bg-[#141820] text-[#e8b86d] flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#032A27] text-[#FFF200] flex items-center justify-center shrink-0 shadow-sm">
               <MapPin className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -883,7 +883,7 @@ export default function ZoneSetup() {
           <button
             onClick={handleSaveLocation}
             disabled={!selectedLocation || !isSelectedInZone || saving}
-            className="hidden md:inline-flex items-center justify-center gap-2 rounded-2xl bg-[#141820] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1e2633] disabled:bg-[#c8d0da] disabled:cursor-not-allowed"
+            className="hidden md:inline-flex items-center justify-center gap-2 rounded-2xl bg-[#032A27] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#04504E] disabled:bg-[#c8d0da] disabled:cursor-not-allowed"
           >
             {saving ? (
               <>
@@ -934,12 +934,12 @@ export default function ZoneSetup() {
             ) : null}
 
             {/* Zone status card */}
-            <div className="rounded-[24px] border border-[#d6dce4] bg-[#141820] text-white p-5 shadow-[0_24px_50px_-34px_rgba(20,24,32,0.55)]">
+            <div className="rounded-[24px] border border-[#d6dce4] bg-[#032A27] text-white p-5 shadow-[0_24px_50px_-34px_rgba(20,24,32,0.55)]">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#9aa7b6]">
                   Service zones
                 </p>
-                <Navigation className="w-4 h-4 text-[#e8b86d]" />
+                <Navigation className="w-4 h-4 text-[#FFF200]" />
               </div>
               <p className="mt-3 text-3xl font-black tracking-tight tabular-nums">
                 {serviceZones.length}
@@ -972,7 +972,7 @@ export default function ZoneSetup() {
                     if (searchSuggestions.length > 0) setShowSuggestions(true)
                   }}
                   placeholder="Search seller address..."
-                  className="w-full pl-10 pr-3 py-3 text-sm border border-[#d6dce4] rounded-xl bg-[#f7f8fa] text-[#141820] focus:outline-none focus:ring-2 focus:ring-[#141820]/15 focus:border-[#141820]"
+                  className="w-full pl-10 pr-3 py-3 text-sm border border-[#d6dce4] rounded-xl bg-[#f7f8fa] text-[#141820] focus:outline-none focus:ring-2 focus:ring-[#141820]/15 focus:border-[#032A27]"
                 />
                 {showSuggestions && searchSuggestions.length > 0 && (
                   <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#d6dce4] rounded-xl shadow-xl z-30 max-h-64 overflow-y-auto">
@@ -1022,7 +1022,7 @@ export default function ZoneSetup() {
                         {selectedLocation.lat.toFixed(6)}, {selectedLocation.lng.toFixed(6)}
                       </p>
                       {selectedLocation.zoneName && isSelectedInZone ? (
-                        <p className="mt-2 inline-flex rounded-full bg-[#141820] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#e8b86d]">
+                        <p className="mt-2 inline-flex rounded-full bg-[#032A27] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-[#FFF200]">
                           {selectedLocation.zoneName}
                         </p>
                       ) : null}
@@ -1043,7 +1043,7 @@ export default function ZoneSetup() {
               <button
                 onClick={handleSaveLocation}
                 disabled={!selectedLocation || !isSelectedInZone || saving}
-                className="mt-4 w-full md:hidden flex items-center justify-center gap-2 rounded-xl bg-[#141820] px-4 py-3 text-sm font-bold text-white transition-colors disabled:bg-[#c8d0da] disabled:cursor-not-allowed"
+                className="mt-4 w-full md:hidden flex items-center justify-center gap-2 rounded-xl bg-[#032A27] px-4 py-3 text-sm font-bold text-white transition-colors disabled:bg-[#c8d0da] disabled:cursor-not-allowed"
               >
                 {saving ? (
                   <>
@@ -1070,7 +1070,7 @@ export default function ZoneSetup() {
                   "Save — updates may need admin approval",
                 ].map((step, index) => (
                   <li key={step} className="flex items-start gap-3 text-sm text-[#5c6775]">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#141820] text-[10px] font-bold text-[#e8b86d]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#032A27] text-[10px] font-bold text-[#FFF200]">
                       {index + 1}
                     </span>
                     <span className="leading-snug">{step}</span>
@@ -1083,7 +1083,7 @@ export default function ZoneSetup() {
           {/* Map stage */}
           <section className="relative rounded-[28px] border border-[#d6dce4] bg-white overflow-hidden shadow-[0_24px_50px_-36px_rgba(20,24,32,0.45)] md:min-h-0 md:h-full">
             <div className="absolute top-4 left-4 z-20 hidden md:flex items-center gap-2 rounded-full bg-white/95 backdrop-blur border border-[#d6dce4] px-3 py-1.5 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#3b82f6]" />
+              <span className="h-2 w-2 rounded-full bg-[#008C8C]" />
               <span className="text-[11px] font-semibold text-[#5c6775]">Service coverage</span>
             </div>
             <div
@@ -1094,8 +1094,8 @@ export default function ZoneSetup() {
             {mapLoading && (
               <div className="absolute inset-0 bg-white/95 flex items-center justify-center z-10">
                 <div className="text-center px-6">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#141820]">
-                    <Loader2 className="w-6 h-6 animate-spin text-[#e8b86d]" />
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#032A27]">
+                    <Loader2 className="w-6 h-6 animate-spin text-[#FFF200]" />
                   </div>
                   <p className="font-semibold text-[#141820]">Loading map...</p>
                   <p className="text-xs text-[#5c6775] mt-1">If this takes too long, refresh the page</p>

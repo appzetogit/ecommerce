@@ -93,7 +93,7 @@ export default function OfferBannerStrip({ className = "", title = "Offers For Y
               key={b.id}
               {...(tappable(b) ? { type: "button", onClick: () => open(b) } : {})}
               aria-label={b.couponCode ? `${b.title || "Offer"}: copy code ${b.couponCode}` : b.title || "Offer"}
-              className={`group relative block shrink-0 overflow-hidden rounded-2xl bg-[#FFF1E7] text-left ${grid ? "w-full" : "w-[85%] snap-start lg:w-full"}`}
+              className={`group relative block shrink-0 overflow-hidden rounded-2xl bg-[#E3F5F4] text-left ${grid ? "w-full" : "w-[85%] snap-start lg:w-full"}`}
             >
               <img src={mediaUrl(b.imageUrl)} alt="" loading="lazy" className="aspect-[3/1] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
               {b.title || b.couponCode ? (
@@ -103,7 +103,7 @@ export default function OfferBannerStrip({ className = "", title = "Offers For Y
                     {b.subtitle ? <span className="block truncate text-[11px] text-white/85">{b.subtitle}</span> : null}
                   </span>
                   {b.couponCode ? (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-dashed border-white/80 bg-white/95 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#C2410C]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-dashed border-white/80 bg-white/95 px-2.5 py-1 text-[11px] font-bold tracking-wide text-[#00605F]">
                       <Tag className="h-3 w-3" aria-hidden="true" />
                       {b.couponCode}
                       <Copy className="h-3 w-3 opacity-70" aria-hidden="true" />

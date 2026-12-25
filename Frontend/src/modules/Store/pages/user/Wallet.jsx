@@ -124,7 +124,7 @@ export default function Wallet() {
       case "deduction":
         return <ArrowUpCircle className="h-6 w-6 text-[#B3261E]" aria-hidden="true" />
       case "refund":
-        return <RefreshCw className="h-6 w-6 text-app-brown" aria-hidden="true" />
+        return <RefreshCw className="h-6 w-6 text-app-primary" aria-hidden="true" />
       default:
         return null
     }
@@ -137,21 +137,21 @@ export default function Wallet() {
       case "deduction":
         return "text-[#B3261E]"
       case "refund":
-        return "text-app-brown"
+        return "text-app-primary"
       default:
         return "text-app-muted"
     }
   }
 
   return (
-    <AnimatedPage className="min-h-screen bg-app-cream font-app text-app-ink dark:bg-[#0a0a0a]">
+    <AnimatedPage className="min-h-screen bg-app-page font-app text-app-ink dark:bg-[#0a0a0a]">
       <AccountAppBar
         title="Wallet"
         onBack={goBack}
         right={
           <Link
             to="/coins"
-            className="mr-1 inline-flex items-center gap-1 rounded-full bg-app-sand px-3 py-1.5 text-[12.5px] font-semibold text-app-brown hover:bg-app-tint-strong"
+            className="mr-1 inline-flex items-center gap-1 rounded-full bg-app-mist px-3 py-1.5 text-[12.5px] font-semibold text-app-primary hover:bg-app-tint-strong"
           >
             <Coins className="h-3.5 w-3.5" aria-hidden="true" />
             My Coins
@@ -162,7 +162,7 @@ export default function Wallet() {
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-5 lg:max-w-4xl lg:space-y-6 lg:px-8 lg:py-8">
         {loading && (
           <div className="flex items-center justify-center py-16">
-            <Loader2 className="h-8 w-8 animate-spin text-app-brown" aria-label="Loading wallet" />
+            <Loader2 className="h-8 w-8 animate-spin text-app-primary" aria-label="Loading wallet" />
           </div>
         )}
 
@@ -175,11 +175,11 @@ export default function Wallet() {
         {!loading && !error && (
           <>
             {/* Balance */}
-            <section className="overflow-hidden rounded-[20px] bg-gradient-to-br from-[#6E4129] via-app-brown to-app-brown-deep p-5 text-white shadow-[0_10px_24px_rgba(88,50,29,0.25)] lg:p-7">
+            <section className="overflow-hidden rounded-[20px] bg-gradient-to-br from-[#00605F] via-app-primary to-app-primary-deep p-5 text-white shadow-[0_10px_24px_rgba(0,115,115,0.25)] lg:p-7">
               <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                 <div className="flex items-center gap-4">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 lg:h-16 lg:w-16">
-                    <IndianRupee className="h-7 w-7 text-app-champagne lg:h-8 lg:w-8" strokeWidth={2.5} aria-hidden="true" />
+                    <IndianRupee className="h-7 w-7 text-app-pop lg:h-8 lg:w-8" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[13px] font-medium text-white/80">{companyName} Money</p>
@@ -190,7 +190,7 @@ export default function Wallet() {
                 <button
                   type="button"
                   onClick={() => setAddMoneyModalOpen(true)}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-app-champagne px-6 text-[15px] font-bold text-app-brown-deep transition-colors hover:bg-[#F0D2B3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto md:min-w-[200px]"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-app-pop px-6 text-[15px] font-bold text-app-primary-deep transition-colors hover:bg-[#BFE8E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto md:min-w-[200px]"
                 >
                   <Plus className="h-5 w-5" aria-hidden="true" />
                   Add Money
@@ -199,7 +199,7 @@ export default function Wallet() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3">
                 <div>
                   <p className="text-[12px] text-white/75">Referral Earnings</p>
-                  <p className="text-[18px] font-bold tabular-nums text-app-champagne">{formatAmount(referralEarnings)}</p>
+                  <p className="text-[18px] font-bold tabular-nums text-app-pop">{formatAmount(referralEarnings)}</p>
                 </div>
                 <p className="max-w-xs text-[12px] text-white/75">Add money to enjoy one-tap, seamless payments</p>
               </div>
@@ -225,7 +225,7 @@ export default function Wallet() {
                         aria-selected={isSelected}
                         onClick={() => setSelectedFilter(filter.id)}
                         className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-[13px] font-semibold transition-colors ${
-                          isSelected ? "bg-app-brown text-white" : "bg-app-sand text-app-brown-deep hover:bg-app-tint-strong"
+                          isSelected ? "bg-app-primary text-white" : "bg-app-mist text-app-primary-deep hover:bg-app-tint-strong"
                         }`}
                       >
                         {filter.label}
@@ -270,10 +270,10 @@ export default function Wallet() {
                           opacity: 0.3 + i * 0.15,
                         }}
                       >
-                        <div className="h-10 w-10 shrink-0 rounded-lg bg-app-sand" />
+                        <div className="h-10 w-10 shrink-0 rounded-lg bg-app-mist" />
                         <div className="flex-1 space-y-2">
-                          <div className="h-3 w-3/4 rounded bg-app-sand" />
-                          <div className="h-2 w-1/2 rounded bg-app-sand" />
+                          <div className="h-3 w-3/4 rounded bg-app-mist" />
+                          <div className="h-2 w-1/2 rounded bg-app-mist" />
                         </div>
                       </div>
                     ))}

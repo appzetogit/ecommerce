@@ -168,7 +168,7 @@ export default function UserOrderDetails() {
           <p className="text-app-ink text-sm font-medium">Order Not Found</p>
           <button
             onClick={() => navigate("/orders")}
-            className="px-4 py-2 rounded-xl bg-app-brown text-white text-sm font-semibold"
+            className="px-4 py-2 rounded-xl bg-app-primary text-white text-sm font-semibold"
           >
             Back to Orders
           </button>
@@ -416,7 +416,7 @@ export default function UserOrderDetails() {
   const moreItems = items.length - 1
   const itemCount = items.reduce((sum, item) => sum + (Number(item.quantity || item.qty) || 1), 0)
   const isCash = /^(cash|cod)$/i.test(String(order?.payment?.method || order?.paymentMethod || ""))
-  const saleClass = "inline-flex items-center rounded-full border border-app-brown/30 bg-app-tint px-2 py-0.5 text-sm font-bold text-app-brown tabular-nums"
+  const saleClass = "inline-flex items-center rounded-full border border-app-primary/30 bg-app-tint px-2 py-0.5 text-sm font-bold text-app-primary tabular-nums"
   const helpId = String(order._id || orderId)
 
   const billRows = [
@@ -466,7 +466,7 @@ export default function UserOrderDetails() {
         footer={
           paymentDate ? (
             <span className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 shrink-0 text-app-brown" aria-hidden="true" />
+              <Calendar className="h-4 w-4 shrink-0 text-app-primary" aria-hidden="true" />
               <span className="min-w-0">Placed on {paymentDate}</span>
             </span>
           ) : null
@@ -514,7 +514,7 @@ export default function UserOrderDetails() {
           type="button"
           onClick={handleCallSeller}
           aria-label="Call the store"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-app-line bg-[#FBF4ED] text-app-brown hover:bg-app-tint-strong"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-app-line bg-[#EFF9F8] text-app-primary hover:bg-app-tint-strong"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -572,7 +572,7 @@ export default function UserOrderDetails() {
           <button
             type="button"
             onClick={handleDownloadSummary}
-            className="inline-flex items-center gap-1.5 rounded-full bg-app-tint-strong px-3 py-1 text-[12px] font-semibold text-app-brown hover:bg-app-sand"
+            className="inline-flex items-center gap-1.5 rounded-full bg-app-tint-strong px-3 py-1 text-[12px] font-semibold text-app-primary hover:bg-app-mist"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" /> Download
           </button>
@@ -611,7 +611,7 @@ export default function UserOrderDetails() {
           { icon: Calendar, title: "Order Date", text: paymentDate },
         ].map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-center gap-3 px-4 py-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-brown">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-primary">
               <Icon className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
@@ -676,7 +676,7 @@ export default function UserOrderDetails() {
           debugLog("Navigating to complaint page with orderId:", orderIdString)
           navigate(`/complaints/submit/${encodeURIComponent(orderIdString)}`)
         }}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-app-line bg-white py-3 text-[13.5px] font-semibold text-app-brown hover:bg-app-tint"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-app-line bg-white py-3 text-[13.5px] font-semibold text-app-primary hover:bg-app-tint"
       >
         <FileText className="h-4 w-4" aria-hidden="true" />
         Seller Complaint
@@ -703,7 +703,7 @@ export default function UserOrderDetails() {
 
   if (isDesktop) {
     const sideButton =
-      "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+      "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
     return (
       <div className={`relative min-h-screen ${ORDER_PAGE_BG} pb-12 font-app`}>
         <div className="mx-auto max-w-6xl px-8 py-8">
@@ -717,7 +717,7 @@ export default function UserOrderDetails() {
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="font-app-display text-[34px] font-bold leading-tight text-app-brown-deep">Order Details</h1>
+              <h1 className="font-app-display text-[34px] font-bold leading-tight text-app-primary-deep">Order Details</h1>
               <p className="text-[13px] text-app-muted">
                 Order {orderIdDisplay}
                 {paymentDate ? ` · Placed on ${paymentDate}` : ""}
@@ -740,10 +740,10 @@ export default function UserOrderDetails() {
               {customerBlock}
               {addressBlock}
               <div className="space-y-2">
-                <button type="button" onClick={() => navigate(reorderPath({ ...order, _id: order?._id || orderId }))} className={`${sideButton} bg-app-brown font-bold text-white hover:bg-app-brown-deep`}>
+                <button type="button" onClick={() => navigate(reorderPath({ ...order, _id: order?._id || orderId }))} className={`${sideButton} bg-app-primary font-bold text-white hover:bg-app-primary-deep`}>
                   <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reorder
                 </button>
-                <button type="button" onClick={handleDownloadSummary} className={`${sideButton} border border-app-line bg-white text-app-brown hover:bg-app-tint`}>
+                <button type="button" onClick={handleDownloadSummary} className={`${sideButton} border border-app-line bg-white text-app-primary hover:bg-app-tint`}>
                   <Download className="h-4 w-4" aria-hidden="true" /> View Invoice
                 </button>
                 <Link to={`/help/orders/${helpId}`} className={`${sideButton} border-[1.2px] border-[#FDA4AF] bg-[#FFF0F2] font-bold text-[#E11D48] hover:bg-[#FFE4E8]`}>

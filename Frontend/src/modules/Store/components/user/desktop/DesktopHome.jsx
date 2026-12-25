@@ -10,7 +10,9 @@ import ShopPlanSection from "../home/ShopPlanSection"
 import { AccessoriseIt, DealsOnRepeat, FindYourFit } from "../home/ShopFitSections"
 import ShopHero from "../home/ShopHero"
 import ServiceMarquee from "../home/ServiceMarquee"
-import { CategoryGrid, FastFashionBar, PromiseStrip } from "../home/HomeHighlights"
+import { CategoryGrid } from "../home/HomeHighlights"
+import PhoneHero from "../home/PhoneHero"
+import { EarnWithUs, WaysToShop } from "../home/WaysToShop"
 import { CollectionCards, CuratedEdits, TopCategories, WardrobeCollections } from "../home/ShopCategorySections"
 import AppProductRail from "../home/AppProductRail"
 import ShopStoresRail from "../home/ShopStoresRail"
@@ -200,24 +202,18 @@ export default function DesktopHome({ heroBanners = [], zoneId }) {
 
   // The phone home's sections in the phone's order, laid out for a wide screen.
   return (
-    <div className="wh-desktop min-h-screen bg-app-cream pb-16 font-app text-app-ink">
+    <div className="wh-desktop min-h-screen bg-app-page pb-16 font-app text-app-ink">
       <div className="mx-auto max-w-[1400px] px-6">
         <div className="pt-5">
-          <PromiseStrip />
+          <PhoneHero products={products} />
         </div>
 
         <div className="space-y-14 pt-6">
-          <div>
-            <ShopHero banners={heroBanners} />
-            <div className="mt-4">
-              <ServiceMarquee storeCount={featuredStores.length} />
-            </div>
-          </div>
-
           <div className="space-y-6">
             <CategoryGrid categories={categories} groups={groups} />
-            <FastFashionBar />
           </div>
+
+          <ShopHero banners={heroBanners} />
 
           {isQuick ? (
             <OfferBannerStrip />
@@ -255,9 +251,13 @@ export default function DesktopHome({ heroBanners = [], zoneId }) {
 
           <AppProductRail title="You May Also Like" subtitle="Picked from what you have been browsing" products={recommendedList} />
 
+          <WaysToShop />
+          <ServiceMarquee />
+          <EarnWithUs brandName={brandName} />
+
           {products.length ? null : (
             <p className="rounded-2xl border border-app-line bg-white p-10 text-center text-[15px] text-app-muted">
-              {isQuick ? "Nothing is available for quick delivery here yet." : "New fashion collections are on their way. Check back soon."}
+              {isQuick ? "Nothing is available for quick delivery here yet." : "No products here yet. Check back soon."}
             </p>
           )}
         </div>

@@ -181,7 +181,7 @@ export default function EmployeeList() {
           {errors.password ? <p className="mt-1 text-xs text-red-600">{errors.password}</p> : null}
         </div>
         <div className="md:col-span-2">
-          <button disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-lg">
+          <button disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-app-primary text-white rounded-lg">
             <Plus className="w-4 h-4" /> Create Sub Admin
           </button>
         </div>

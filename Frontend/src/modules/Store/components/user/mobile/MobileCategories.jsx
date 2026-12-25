@@ -22,7 +22,7 @@ function Photo({ src, name, className = "" }) {
   return src ? (
     <img src={src} alt="" loading="lazy" decoding="async" className={`h-full w-full object-cover ${className}`} />
   ) : (
-    <span className="flex h-full w-full items-center justify-center font-app-display text-[22px] font-bold text-app-brown/60" aria-hidden="true">
+    <span className="flex h-full w-full items-center justify-center font-app-display text-[22px] font-bold text-app-primary/60" aria-hidden="true">
       {String(name || "?").charAt(0).toUpperCase()}
     </span>
   )
@@ -31,7 +31,7 @@ function Photo({ src, name, className = "" }) {
 function Tile({ category, to }) {
   return (
     <li>
-      <Link to={to} className="group block rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown">
+      <Link to={to} className="group block rounded-[18px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary">
         <span className="block aspect-square overflow-hidden rounded-[18px] bg-app-alt transition-transform group-active:scale-95">
           <Photo src={category.photo} name={category.name} />
         </span>
@@ -99,13 +99,13 @@ export default function MobileCategories() {
         type="button"
         onClick={onClick}
         aria-current={on ? "true" : undefined}
-        className={`flex w-full items-center py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown ${on ? "bg-white" : ""}`}
+        className={`flex w-full items-center py-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary ${on ? "bg-white" : ""}`}
       >
-        <span className={`h-16 w-1 shrink-0 rounded-r ${on ? "bg-app-brown" : ""}`} aria-hidden="true" />
+        <span className={`h-16 w-1 shrink-0 rounded-r ${on ? "bg-app-primary" : ""}`} aria-hidden="true" />
         <span className="flex min-w-0 flex-1 flex-col items-center px-1">
           <span className="h-[52px] w-[52px]">{face}</span>
           <span
-            className={`mt-1.5 line-clamp-2 text-center text-[12px] leading-[1.2] ${on ? "font-bold text-app-brown" : "font-medium text-app-muted"}`}
+            className={`mt-1.5 line-clamp-2 text-center text-[12px] leading-[1.2] ${on ? "font-bold text-app-primary" : "font-medium text-app-muted"}`}
           >
             {label}
           </span>
@@ -115,25 +115,25 @@ export default function MobileCategories() {
   )
 
   return (
-    <div className="min-h-[70vh] bg-app-cream font-app text-app-ink lg:hidden">
+    <div className="min-h-[70vh] bg-app-page font-app text-app-ink lg:hidden">
       <h1 className="px-4 pb-2 pt-3 text-[21px] font-medium text-app-ink">All Categories</h1>
 
       {loading ? (
         <div className="flex" aria-hidden="true">
           <div className="w-[92px] shrink-0 space-y-4 bg-app-alt py-3">
             {Array.from({ length: 6 }).map((_, i) => (
-              <span key={i} className="mx-auto block h-[52px] w-[52px] animate-pulse rounded-[14px] bg-app-sand/80" />
+              <span key={i} className="mx-auto block h-[52px] w-[52px] animate-pulse rounded-[14px] bg-app-mist/80" />
             ))}
           </div>
           <div className="grid flex-1 grid-cols-3 content-start gap-3 px-4 pt-5">
             {Array.from({ length: 9 }).map((_, i) => (
-              <span key={i} className="aspect-square animate-pulse rounded-[18px] bg-app-sand/70" />
+              <span key={i} className="aspect-square animate-pulse rounded-[18px] bg-app-mist/70" />
             ))}
           </div>
         </div>
       ) : !core.length && !orphans.length ? (
         <div className="flex flex-col items-center px-8 py-16 text-center">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-sand text-app-brown" aria-hidden="true">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-mist text-app-primary" aria-hidden="true">
             <LayoutGrid className="h-9 w-9" />
           </span>
           <p className="mt-5 text-[17px] font-bold">No categories yet</p>
@@ -152,7 +152,7 @@ export default function MobileCategories() {
                 on: !picked,
                 onClick: () => pick(null),
                 face: (
-                  <span className="flex h-full w-full items-center justify-center rounded-full bg-app-brown text-white">
+                  <span className="flex h-full w-full items-center justify-center rounded-full bg-app-primary text-white">
                     <Sparkles className="h-6 w-6" aria-hidden="true" />
                   </span>
                 ),

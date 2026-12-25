@@ -82,7 +82,7 @@ export default function CartReplaceDialog({
             </Button>
             <Button
               type="button"
-              className="h-11 rounded-xl bg-wh-brand text-sm font-semibold text-wh-text shadow-[0_8px_20px_rgba(253,146,11,0.28)] hover:bg-wh-brand-600"
+              className="h-11 rounded-xl bg-wh-brand text-sm font-semibold text-white shadow-[0_8px_20px_rgba(0,166,166,0.28)] hover:bg-wh-brand-600"
               onClick={onConfirm}
             >
               Replace

@@ -3,7 +3,7 @@ import ProductTile from "../mobile/ProductTile"
 import AppSectionHeading from "./AppSectionHeading"
 
 /**
- * The app's product rail (_FashionRail): the centred heading, an optional
+ * A product rail: the heading, an optional
  * "View all" link under it, then cards two and a sliver per screen.
  * From lg (desktop home) the rail is a grid: two rows of five, six from xl.
  */
@@ -13,8 +13,8 @@ export default function AppProductRail({ title, subtitle = "", products = [], to
     <section aria-label={title} className="font-app">
       <AppSectionHeading title={title} subtitle={subtitle} className={to ? "pb-1.5!" : ""} />
       {to ? (
-        <p className="mb-3 text-center">
-          <Link to={to} className="text-[12.5px] font-semibold text-app-brown-badge lg:text-[14px] lg:hover:underline">
+        <p className="mb-3 text-center lg:text-left">
+          <Link to={to} className="text-[12.5px] font-semibold text-app-primary-badge lg:text-[14px] lg:hover:underline">
             {linkLabel} <span aria-hidden="true">→</span>
           </Link>
         </p>

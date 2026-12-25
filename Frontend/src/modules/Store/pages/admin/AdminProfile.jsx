@@ -392,7 +392,7 @@ export default function AdminProfile() {
               <Button
                 type="button"
                 onClick={handleStartEditing}
-                className="bg-black text-white hover:bg-neutral-900"
+                className="bg-app-primary text-white hover:bg-app-primary-deep"
               >
                 <Pencil className="w-4 h-4 mr-2" />
                 Edit
@@ -412,7 +412,7 @@ export default function AdminProfile() {
                   type="submit"
                   form="admin-profile-form"
                   disabled={saving || uploading}
-                  className="bg-black text-white hover:bg-neutral-900 h-10 px-6"
+                  className="bg-app-primary text-white hover:bg-app-primary-deep h-10 px-6"
                 >
                   {uploading ? (
                     <>

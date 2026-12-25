@@ -88,8 +88,8 @@ export default function CouponListPage() {
             onClick={() => navigate("/seller/coupon/new")}
             className="flex items-center gap-1.5 text-white text-sm font-semibold px-3 py-2 rounded-lg transition-colors"
             style={{
-              background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
-              boxShadow: "0 8px 18px rgba(var(--module-theme-rgb,37,99,235),0.26)",
+              background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
+              boxShadow: "0 8px 18px rgba(var(--module-theme-rgb,0,115,115),0.26)",
             }}
           >
             <Plus className="w-4 h-4" />
@@ -121,7 +121,7 @@ export default function CouponListPage() {
                 onClick={() => navigate("/seller/coupon/new")}
                 className="flex items-center gap-2 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
                 style={{
-                  background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
+                  background: "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
                 }}
               >
                 <Plus className="w-4 h-4" />
@@ -146,7 +146,7 @@ export default function CouponListPage() {
                   {/* Top accent bar */}
                   <div
                     className="h-1"
-                    style={{ backgroundColor: active ? "var(--module-theme-color, #2563EB)" : "#d1d5db" }}
+                    style={{ backgroundColor: active ? "var(--module-theme-color, #007373)" : "#d1d5db" }}
                   />
 
                   <div className="p-4">
@@ -156,8 +156,8 @@ export default function CouponListPage() {
                         <span
                           className={`px-2.5 py-1 rounded text-xs font-bold ${active ? "" : "bg-gray-100 text-gray-500"}`}
                           style={active ? {
-                            backgroundColor: "rgba(var(--module-theme-rgb,37,99,235),0.10)",
-                            color: "var(--module-theme-color,#2563EB)",
+                            backgroundColor: "rgba(var(--module-theme-rgb,0,115,115),0.10)",
+                            color: "var(--module-theme-color,#007373)",
                           } : undefined}
                         >
                           {active ? "ACTIVE" : "INACTIVE"}
@@ -202,7 +202,7 @@ export default function CouponListPage() {
                         {coupon.couponCode}
                       </span>
                       <button onClick={() => handleCopyCode(coupon.couponCode)} className="p-1 hover:bg-gray-100 rounded transition-colors">
-                        <Copy className="w-4 h-4" style={{ color: "var(--module-theme-color, #2563EB)" }} />
+                        <Copy className="w-4 h-4" style={{ color: "var(--module-theme-color, #007373)" }} />
                       </button>
                     </div>
 
@@ -259,7 +259,7 @@ export default function CouponListPage() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => navigate("/seller/coupon/new")}
-        className="fixed bottom-6 right-4 w-14 h-14 bg-gray-900 hover:bg-gray-800 text-white rounded-full shadow-lg flex items-center justify-center z-40 transition-colors"
+        className="fixed bottom-6 right-4 w-14 h-14 bg-app-primary hover:bg-app-primary-deep text-white rounded-full shadow-lg flex items-center justify-center z-40 transition-colors"
       >
         <Plus className="w-6 h-6" />
       </motion.button>

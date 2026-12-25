@@ -114,7 +114,7 @@ export default function ShopPlanSection({ products = [], className = "" }) {
             <Link
               key={t.label}
               to={storePath(`/category/${slugifyCategory(t.category)}`)}
-              className="group relative block h-[196px] w-[136px] shrink-0 snap-start overflow-hidden rounded-2xl bg-app-alt shadow-[0_4px_10px_rgba(25,20,17,0.10)] lg:h-auto lg:w-auto lg:aspect-[136/196]"
+              className="group relative block h-[196px] w-[136px] shrink-0 snap-start overflow-hidden rounded-2xl bg-app-alt shadow-[0_4px_10px_rgba(3,42,39,0.10)] lg:h-auto lg:w-auto lg:aspect-[136/196]"
             >
               <img
                 src={t.image}
@@ -141,18 +141,18 @@ export default function ShopPlanSection({ products = [], className = "" }) {
                 type="button"
                 onClick={() => onCoupon(c.couponCode)}
                 aria-label={`${head.big} ${head.small}: copy code ${c.couponCode}`}
-                className="flex min-h-16 w-[78%] shrink-0 snap-start items-stretch overflow-hidden rounded-xl border-[1.5px] border-[#8A5A3C] bg-white text-left active:scale-[0.99] lg:w-auto"
+                className="flex min-h-16 w-[78%] shrink-0 snap-start items-stretch overflow-hidden rounded-xl border-[1.5px] border-[#1B8A66] bg-white text-left active:scale-[0.99] lg:w-auto"
               >
-                <span className="flex items-center gap-1 bg-app-cream px-2.5">
+                <span className="flex items-center gap-1 bg-app-page px-2.5">
                   <span className="text-[9px] font-extrabold uppercase leading-none text-[#52525B]">Extra</span>
-                  <span className="text-[22px] font-black leading-none text-app-brown-deep">{head.big}</span>
+                  <span className="text-[22px] font-black leading-none text-app-primary-deep">{head.big}</span>
                   <span className="text-[9px] font-extrabold uppercase leading-none text-[#52525B]">{head.small}</span>
                 </span>
-                <span className="flex min-w-0 flex-1 flex-col justify-center border-l-[1.5px] border-[#8A5A3C]/50 px-2.5 py-1.5">
+                <span className="flex min-w-0 flex-1 flex-col justify-center border-l-[1.5px] border-[#1B8A66]/50 px-2.5 py-1.5">
                   <span className="flex items-center gap-1.5">
                     <span className="text-[10px] font-bold uppercase text-[#71717A]">Code</span>
                     <span className="truncate text-[14px] font-black text-app-ink">{c.couponCode}</span>
-                    <Copy className="h-3.5 w-3.5 shrink-0 text-[#8A5A3C]" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5 shrink-0 text-[#1B8A66]" aria-hidden="true" />
                   </span>
                   {note ? <span className="line-clamp-2 text-[10.5px] leading-snug text-[#71717A]">{note}</span> : null}
                 </span>

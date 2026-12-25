@@ -124,7 +124,7 @@ export default function ProductDetailDesktop({
       ? minDays > 0 && minDays !== maxDays
         ? `${minDays}–${maxDays} days`
         : `${maxDays} day${maxDays === 1 ? "" : "s"}`
-      : "2–4 days"
+      : ""
 
   // A colour's swatch is a photo of that colour when a variant has one.
   const colourImage = (value) => {
@@ -178,8 +178,9 @@ export default function ProductDetailDesktop({
     <div className="mt-3 rounded-lg bg-app-tint p-3 text-[13px] text-app-ink">
       {currentVariant && productInChannel(product, channel) ? `This option isn't sold in ${storeLabel}.` : `Not sold in ${storeLabel}.`}
       {altAvail.inStock ? (
-        <Link to={altPath} className={cx("ml-1 inline-flex items-center gap-0.5 rounded font-bold text-app-brown underline", appRing)}>
-          Available in {CHANNEL_COPY[altChannel].label} — {altChannel === "quick" ? `${quickEta} min` : formatDeliveryWindow(shopEstimate).replace(/^Delivery/, "delivery")}
+        <Link to={altPath} className={cx("ml-1 inline-flex items-center gap-0.5 rounded font-bold text-app-primary underline", appRing)}>
+          Available in {CHANNEL_COPY[altChannel].label}
+          {altChannel === "quick" ? ` — ${quickEta} min` : formatDeliveryWindow(shopEstimate).replace(/^Delivery/, " — delivery")}
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       ) : null}
@@ -228,7 +229,7 @@ export default function ProductDetailDesktop({
   const actionBtn = "flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-[14.5px] font-bold transition active:scale-[0.99] disabled:cursor-not-allowed"
 
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-app-cream pb-12 font-app text-[14px] leading-5 text-app-ink">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-app-page pb-12 font-app text-[14px] leading-5 text-app-ink">
       <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
         <nav aria-label="Breadcrumb" className="py-3.5 text-[12.5px] text-app-muted">
           <ol className="flex flex-wrap items-center gap-1">
@@ -236,7 +237,7 @@ export default function ProductDetailDesktop({
               <li key={i} className="flex items-center gap-1">
                 {i > 0 && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
                 {b.to ? (
-                  <Link to={b.to} className={cx("rounded hover:text-app-brown hover:underline", appRing)}>{b.label}</Link>
+                  <Link to={b.to} className={cx("rounded hover:text-app-primary hover:underline", appRing)}>{b.label}</Link>
                 ) : (
                   <span aria-current="page" className={cx("text-app-ink", i === breadcrumb.length - 1 ? "line-clamp-1 max-w-[220px] sm:max-w-[480px]" : "")}>{b.label}</span>
                 )}
@@ -261,7 +262,7 @@ export default function ProductDetailDesktop({
                         aria-pressed={activeImageIndex === idx}
                         className={cx(
                           "block h-[84px] w-[68px] overflow-hidden rounded-[10px] bg-app-alt",
-                          activeImageIndex === idx ? "border-2 border-app-brown" : "border border-app-line hover:border-app-champagne",
+                          activeImageIndex === idx ? "border-2 border-app-primary" : "border border-app-line hover:border-app-pop",
                           appRing,
                         )}
                       >
@@ -277,7 +278,7 @@ export default function ProductDetailDesktop({
                     type="button"
                     onClick={() => setZoomOpen(true)}
                     aria-label="View photos full screen"
-                    className="block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown"
+                    className="block h-full w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary"
                   >
                     <img src={activeSrc} alt={product.name} className="h-full w-full object-cover" />
                   </button>
@@ -307,7 +308,7 @@ export default function ProductDetailDesktop({
                 {allImages.length > 1 ? (
                   <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center" aria-hidden="true">
                     {allImages.map((src, i) => (
-                      <span key={src} className={cx("mx-[3px] h-[5px] rounded-[3px] transition-all duration-200", i === activeImageIndex ? "w-[22px] bg-app-brown" : "w-2 bg-white/80")} />
+                      <span key={src} className={cx("mx-[3px] h-[5px] rounded-[3px] transition-all duration-200", i === activeImageIndex ? "w-[22px] bg-app-primary" : "w-2 bg-white/80")} />
                     ))}
                   </div>
                 ) : null}
@@ -321,7 +322,7 @@ export default function ProductDetailDesktop({
                   {similar.length} Similar Product{similar.length === 1 ? "" : "s"}
                 </p>
                 <ul className="mt-2.5 flex gap-2.5 overflow-x-auto pb-1 [scrollbar-width:thin]">
-                  <li className="h-[84px] w-[68px] shrink-0 overflow-hidden rounded-lg border-2 border-app-brown bg-app-alt" aria-current="true">
+                  <li className="h-[84px] w-[68px] shrink-0 overflow-hidden rounded-lg border-2 border-app-primary bg-app-alt" aria-current="true">
                     {images[0] ? <img src={images[0]} alt={`${product.name} (this product)`} className="h-full w-full object-cover" /> : <ImagePlaceholder name={product.name} />}
                   </li>
                   {similar.slice(0, 10).map((p) => {
@@ -332,7 +333,7 @@ export default function ProductDetailDesktop({
                           to={storePath(`/product/${p._id}`)}
                           aria-label={p.name}
                           title={p.name}
-                          className={cx("block h-[84px] w-[68px] overflow-hidden rounded-lg border border-app-line bg-app-alt transition-colors hover:border-app-brown", appRing)}
+                          className={cx("block h-[84px] w-[68px] overflow-hidden rounded-lg border border-app-line bg-app-alt transition-colors hover:border-app-primary", appRing)}
                         >
                           {src ? <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" /> : <ImagePlaceholder name={p.name} />}
                         </Link>
@@ -351,10 +352,10 @@ export default function ProductDetailDesktop({
               <div className="flex items-start gap-4">
                 <div className="min-w-0 flex-1">
                   {product.brand ? <p className="text-[12.5px] font-bold uppercase tracking-[1px] text-app-muted">{product.brand}</p> : null}
-                  <h1 className="mt-0.5 text-[21px] font-normal leading-[1.35] text-[#4A423D]">{product.name}</h1>
+                  <h1 className="mt-0.5 text-[21px] font-normal leading-[1.35] text-[#3D5654]">{product.name}</h1>
                   <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                     {sellerName ? (
-                      <Link to={sellerHref} className={cx("inline-flex items-center gap-0.5 rounded text-[13px] font-semibold text-app-brown hover:underline", appRing)}>
+                      <Link to={sellerHref} className={cx("inline-flex items-center gap-0.5 rounded text-[13px] font-semibold text-app-primary hover:underline", appRing)}>
                         By {sellerName} <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     ) : null}
@@ -403,26 +404,28 @@ export default function ProductDetailDesktop({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 {discountPercent > 0 ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-app-sand px-3 py-1 text-[12px] font-medium">
-                    <Tag className="h-3.5 w-3.5 text-app-brown" aria-hidden="true" /> Save ₹{Number(displayMrp - displayPrice).toLocaleString("en-IN")} on MRP
+                  <span className="inline-flex items-center gap-1 rounded-full bg-app-mist px-3 py-1 text-[12px] font-medium">
+                    <Tag className="h-3.5 w-3.5 text-app-primary" aria-hidden="true" /> Save ₹{Number(displayMrp - displayPrice).toLocaleString("en-IN")} on MRP
                   </span>
                 ) : null}
-                <span className="inline-flex items-center gap-1 rounded-full bg-app-sand px-3 py-1 text-[12px] font-medium">
-                  <Coins className="h-3.5 w-3.5 text-app-brown" aria-hidden="true" /> Coins usable at checkout
+                <span className="inline-flex items-center gap-1 rounded-full bg-app-mist px-3 py-1 text-[12px] font-medium">
+                  <Coins className="h-3.5 w-3.5 text-app-primary" aria-hidden="true" /> Coins usable at checkout
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-app-sand px-3 py-1 text-[12px] font-medium">
+                <span className="inline-flex items-center gap-1 rounded-full bg-app-mist px-3 py-1 text-[12px] font-medium">
                   <Tag className="h-3.5 w-3.5 text-app-ok" aria-hidden="true" /> Coupons applied in cart
                 </span>
               </div>
 
               <div className="mt-4 rounded-xl bg-app-alt px-3.5 py-3">
-                <p className="flex items-center gap-1.5 text-[13px] font-bold text-app-ink">
-                  {isQuick ? <Zap className="h-[17px] w-[17px] text-app-brown" aria-hidden="true" /> : <Truck className="h-[17px] w-[17px] text-app-brown" aria-hidden="true" />}
-                  {deliveryLine}
-                </p>
+                {deliveryLine ? (
+                  <p className="flex items-center gap-1.5 text-[13px] font-bold text-app-ink">
+                    {isQuick ? <Zap className="h-[17px] w-[17px] text-app-primary" aria-hidden="true" /> : <Truck className="h-[17px] w-[17px] text-app-primary" aria-hidden="true" />}
+                    {deliveryLine}
+                  </p>
+                ) : null}
                 {deliverTo ? (
                   <p className="mt-1 flex items-start gap-1.5 text-[12px] text-app-muted">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-app-brown" aria-hidden="true" />
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-app-primary" aria-hidden="true" />
                     <span className="line-clamp-2">Deliver to {deliverTo}</span>
                   </p>
                 ) : null}
@@ -469,7 +472,7 @@ export default function ProductDetailDesktop({
                                   onClick={() => onSelectAttribute(opt.name, value)}
                                   className={cx(
                                     "h-16 w-[52px] overflow-hidden rounded-lg p-0.5 disabled:cursor-not-allowed disabled:opacity-35",
-                                    selected ? "border-2 border-app-brown" : "border border-app-line hover:border-app-champagne",
+                                    selected ? "border-2 border-app-primary" : "border border-app-line hover:border-app-pop",
                                     appRing,
                                   )}
                                 >
@@ -493,8 +496,8 @@ export default function ProductDetailDesktop({
                                 className={cx(
                                   "min-w-12 rounded-lg px-4 py-2 text-[12.5px] transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-40",
                                   selected
-                                    ? "border-[1.5px] border-app-brown bg-app-tint font-extrabold text-app-brown"
-                                    : "border border-app-line bg-white font-semibold text-app-ink hover:border-app-brown",
+                                    ? "border-[1.5px] border-app-primary bg-app-tint font-extrabold text-app-primary"
+                                    : "border border-app-line bg-white font-semibold text-app-ink hover:border-app-primary",
                                   appRing,
                                 )}
                               >
@@ -518,7 +521,7 @@ export default function ProductDetailDesktop({
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
                       disabled={quantity <= 1}
                       aria-label="Decrease quantity"
-                      className={cx("flex h-10 w-10 items-center justify-center rounded-full text-app-brown hover:bg-app-tint disabled:text-[#BDB5AE] disabled:hover:bg-transparent", appRing)}
+                      className={cx("flex h-10 w-10 items-center justify-center rounded-full text-app-primary hover:bg-app-tint disabled:text-[#A3BFBD] disabled:hover:bg-transparent", appRing)}
                     >
                       <Minus className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -528,7 +531,7 @@ export default function ProductDetailDesktop({
                       onClick={() => setQuantity(Math.min(qtyCap, quantity + 1))}
                       disabled={quantity >= qtyCap}
                       aria-label="Increase quantity"
-                      className={cx("flex h-10 w-10 items-center justify-center rounded-full text-app-brown hover:bg-app-tint disabled:text-[#BDB5AE] disabled:hover:bg-transparent", appRing)}
+                      className={cx("flex h-10 w-10 items-center justify-center rounded-full text-app-primary hover:bg-app-tint disabled:text-[#A3BFBD] disabled:hover:bg-transparent", appRing)}
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -541,7 +544,7 @@ export default function ProductDetailDesktop({
                   type="button"
                   onClick={add}
                   disabled={disabled}
-                  className={cx(actionBtn, "border border-[#DDB089] bg-app-champagne text-app-brown-deep hover:bg-[#DDB089] disabled:border-[#D6D6D6] disabled:bg-[#EDEDED] disabled:text-[#9B9B9B]", appRing)}
+                  className={cx(actionBtn, "border border-[#F0E300] bg-app-pop text-app-primary-deep hover:bg-[#F0E300] disabled:border-[#D6D6D6] disabled:bg-[#EDEDED] disabled:text-[#9B9B9B]", appRing)}
                 >
                   <ShoppingCart className="h-[18px] w-[18px]" aria-hidden="true" />
                   {disabled ? disabledLabel : "Add to Cart"}
@@ -550,7 +553,7 @@ export default function ProductDetailDesktop({
                   type="button"
                   onClick={buyNow}
                   disabled={disabled}
-                  className={cx(actionBtn, "bg-app-brown text-white hover:bg-app-brown-deep disabled:bg-[#D6D6D6]", appRing)}
+                  className={cx(actionBtn, "bg-app-primary text-white hover:bg-app-primary-deep disabled:bg-[#D6D6D6]", appRing)}
                 >
                   <Zap className="h-5 w-5 fill-white" aria-hidden="true" />
                   Buy Now
@@ -559,7 +562,7 @@ export default function ProductDetailDesktop({
               {inCart && !disabled ? (
                 <p className="mt-2.5 text-center text-[12.5px] text-app-muted">
                   Already in your cart ·{" "}
-                  <Link to={storePath("/cart")} className={cx("rounded font-semibold text-app-brown underline", appRing)}>Go to cart</Link>
+                  <Link to={storePath("/cart")} className={cx("rounded font-semibold text-app-primary underline", appRing)}>Go to cart</Link>
                 </p>
               ) : null}
             </Band>
@@ -568,7 +571,7 @@ export default function ProductDetailDesktop({
             <Band gap="mt-2">
               {sellerName ? (
                 <Link to={sellerHref} className={cx("-mx-2 flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-app-alt", appRing)}>
-                  <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-app-tint text-app-brown">
+                  <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-app-tint text-app-primary">
                     <Store className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -583,8 +586,8 @@ export default function ProductDetailDesktop({
                 <dd className="text-app-ink">{isQuick ? "Quick Rider" : "Courier"}</dd>
                 <dt className="text-app-muted">Returns</dt>
                 <dd className="inline-flex items-center gap-1">
-                  <RotateCcw className="h-3.5 w-3.5 text-app-brown" aria-hidden="true" />
-                  <Link to="/profile/refund" className={cx("rounded font-semibold text-app-brown hover:underline", appRing)}>
+                  <RotateCcw className="h-3.5 w-3.5 text-app-primary" aria-hidden="true" />
+                  <Link to="/profile/refund" className={cx("rounded font-semibold text-app-primary hover:underline", appRing)}>
                     {returnWindowDays ? `${returnWindowDays}-day returns, per our policy` : "Per our returns policy"}
                   </Link>
                 </dd>

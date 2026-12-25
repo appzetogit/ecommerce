@@ -186,7 +186,7 @@ export default function AuthCallback() {
                 </Button>
                 <Button
                   onClick={handleRetry}
-                  className="flex-1 h-11 md:h-12 text-base md:text-lg bg-wh-brand hover:bg-wh-brand-600 text-wh-text transition-all hover:shadow-lg active:scale-[0.98]"
+                  className="flex-1 h-11 md:h-12 text-base md:text-lg bg-wh-brand hover:bg-wh-brand-600 text-white transition-all hover:shadow-lg active:scale-[0.98]"
                 >
                   Try Again
                 </Button>

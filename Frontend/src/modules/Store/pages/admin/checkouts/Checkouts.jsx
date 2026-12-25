@@ -58,7 +58,7 @@ export default function Checkouts() {
         <input type="date" aria-label="To" className="border border-slate-200 rounded-md px-2 py-2" value={draft.to} onChange={(e) => setDraft({ ...draft, to: e.target.value })} />
         <div className="col-span-2 md:col-span-5 flex justify-end gap-2">
           <button type="button" className="px-3 py-1.5 rounded-md border border-slate-200" onClick={() => { setDraft(EMPTY); setPage(1); setFilters(EMPTY) }}>Reset</button>
-          <button type="submit" className="px-3 py-1.5 rounded-md bg-slate-900 text-white">Apply</button>
+          <button type="submit" className="px-3 py-1.5 rounded-md bg-app-primary text-white">Apply</button>
         </div>
       </form>
 

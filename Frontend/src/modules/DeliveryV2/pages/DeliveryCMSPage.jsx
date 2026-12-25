@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { useState, useEffect } from "react"
-import { ArrowLeft, Lock, Loader2, Mail, Phone, MessageSquare, Clock, ShieldCheck } from "lucide-react"
+import { ArrowLeft, Lock, Loader2, Mail, Phone } from "lucide-react"
 import { motion } from "framer-motion"
 import api from "@store/api"
 import { useCompanyName } from "@store/hooks/useCompanyName"
@@ -61,12 +61,15 @@ export default function DeliveryCMSPage({ endpoint, title: defaultTitle, module 
     }
   }
 
+  const isSupport = endpoint.includes('support') || Boolean(pageData.title?.toLowerCase().includes('support'))
+  const supportEmail = pageData.email || getSupportEmail()
+
   if (loading) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-10 w-10 animate-spin text-[#E23744]" />
-          <p className="text-gray-500 font-bold uppercase tracking-widest text-xs">Loading...</p>
+          <Loader2 className="h-10 w-10 animate-spin text-app-primary" />
+          <p className="text-gray-500 font-bold tracking-wide text-xs">Loading...</p>
         </div>
       </div>
     )
@@ -81,37 +84,39 @@ export default function DeliveryCMSPage({ endpoint, title: defaultTitle, module 
         >
           <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
         </button>
-        <h1 className="text-lg font-bold text-gray-900 dark:text-white">{pageData.title || defaultTitle}</h1>
+        <h1 className="text-lg font-app-display font-extrabold text-app-ink dark:text-white">{pageData.title || defaultTitle}</h1>
       </div>
 
       <div className="w-full px-5 py-6">
         <div className="max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-            {/* Support Specific Header Cards */}
-            {(endpoint.includes('support') || pageData.title?.toLowerCase().includes('support')) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-                <div className="bg-gray-50 dark:bg-zinc-900/50 p-6 rounded-2xl border border-gray-100 dark:border-zinc-800 flex flex-col items-center text-center group transition-all hover:border-[#E23744]/30">
-                  <div className="w-12 h-12 bg-white dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
-                    <Mail className="w-6 h-6 text-[#E23744]" />
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">Partner Email</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm font-medium">{pageData.email || getSupportEmail()}</p>
-                  <a href={`mailto:${pageData.email || getSupportEmail()}`} className="mt-4 text-[10px] font-black text-[#E23744] uppercase tracking-widest hover:underline">Write to us</a>
-                </div>
-                <div className="bg-gray-50 dark:bg-zinc-900/50 p-6 rounded-2xl border border-gray-100 dark:border-zinc-800 flex flex-col items-center text-center group transition-all hover:border-[#E23744]/30">
-                  <div className="w-12 h-12 bg-white dark:bg-zinc-800 rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform">
-                    <Phone className="w-6 h-6 text-[#E23744]" />
-                  </div>
-                  <h3 className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2">Partner Support</h3>
-                  <p className="text-gray-500 dark:text-gray-400 text-sm font-medium">{pageData.mobile || '+91 00000 00000'}</p>
-                  <a href={`tel:${pageData.mobile}`} className="mt-4 text-[10px] font-black text-[#E23744] uppercase tracking-widest hover:underline">Request Call</a>
-                </div>
+            {/* Contact details, only the ones that are set */}
+            {isSupport && (supportEmail || pageData.mobile) ? (
+              <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-2">
+                {supportEmail ? (
+                  <a href={`mailto:${supportEmail}`} className="flex items-center gap-4 rounded-2xl bg-app-mist p-5 text-app-ink">
+                    <Mail className="h-6 w-6 shrink-0 text-app-primary" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-[14px]">Email us</span>
+                      <span className="block break-all text-[16px] font-bold">{supportEmail}</span>
+                    </span>
+                  </a>
+                ) : null}
+                {pageData.mobile ? (
+                  <a href={`tel:${pageData.mobile}`} className="flex items-center gap-4 rounded-2xl bg-app-mist p-5 text-app-ink">
+                    <Phone className="h-6 w-6 shrink-0 text-app-primary" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-[14px]">Call us</span>
+                      <span className="block break-all text-[16px] font-bold">{pageData.mobile}</span>
+                    </span>
+                  </a>
+                ) : null}
               </div>
-            )}
+            ) : null}
 
             {pageData.content ? (
               <div
-                className="prose prose-sm prose-orange dark:prose-invert max-w-none text-gray-700 dark:text-gray-300"
+                className="prose prose-sm prose-teal dark:prose-invert max-w-none text-gray-700 dark:text-gray-300"
                 dangerouslySetInnerHTML={{ __html: pageData.content }}
               />
             ) : (
@@ -121,46 +126,8 @@ export default function DeliveryCMSPage({ endpoint, title: defaultTitle, module 
               </div>
             )}
 
-            {/* Professional Static Content for Delivery Support */}
-            {(endpoint.includes('support') || pageData.title?.toLowerCase().includes('support')) && (
-              <div className="mt-12 pt-10 border-t border-gray-100 dark:border-zinc-800">
-                <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-8 tracking-tight">Delivery Partner FAQs</h2>
-                <div className="grid gap-6">
-                  {[
-                    { q: "How are earnings calculated?", a: "Earnings include base pay, distance-based incentives, and 100% of customer tips." },
-                    { q: "Issue with order delivery?", a: "Use the 'Emergency' button in your app or contact partner support for immediate assistance." },
-                    { q: "When do I get my payouts?", a: "Weekly payouts are processed every Monday directly to your registered bank account." }
-                  ].map((faq, idx) => (
-                    <div key={idx} className="space-y-2">
-                      <h4 className="text-sm font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <MessageSquare className="w-4 h-4 text-[#E23744]" /> {faq.q}
-                      </h4>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed pl-6">{faq.a}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="flex items-start gap-4 p-4 rounded-xl bg-gray-50 dark:bg-zinc-900/30">
-                    <Clock className="w-5 h-5 text-[#E23744] mt-1" />
-                    <div>
-                      <h4 className="text-[10px] font-bold text-gray-900 dark:text-white uppercase tracking-widest mb-1">Support Hours</h4>
-                      <p className="text-[11px] text-gray-500 dark:text-gray-400">Partner support is available 24/7 during active delivery hours.</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4 p-4 rounded-xl bg-gray-50 dark:bg-zinc-900/30">
-                    <ShieldCheck className="w-5 h-5 text-[#E23744] mt-1" />
-                    <div>
-                      <h4 className="text-[10px] font-bold text-gray-900 dark:text-white uppercase tracking-widest mb-1">Safety Policy</h4>
-                      <p className="text-[11px] text-gray-500 dark:text-gray-400">We prioritize your safety. Report any incidents through the emergency channel.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
             
-            <p className="mt-12 pt-6 border-t border-gray-100 text-center text-gray-400 text-[10px] uppercase tracking-widest">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} <br />
+            <p className="mt-12 pt-6 border-t border-gray-100 text-center text-app-muted text-[12px]">
               © {new Date().getFullYear()} {companyName}. All Rights Reserved.
             </p>
           </motion.div>

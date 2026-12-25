@@ -11,8 +11,7 @@ touching anything.
 
 ## 1. Access
 
-- SSH (from this Windows machine, key already authorised):
-  `ssh -i C:\Users\ompar\.ssh\warehouses_deploy root@145.223.21.188`
+- SSH: server login details are kept privately; ask the project owner.
 - App: `/opt/warehouses/app` (git clone of `appzetogit/warehouses`, branch `main`)
 - Backend env: `/opt/warehouses/app/Backend/.env` (read it; do not edit)
 - Database credentials: `/opt/warehouses-secrets/mongo.env` (root-only)

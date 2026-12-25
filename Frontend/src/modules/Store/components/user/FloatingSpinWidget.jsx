@@ -64,35 +64,35 @@ export default function FloatingSpinWidget({ onOpenSpin }) {
         onClick={onOpenSpin}
         type="button"
         aria-label="Spin & Win Daily Rewards"
-        className={`group relative flex h-[52px] w-[52px] items-center justify-center gap-3 rounded-full border-2 border-white bg-[linear-gradient(90deg,#E9C19A,#B3261E)] shadow-[0_3px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown lg:h-auto lg:w-auto lg:justify-start ${
+        className={`group relative flex h-[52px] w-[52px] items-center justify-center gap-3 rounded-full border-2 border-white bg-app-pop text-app-ink shadow-[0_3px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary lg:h-auto lg:w-auto lg:justify-start ${
           collapsed ? "lg:p-1" : "lg:pl-2 lg:pr-4 lg:py-2"
-        } lg:bg-gradient-to-r lg:from-app-brown-deep lg:via-app-brown lg:to-app-brown-mid text-white lg:shadow-2xl lg:hover:shadow-[0_10px_25px_-5px_rgba(88,50,29,0.55)] lg:border-app-champagne/70 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95`}
+        } lg:bg-gradient-to-r lg:from-app-primary-deep lg:via-app-primary lg:to-app-primary-mid lg:text-white lg:shadow-2xl lg:hover:shadow-[0_10px_25px_-5px_rgba(0,115,115,0.55)] lg:border-app-pop/70 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95`}
       >
         {/* Phones: the app's round launcher with a dice icon (shop_home_screen _FloatingButtons) */}
         <Dices className="h-6 w-6 lg:hidden" aria-hidden="true" />
         {/* Pulsing Outer Glow Aura */}
-        <span className="absolute -inset-1 hidden lg:block rounded-full bg-gradient-to-r from-app-brown-mid to-app-champagne opacity-50 blur-md group-hover:opacity-90 animate-pulse transition duration-500 -z-10" />
+        <span className="absolute -inset-1 hidden lg:block rounded-full bg-gradient-to-r from-app-primary-mid to-app-pop opacity-50 blur-md group-hover:opacity-90 animate-pulse transition duration-500 -z-10" />
 
         {/* Rotating Wheel Graphics */}
-        <div className="relative hidden lg:flex items-center justify-center lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-app-champagne to-app-brown-mid p-0.5 shadow-md">
+        <div className="relative hidden lg:flex items-center justify-center lg:w-11 lg:h-11 rounded-full bg-gradient-to-br from-app-pop to-app-primary-mid p-0.5 shadow-md">
           {/* SVG fortune wheel in the app palette */}
           <svg
             viewBox="0 0 100 100"
             className="w-full h-full animate-spin-slow group-hover:[animation-duration:3s] transition-all"
           >
-            <path d="M50 50 L50 2 A48 48 0 0 1 91.5 26 Z" fill="#E9C19A" />
-            <path d="M50 50 L91.5 26 A48 48 0 0 1 91.5 74 Z" fill="#58321D" />
-            <path d="M50 50 L91.5 74 A48 48 0 0 1 50 98 Z" fill="#F8F1EA" />
-            <path d="M50 50 L50 98 A48 48 0 0 1 8.5 74 Z" fill="#A15C35" />
-            <path d="M50 50 L8.5 74 A48 48 0 0 1 8.5 26 Z" fill="#E9C19A" />
-            <path d="M50 50 L8.5 26 A48 48 0 0 1 50 2 Z" fill="#3A2619" />
+            <path d="M50 50 L50 2 A48 48 0 0 1 91.5 26 Z" fill="#FFF200" />
+            <path d="M50 50 L91.5 26 A48 48 0 0 1 91.5 74 Z" fill="#007373" />
+            <path d="M50 50 L91.5 74 A48 48 0 0 1 50 98 Z" fill="#F2FAF9" />
+            <path d="M50 50 L50 98 A48 48 0 0 1 8.5 74 Z" fill="#008080" />
+            <path d="M50 50 L8.5 74 A48 48 0 0 1 8.5 26 Z" fill="#FFF200" />
+            <path d="M50 50 L8.5 26 A48 48 0 0 1 50 2 Z" fill="#04504E" />
 
             {/* Inner Ring Divider */}
             <circle cx="50" cy="50" r="48" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.6" />
 
             {/* Centre pin */}
             <circle cx="50" cy="50" r="14" fill="#ffffff" />
-            <circle cx="50" cy="50" r="11" fill="#A15C35" />
+            <circle cx="50" cy="50" r="11" fill="#008080" />
           </svg>
 
           {/* Pointer indicator at top */}
@@ -102,7 +102,7 @@ export default function FloatingSpinWidget({ onOpenSpin }) {
           />
 
           {/* Sparkle icon at bottom-right */}
-          <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-app-champagne text-app-brown-ink flex items-center justify-center shadow-xs">
+          <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-app-pop text-app-primary-ink flex items-center justify-center shadow-xs">
             <Sparkles className="w-2.5 h-2.5 animate-spin [animation-duration:4s]" />
           </div>
         </div>
@@ -113,11 +113,11 @@ export default function FloatingSpinWidget({ onOpenSpin }) {
             <span className="text-[13px] font-black tracking-tight text-white drop-shadow-sm">
               Spin & Win
             </span>
-            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-app-champagne text-app-brown-ink shadow-xs animate-bounce [animation-duration:2s]">
+            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full text-[9px] font-black tracking-wider uppercase bg-app-pop text-app-primary-ink shadow-xs animate-bounce [animation-duration:2s]">
               Free
             </span>
           </div>
-          <span className="text-[10px] font-semibold text-app-champagne flex items-center gap-1 mt-0.5">
+          <span className="text-[10px] font-semibold text-app-pop flex items-center gap-1 mt-0.5">
             <span>Win Daily Coins</span>
             <span>🪙</span>
           </span>

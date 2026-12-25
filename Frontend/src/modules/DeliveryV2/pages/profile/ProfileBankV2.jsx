@@ -104,15 +104,15 @@ export const ProfileBankV2 = () => {
     setForm({ ...form, [key]: sanitized });
   };
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center bg-gray-50"><Loader2 className="w-8 h-8 animate-spin text-orange-500" /></div>;
+  if (loading) return <div className="min-h-screen flex items-center justify-center bg-gray-50"><Loader2 className="w-8 h-8 animate-spin text-app-primary" /></div>;
 
   return (
-    <div className="min-h-screen bg-gray-50 font-poppins">
+    <div className="min-h-screen bg-gray-50 font-app">
        <div className="bg-white px-4 py-5 flex items-center gap-4 fixed top-0 w-full z-50 shadow-sm">
           <button onClick={goBack}><ArrowLeft className="w-6 h-6" /></button>
-          <h1 className="text-xl font-black">Bank Details</h1>
+          <h1 className="text-xl font-app-display font-extrabold">Bank Details</h1>
           {!isEditing && (
-             <button onClick={() => setIsEditing(true)} className="ml-auto p-2 bg-orange-50 text-orange-600 rounded-xl"><Edit2 className="w-4 h-4" /></button>
+             <button onClick={() => setIsEditing(true)} className="ml-auto p-2 bg-app-tint text-app-primary rounded-xl"><Edit2 className="w-4 h-4" /></button>
           )}
        </div>
 
@@ -127,16 +127,16 @@ export const ProfileBankV2 = () => {
                 "UPI ID": "upiId"
              }).map(([label, key]) => (
                 <div key={key} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-                   <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-2">{label}</label>
+                   <label className="text-[12px] font-bold text-app-muted block mb-2">{label}</label>
                    {isEditing ? (
                       <input 
                          type="text" 
                          value={form[key]}
                          onChange={(e) => onInputChange(key, e.target.value)}
-                         className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold text-gray-950 focus:ring-2 focus:ring-orange-500/20"
+                         className="w-full bg-gray-50 border border-gray-100 rounded-xl px-4 py-3 text-sm font-bold text-app-ink focus:ring-2 focus:ring-app-primary/20"
                       />
                    ) : (
-                      <p className="text-sm font-bold text-gray-950">{form[key] || "Not provided"}</p>
+                      <p className="text-sm font-bold text-app-ink">{form[key] || "Not provided"}</p>
                    )}
                 </div>
              ))}
@@ -146,7 +146,7 @@ export const ProfileBankV2 = () => {
              <button 
                onClick={handleSave}
                disabled={isSaving}
-               className="w-full bg-black text-white py-5 rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl flex items-center justify-center gap-2"
+               className="az-btn az-btn-pop w-full"
              >
                 {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : <Save className="w-5 h-5" />}
                 Save Changes

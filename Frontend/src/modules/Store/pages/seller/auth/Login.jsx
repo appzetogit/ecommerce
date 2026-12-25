@@ -3,12 +3,12 @@ import { useNavigate, Link } from "react-router-dom"
 import { AnimatePresence, motion } from "framer-motion"
 import { AlertCircle, Loader2 } from "lucide-react"
 import { sellerAPI } from "@store/api"
-import AuthShell, { primaryBtn, secondaryBtn } from "@store/components/user/auth/AuthShell"
+import AuthShell, { primaryBtn, secondaryBtn, phoneBox, errorLine } from "@store/components/user/auth/AuthShell"
 
 /**
- * Seller sign-in in the storefront's look: Login / Create Account, then the
+ * Seller sign-in in the storefront's look: Login / Create account, then the
  * mobile number and an OTP. A number with no store yet is taken to store
- * registration after the OTP, so "Create Account" and "Login" share the flow.
+ * registration after the OTP, so "Create account" and "Login" share the flow.
  */
 export default function SellerLogin() {
   const navigate = useNavigate()
@@ -57,19 +57,24 @@ export default function SellerLogin() {
 
   return (
     <AuthShell
-      title="Vendor App"
-      subtitle="Grow Your Clothing Business"
-      tagline="Sell Nearby • Get More Orders"
+      title={step === "signup" ? "Open your store" : step === "login" ? "Welcome back" : "Seller sign in"}
+      subtitle={
+        step === "signup"
+          ? "Verify your number, then add your store details."
+          : step === "login"
+            ? "Enter the mobile number you registered with."
+            : "Manage your store, or open a new one."
+      }
       onBack={step === "welcome" ? () => navigate("/") : () => goTo("welcome")}
       footer={
         <>
           <p>
             Are you a customer?{" "}
-            <Link to="/" className="font-bold text-white underline-offset-2 hover:underline">
-              Open Customer App
+            <Link to="/" className="font-bold text-app-primary underline-offset-2 hover:underline">
+              Go to the shop
             </Link>
           </p>
-          <p className="mt-3 text-[11px] text-white/75">
+          <p className="mt-3 text-[13px] text-app-muted">
             <Link to="/seller/terms" className="underline">
               Terms
             </Link>
@@ -92,13 +97,13 @@ export default function SellerLogin() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="mt-auto space-y-4 pb-2"
+            className="space-y-4"
           >
             <button type="button" className={primaryBtn} onClick={() => goTo("login")}>
-              Login
+              Log in
             </button>
             <button type="button" className={secondaryBtn} onClick={() => goTo("signup")}>
-              Create Account
+              Create account
             </button>
           </motion.div>
         ) : (
@@ -108,19 +113,10 @@ export default function SellerLogin() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            className="mt-auto space-y-4 pb-2"
+            className="space-y-4"
             noValidate
           >
-            <div className="text-center">
-              <h2 className="text-[18px] font-bold">{step === "signup" ? "Register Your Store" : "Welcome Back"}</h2>
-              <p className="mt-0.5 text-[13px] text-white/85">
-                {step === "signup"
-                  ? "Verify your number, then add your store details"
-                  : "Enter your registered mobile number"}
-              </p>
-            </div>
-
-            <label className="flex h-14 items-center overflow-hidden rounded-2xl bg-white text-gray-900 shadow-[0_8px_20px_rgba(0,0,0,0.15)] focus-within:ring-4 focus-within:ring-white/40">
+            <label className={phoneBox}>
               <span className="sr-only">Mobile number</span>
               <span className="flex h-full items-center border-r border-gray-200 px-4 text-[16px] font-bold text-gray-800">+91</span>
               <input
@@ -142,21 +138,21 @@ export default function SellerLogin() {
             </label>
 
             {error ? (
-              <p role="alert" className="flex items-center justify-center gap-1.5 rounded-xl bg-black/20 px-3 py-2 text-[13px] font-semibold">
+              <p role="alert" className={errorLine}>
                 <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {error}
               </p>
             ) : null}
 
-            <button type="submit" className={secondaryBtn} disabled={isSending || phone.length !== 10}>
+            <button type="submit" className={primaryBtn} disabled={isSending || phone.length !== 10}>
               {isSending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
               {isSending ? "Sending Code…" : "Get OTP"}
             </button>
 
-            <p className="text-center text-[14px] text-white/90">
+            <p className="text-center text-[14px] text-app-muted">
               {step === "signup" ? "Already selling with us? " : "New seller? "}
-              <button type="button" onClick={() => goTo(step === "signup" ? "login" : "signup")} className="font-bold text-white underline-offset-2 hover:underline">
-                {step === "signup" ? "Login" : "Create Account"}
+              <button type="button" onClick={() => goTo(step === "signup" ? "login" : "signup")} className="font-bold text-app-primary underline-offset-2 hover:underline">
+                {step === "signup" ? "Login" : "Create account"}
               </button>
             </p>
           </motion.form>

@@ -77,7 +77,7 @@ export default function NdrQueue() {
         <select className="border border-slate-200 rounded-md px-2 py-2" value={state} onChange={(e) => { setPage(1); setState(e.target.value) }}>
           {STATES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <button type="submit" className="px-3 py-1.5 rounded-md bg-slate-900 text-white">Search</button>
+        <button type="submit" className="px-3 py-1.5 rounded-md bg-app-primary text-white">Search</button>
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -152,7 +152,7 @@ export default function NdrQueue() {
             </label>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" className="px-3 py-1.5 rounded-md border" onClick={() => setReattempt(null)}>Close</button>
-              <button type="submit" disabled={busy === reattempt.row._id} className="px-3 py-1.5 rounded-md bg-slate-900 text-white disabled:opacity-60">Request re-attempt</button>
+              <button type="submit" disabled={busy === reattempt.row._id} className="px-3 py-1.5 rounded-md bg-app-primary text-white disabled:opacity-60">Request re-attempt</button>
             </div>
           </form>
         </div>

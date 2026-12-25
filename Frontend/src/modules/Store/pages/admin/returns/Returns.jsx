@@ -85,7 +85,7 @@ export default function Returns() {
       <div className="flex flex-wrap gap-2 text-sm">
         {STATUSES.map(([v, l]) => (
           <button key={v} type="button" onClick={() => { setPage(1); setStatus(v) }}
-            className={`px-3 py-1.5 rounded-full border ${status === v ? "bg-slate-900 text-white border-slate-900" : "border-slate-200 bg-white"}`}>{l}</button>
+            className={`px-3 py-1.5 rounded-full border ${status === v ? "bg-app-primary text-white border-app-primary" : "border-slate-200 bg-white"}`}>{l}</button>
         ))}
         <form className="relative ml-auto" onSubmit={(e) => { e.preventDefault(); setPage(1); setQuery(search.trim()) }}>
           <Search className="w-4 h-4 absolute left-2 top-2.5 text-slate-400" />

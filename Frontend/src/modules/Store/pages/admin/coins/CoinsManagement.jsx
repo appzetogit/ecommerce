@@ -166,11 +166,11 @@ export default function CoinsManagement() {
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-8 animate-fadeIn">
       {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-8 text-white shadow-xl">
+      <div className="relative overflow-hidden rounded-2xl bg-app-primary p-8 text-white">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-3">
-              <Coins className="w-4 h-4 text-amber-200" /> Promotional Liability Ledger
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold uppercase tracking-wider mb-3">
+              <Coins className="w-4 h-4 text-app-pop" /> Promotional Liability Ledger
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight">Platform Coins Engine</h1>
             <p className="mt-2 text-white/90 text-sm max-w-2xl leading-relaxed">
@@ -182,7 +182,7 @@ export default function CoinsManagement() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => { fetchSettings(); fetchReport(); }}
-              className="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 backdrop-blur-md text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
+              className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
             >
               <RefreshCw className={`w-4 h-4 ${reportLoading ? "animate-spin" : ""}`} />
               Sync Data
@@ -332,7 +332,7 @@ export default function CoinsManagement() {
               <Button
                 type="submit"
                 disabled={savingSettings}
-                className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white px-8 py-2.5 font-semibold rounded-xl shadow-md transition-all"
+                className="bg-app-primary hover:bg-app-primary-deep text-white px-8 py-2.5 font-semibold rounded-xl shadow-md transition-all"
               >
                 {savingSettings ? "Saving Changes..." : "Save Settings"}
               </Button>
@@ -346,11 +346,11 @@ export default function CoinsManagement() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Outstanding Liability */}
-            <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
+            <div className="bg-app-primary text-white rounded-2xl p-6 shadow-md relative overflow-hidden">
               <div className="relative z-10">
-                <p className="text-white/80 text-xs font-semibold uppercase tracking-wider">Outstanding Liability</p>
+                <p className="text-white/90 text-xs font-semibold uppercase tracking-wider">Outstanding Liability</p>
                 <h3 className="text-3xl font-extrabold mt-2">₹{report.outstandingValue.toLocaleString()}</h3>
-                <p className="text-xs text-white/80 mt-1 font-medium">{report.outstandingUsable.toLocaleString()} spendable coins in circulation</p>
+                <p className="text-xs text-white/90 mt-1 font-medium">{report.outstandingUsable.toLocaleString()} spendable coins in circulation</p>
               </div>
               <Wallet className="absolute right-4 bottom-4 w-20 h-20 text-white/10" />
             </div>

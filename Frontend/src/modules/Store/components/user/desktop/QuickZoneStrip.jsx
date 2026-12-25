@@ -14,10 +14,10 @@ export default function QuickZoneStrip() {
 
   if (isOutOfService) {
     return (
-      <div className="wh-desktop bg-app-sand" role="status">
+      <div className="wh-desktop bg-app-mist" role="status">
         <div className="mx-auto flex h-[32px] max-w-[1500px] items-center gap-2 px-[20px] text-[13px] text-app-ink">
           <span>Quick delivery isn&apos;t available at {area} yet.</span>
-          <button type="button" onClick={openLocationSelector} className="font-semibold text-app-brown hover:underline">
+          <button type="button" onClick={openLocationSelector} className="font-semibold text-app-primary hover:underline">
             Change Location
           </button>
         </div>
@@ -25,10 +25,10 @@ export default function QuickZoneStrip() {
     )
   }
   return (
-    <div className="wh-desktop bg-app-brown" role="status">
+    <div className="wh-desktop bg-app-primary" role="status">
       <div className="mx-auto flex h-[32px] max-w-[1500px] items-center gap-2 px-[20px] text-[13px] text-white">
         <span>
-          <span aria-hidden="true" className="text-app-champagne">⚡</span> Delivering to <strong className="text-app-champagne">{area}</strong> in ~{eta} min
+          <span aria-hidden="true" className="text-app-pop">⚡</span> Delivering to <strong className="text-app-pop">{area}</strong> in ~{eta} min
         </span>
         <button type="button" onClick={openLocationSelector} className="underline-offset-2 hover:underline">
           Change

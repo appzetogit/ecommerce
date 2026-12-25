@@ -132,7 +132,7 @@ export default function LocationPrompt() {
             </Button>
             <Button
               onClick={handleAllow}
-              className="flex-1 bg-wh-brand hover:opacity-90 text-wh-text"
+              className="flex-1 bg-wh-brand hover:opacity-90 text-white"
               disabled={loading}
             >
               {loading ? "Getting location..." : "Allow Location"}

@@ -1755,7 +1755,7 @@ export default function ProductsList() {
                       setBulkUploadFile(null)
                       setBulkUploadResults(null)
                     }}
-                    className="px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800"
+                    className="px-4 py-2.5 rounded-lg bg-app-primary text-white text-sm font-medium hover:bg-app-primary-deep"
                   >
                     Done
                   </button>

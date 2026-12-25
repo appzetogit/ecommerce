@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { ChevronDown, ChevronRight, Heart, MapPin, Search, ShoppingBag, User, X, Zap } from "lucide-react"
+import { brandLogoOnLight } from "@/config/brandMark"
 import { useDeliveryLocation } from "@store/context/DeliveryLocationContext"
 import { useCart } from "@store/context/CartContext"
 import { useStoreMode } from "@store/context/StoreModeContext"
@@ -21,12 +22,11 @@ import SearchSuggestions, { useSearchSuggestions, useSuggestionKeyboard } from "
 
 // The light-background logo (the footer uses it too); the business logo is
 // uploaded for dark backgrounds, so it is not used on the cream band.
-const BRAND_LOGO_ON_LIGHT = "/brand/logo-on-light.png"
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
 // A header action (location, profile, wishlist, bag): icon over a small label.
-const actionItem = `flex min-w-[58px] flex-col items-center justify-center gap-1 px-2 text-app-ink transition-colors hover:text-app-brown ${focusRing}`
+const actionItem = `flex min-w-[58px] flex-col items-center justify-center gap-1 px-2 text-app-ink transition-colors hover:text-app-primary ${focusRing}`
 
 const isSignedIn = () => {
   try {
@@ -62,7 +62,7 @@ function AccountMenu({ firstName, signedIn, storePath }) {
       ]
     : [["Sign in", "/auth/login"]]
 
-  const menuItem = "block rounded-lg px-3 py-2 text-[13px] text-app-ink transition-colors hover:bg-app-tint hover:text-app-brown"
+  const menuItem = "block rounded-lg px-3 py-2 text-[13px] text-app-ink transition-colors hover:bg-app-tint hover:text-app-primary"
 
   return (
     <div
@@ -91,7 +91,7 @@ function AccountMenu({ firstName, signedIn, storePath }) {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 w-60 rounded-b-2xl border border-app-line bg-white p-2 text-app-ink shadow-[0_12px_32px_rgba(25,20,17,0.14)]"
+          className="absolute right-0 top-full z-50 w-60 rounded-b-2xl border border-app-line bg-white p-2 text-app-ink shadow-[0_12px_32px_rgba(3,42,39,0.14)]"
         >
           <p className="px-3 pb-2 pt-1 text-[12px] text-app-muted">
             {signedIn ? `Hello, ${firstName || "there"}` : "Sign in to see orders, coins and your wallet."}
@@ -144,7 +144,7 @@ export function CategoryDrawer({ open, onClose, tree, storePath, brandName }) {
 
   if (!open) return null
 
-  const row = "hover:bg-app-tint hover:text-app-brown transition-colors"
+  const row = "hover:bg-app-tint hover:text-app-primary transition-colors"
 
   return (
     <div className="fixed inset-0 z-[60] font-app" role="dialog" aria-modal="true" aria-label="All categories">
@@ -163,7 +163,7 @@ export function CategoryDrawer({ open, onClose, tree, storePath, brandName }) {
         }`}
       >
         {/* The band carries the header's cream, so the drawer reads as part of it. */}
-        <div className="flex h-[60px] items-center justify-between gap-2 border-b border-app-line bg-[linear-gradient(180deg,#F1E4D6_0%,#F8F1EA_100%)] px-5">
+        <div className="flex h-[60px] items-center justify-between gap-2 border-b border-app-line bg-[linear-gradient(180deg,#DDF3F1_0%,#F2FAF9_100%)] px-5">
           <span className="truncate text-[16px] font-bold">Hello, shop {brandName}</span>
           <button
             type="button"
@@ -175,7 +175,7 @@ export function CategoryDrawer({ open, onClose, tree, storePath, brandName }) {
           </button>
         </div>
         <nav className="flex-1 overflow-y-auto py-2">
-          <h2 className="px-5 pb-1 pt-3 font-app-display text-[24px] font-bold text-app-brown">Shop by Category</h2>
+          <h2 className="px-5 pb-1 pt-3 font-app-display text-[24px] font-bold text-app-primary">Shop by Category</h2>
           <ul>
             {tree.map((c) => (
               <li key={c.id}>
@@ -241,7 +241,7 @@ function IconLink({ to, label, icon: Icon, badge = 0, caption, onClick, asButton
         {badge > 0 ? (
           <span
             key={badge}
-            className="wh-pop absolute -right-2.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#E8772E] px-1 text-[10px] font-bold leading-none text-white"
+            className="wh-pop absolute -right-2.5 -top-1.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-app-pop px-1 text-[10px] font-bold leading-none text-app-ink"
           >
             {countLabel(badge)}
           </span>
@@ -262,10 +262,10 @@ function IconLink({ to, label, icon: Icon, badge = 0, caption, onClick, asButton
   )
 }
 
-const menuRow = "block rounded-lg px-3 py-2 text-[13.5px] text-app-ink transition-colors hover:bg-app-tint hover:text-app-brown"
+const menuRow = "block rounded-lg px-3 py-2 text-[13.5px] text-app-ink transition-colors hover:bg-app-tint hover:text-app-primary"
 
 // Bold uppercase category links with an orange bar that grows in on hover.
-const navLink = `relative flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-app-ink transition-colors hover:text-app-brown after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-[#E8772E] after:transition-transform after:duration-200 hover:after:scale-x-100 ${focusRing}`
+const navLink = `relative flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.06em] text-app-ink transition-colors hover:text-app-primary after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-[#00A6A6] after:transition-transform after:duration-200 hover:after:scale-x-100 ${focusRing}`
 
 /**
  * How many main categories sit in the bar at this window width; the rest go
@@ -297,7 +297,7 @@ function NavCategory({ cat, to, current, open, onOpen, onClose, storePath }) {
         aria-haspopup={hasPanel ? "true" : undefined}
         aria-expanded={hasPanel ? open : undefined}
         onFocus={() => onOpen(hasPanel ? cat.id : null)}
-        className={`${navLink} ${current || open ? "text-app-brown after:scale-x-100" : ""}`}
+        className={`${navLink} ${current || open ? "text-app-primary after:scale-x-100" : ""}`}
       >
         {cat.name}
       </Link>
@@ -305,11 +305,11 @@ function NavCategory({ cat, to, current, open, onOpen, onClose, storePath }) {
         <div
           role="region"
           aria-label={`${cat.name} categories`}
-          className="absolute inset-x-0 top-full z-50 border-t border-app-line bg-white shadow-[0_18px_40px_rgba(25,20,17,0.12)]"
+          className="absolute inset-x-0 top-full z-50 border-t border-app-line bg-white shadow-[0_18px_40px_rgba(3,42,39,0.12)]"
         >
           <div className="mx-auto flex max-w-[1400px] gap-10 px-10 py-7">
             <div className="min-w-[220px]">
-              <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-[#E8772E]">{cat.name}</p>
+              <p className="mb-3 text-[13px] font-bold uppercase tracking-[0.08em] text-app-primary">{cat.name}</p>
               <ul className="grid grid-flow-col grid-rows-[repeat(8,auto)] gap-x-12 gap-y-2.5">
                 {cat.children.map((s) => (
                   <li key={s.id}>
@@ -326,7 +326,7 @@ function NavCategory({ cat, to, current, open, onOpen, onClose, storePath }) {
               <Link
                 to={to}
                 onClick={onClose}
-                className={`mt-5 inline-flex items-center gap-1 text-[13px] font-bold text-app-brown hover:underline ${focusRing}`}
+                className={`mt-5 inline-flex items-center gap-1 text-[13px] font-bold text-app-primary hover:underline ${focusRing}`}
               >
                 View all {cat.name} <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </Link>
@@ -353,14 +353,14 @@ function MoreMenu({ cats, open, onOpen, onClose, storePath, brandName }) {
         aria-expanded={open}
         onClick={() => (open ? onClose() : onOpen("__more"))}
         onFocus={() => onOpen("__more")}
-        className={`${navLink} gap-0.5 ${open ? "text-app-brown after:scale-x-100" : ""}`}
+        className={`${navLink} gap-0.5 ${open ? "text-app-primary after:scale-x-100" : ""}`}
       >
         More <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
       {open ? (
         <div
           role="menu"
-          className="absolute left-0 top-full z-50 w-60 rounded-b-2xl border border-t-0 border-app-line bg-white p-2 shadow-[0_18px_40px_rgba(25,20,17,0.12)]"
+          className="absolute left-0 top-full z-50 w-60 rounded-b-2xl border border-t-0 border-app-line bg-white p-2 shadow-[0_18px_40px_rgba(3,42,39,0.12)]"
         >
           {cats.map((c) => (
             <Link key={c.id} role="menuitem" to={storePath(`/category/${c.slug}`)} onClick={onClose} className={menuRow}>
@@ -396,7 +396,7 @@ export default function DesktopHeader({ desktopOnly = false }) {
   const { getCartCount } = useCart()
   const { userProfile } = useProfile()
   const { openLocationSelector } = useLocationSelector()
-  const { brandName } = useBusinessSettings()
+  const { brandName, settings } = useBusinessSettings()
   const { categories, tree } = usePublicCategories(zoneId)
   const quickCart = useQuickCartPanel()
   const [q, setQ] = useState("")
@@ -486,7 +486,7 @@ export default function DesktopHeader({ desktopOnly = false }) {
   return (
     // desktopOnly: on phones MobileHeader / QuickMobileHeader take over.
     <header
-      className={`wh-desktop sticky top-0 z-50 border-b border-app-line bg-white font-app text-app-ink shadow-[0_4px_14px_rgba(25,20,17,0.05)] ${desktopOnly ? "hidden lg:block" : ""}`}
+      className={`wh-desktop sticky top-0 z-50 border-b border-app-line bg-white font-app text-app-ink shadow-[0_4px_14px_rgba(3,42,39,0.05)] ${desktopOnly ? "hidden lg:block" : ""}`}
       onKeyDown={(e) => {
         if (e.key === "Escape") setOpenNav(null)
       }}
@@ -499,12 +499,12 @@ export default function DesktopHeader({ desktopOnly = false }) {
           aria-label={`${brandName} home`}
         >
           {logoFailed ? (
-            <span className="font-app-display text-[24px] font-bold text-app-brown">{brandName}</span>
+            <span className="font-app-display text-[24px] font-bold text-app-primary">{brandName}</span>
           ) : (
             <img
-              src={BRAND_LOGO_ON_LIGHT}
+              src={brandLogoOnLight(settings || undefined)}
               alt={brandName}
-              className="h-[48px] w-auto max-w-[140px] object-contain"
+              className="h-[56px] w-auto max-w-[170px] object-contain"
               onError={() => setLogoFailed(true)}
             />
           )}
@@ -540,7 +540,7 @@ export default function DesktopHeader({ desktopOnly = false }) {
         </nav>
 
         <form role="search" onSubmit={search.submit} ref={search.boxRef} className="relative ml-auto min-w-[160px] max-w-[420px] flex-1">
-          <div className="flex h-[42px] w-full items-center rounded-lg border border-transparent bg-[#F5F2EF] transition-colors focus-within:border-app-brown/50 focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(88,50,29,0.08)]">
+          <div className="flex h-[42px] w-full items-center rounded-lg border border-transparent bg-[#EAF6F5] transition-colors focus-within:border-app-primary/50 focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(0,115,115,0.08)]">
             <Search className="ml-3.5 h-[18px] w-[18px] shrink-0 text-app-muted" aria-hidden="true" />
             <div className="relative h-full min-w-0 flex-1">
               <label className="sr-only" htmlFor="wh-search-q">
@@ -586,7 +586,7 @@ export default function DesktopHeader({ desktopOnly = false }) {
         </form>
 
         {/* Shop | Quick: two segments, the active store in brown. */}
-        <div role="group" aria-label="Choose store" className="flex shrink-0 items-center rounded-full bg-[#F5F2EF] p-[3px] text-[12px] font-bold">
+        <div role="group" aria-label="Choose store" className="flex shrink-0 items-center rounded-full bg-[#EAF6F5] p-[3px] text-[12px] font-bold">
           <button
             type="button"
             onClick={() => {
@@ -595,7 +595,7 @@ export default function DesktopHeader({ desktopOnly = false }) {
             aria-pressed={!isQuick}
             aria-label={isQuick ? "Switch to Shop" : "Shop (current store)"}
             className={`flex items-center rounded-full px-3 py-1.5 transition-colors ${
-              !isQuick ? "bg-app-brown text-white shadow-sm" : "text-app-muted hover:text-app-brown"
+              !isQuick ? "bg-app-primary text-white shadow-sm" : "text-app-muted hover:text-app-primary"
             } ${focusRing}`}
           >
             Shop
@@ -608,10 +608,10 @@ export default function DesktopHeader({ desktopOnly = false }) {
             aria-pressed={isQuick}
             aria-label={isQuick ? "Quick (current store)" : "Switch to Quick delivery"}
             className={`flex items-center gap-1 rounded-full px-3 py-1.5 transition-colors ${
-              isQuick ? "bg-app-brown text-white shadow-sm" : "text-app-muted hover:text-app-brown"
+              isQuick ? "bg-app-primary text-white shadow-sm" : "text-app-muted hover:text-app-primary"
             } ${focusRing}`}
           >
-            <Zap className="h-3.5 w-3.5 text-[#E8772E]" fill="currentColor" aria-hidden="true" />
+            <Zap className={`h-3.5 w-3.5 ${isQuick ? "text-app-pop" : "text-app-primary"}`} fill="currentColor" aria-hidden="true" />
             Quick
           </button>
         </div>

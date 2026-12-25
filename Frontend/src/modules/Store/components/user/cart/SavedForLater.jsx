@@ -156,7 +156,7 @@ export default function SavedForLater({ variant = "mobile", className = "" }) {
             <li key={row.id} className={`flex items-start gap-3 ${desktop ? "py-4" : "py-2.5"}`}>
               <Link
                 to={storePath(`/product/${row.productId}`)}
-                className={`flex shrink-0 items-center justify-center overflow-hidden focus-visible:outline-2 ${desktop ? "h-[104px] w-[96px] rounded-[12px] bg-app-alt focus-visible:outline-app-brown" : "h-[68px] w-[64px] rounded-[10px] bg-app-alt focus-visible:outline-app-brown"}`}
+                className={`flex shrink-0 items-center justify-center overflow-hidden focus-visible:outline-2 ${desktop ? "h-[104px] w-[96px] rounded-[12px] bg-app-alt focus-visible:outline-app-primary" : "h-[68px] w-[64px] rounded-[10px] bg-app-alt focus-visible:outline-app-primary"}`}
               >
                 {row.image ? (
                   <img src={row.image} alt={row.name} loading="lazy" className="h-full w-full object-contain" />
@@ -182,8 +182,8 @@ export default function SavedForLater({ variant = "mobile", className = "" }) {
                     disabled={!row.available || busyId === row.id}
                     onClick={() => moveToCart(row)}
                     className={desktop
-                      ? "rounded-lg border-[1.2px] border-app-brown px-3.5 py-1.5 text-[12px] font-bold text-app-brown hover:bg-app-tint disabled:cursor-not-allowed disabled:border-[#BDB5AE] disabled:text-[#BDB5AE] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-app-brown"
-                      : "rounded-lg border-[1.2px] border-app-brown px-3 py-1 text-[11.5px] font-bold text-app-brown disabled:cursor-not-allowed disabled:border-[#BDB5AE] disabled:text-[#BDB5AE]"}
+                      ? "rounded-lg border-[1.2px] border-app-primary px-3.5 py-1.5 text-[12px] font-bold text-app-primary hover:bg-app-tint disabled:cursor-not-allowed disabled:border-[#A3BFBD] disabled:text-[#A3BFBD] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-app-primary"
+                      : "rounded-lg border-[1.2px] border-app-primary px-3 py-1 text-[11.5px] font-bold text-app-primary disabled:cursor-not-allowed disabled:border-[#A3BFBD] disabled:text-[#A3BFBD]"}
                   >
                     Move to Cart
                   </button>
@@ -192,7 +192,7 @@ export default function SavedForLater({ variant = "mobile", className = "" }) {
                     disabled={busyId === row.id}
                     onClick={() => remove(row)}
                     className={desktop
-                      ? "text-[12px] font-semibold text-app-ink hover:underline disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-app-brown dark:text-gray-300"
+                      ? "text-[12px] font-semibold text-app-ink hover:underline disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-app-primary dark:text-gray-300"
                       : "text-[11.5px] font-medium text-[#222222] disabled:opacity-50 dark:text-gray-300"}
                   >
                     Remove

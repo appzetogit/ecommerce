@@ -56,7 +56,7 @@ function chipToneFor(order) {
   const bucket = orderBucket(order)
   if (bucket === "Cancelled") return { bg: "bg-[#FFEAED]", fg: "text-[#E11D48]", dot: "bg-[#E11D48]", Icon: X }
   if (bucket === "Delivered") return { bg: "bg-[#DCFCE7]", fg: "text-[#16A34A]", dot: "bg-[#16A34A]", Icon: Check }
-  if (bucket === "Shipped") return { bg: "bg-[#FFEDD5]", fg: "text-[#EA580C]", dot: "bg-[#EA580C]", Icon: Truck }
+  if (bucket === "Shipped") return { bg: "bg-[#FFFBC2]", fg: "text-[#007373]", dot: "bg-[#007373]", Icon: Truck }
   return { bg: "bg-[#FEF3C7]", fg: "text-[#D97706]", dot: "bg-[#D97706]", Icon: Clock }
 }
 
@@ -110,7 +110,8 @@ export default function Orders() {
     const elapsedMinutes = Math.floor((now - createdAt) / (1000 * 60))
 
     // Get max ETA (use eta.max if available, otherwise estimatedDeliveryTime)
-    const maxETA = order.eta?.max || order.estimatedDeliveryTime || 30
+    const maxETA = order.eta?.max || order.estimatedDeliveryTime
+    if (!maxETA) return null
     const remainingMinutes = Math.max(0, maxETA - elapsedMinutes)
 
     return remainingMinutes > 0 ? remainingMinutes : null
@@ -386,8 +387,8 @@ export default function Orders() {
         isSellerCancelled: isSellerCancelled,
         isUserCancelled: isUserCancelled,
         cancelledBy: order.cancelledBy,
-        eta: order.eta || { min: order.estimatedDeliveryTime || 30, max: order.estimatedDeliveryTime || 30 },
-        estimatedDeliveryTime: order.estimatedDeliveryTime || 30,
+        eta: order.eta || null,
+        estimatedDeliveryTime: order.estimatedDeliveryTime || null,
         preparationTime: order.preparationTime || 0,
         deliveredAt: order.deliveredAt || null,
         deliveryPartnerId: order.deliveryPartnerId?._id || order.deliveryPartnerId || null,
@@ -714,26 +715,26 @@ Order again from this seller in the ${companyName} app.`
   const pageHeader = (subtitle) => (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-app-display text-[38px] font-bold leading-none text-app-brown-deep dark:text-white">My Orders</h1>
+        <h1 className="font-app-display text-[38px] font-bold leading-none text-app-primary-deep dark:text-white">My Orders</h1>
         <p className="mt-2 text-[14px] font-medium text-app-muted">{subtitle}</p>
       </div>
       {orders.length > 0 ? (
-        <label className="flex h-[46px] w-full max-w-[380px] items-center gap-2 rounded-[14px] border border-app-line bg-white px-[14px] shadow-[0_1px_6px_rgba(0,0,0,0.024)] focus-within:border-app-brown dark:border-gray-800 dark:bg-[#1a1a1a]">
-          <Search className="h-5 w-5 shrink-0 text-[#9E958E]" aria-hidden="true" />
+        <label className="flex h-[46px] w-full max-w-[380px] items-center gap-2 rounded-[14px] border border-app-line bg-white px-[14px] shadow-[0_1px_6px_rgba(0,0,0,0.024)] focus-within:border-app-primary dark:border-gray-800 dark:bg-[#1a1a1a]">
+          <Search className="h-5 w-5 shrink-0 text-[#6B8583]" aria-hidden="true" />
           <input
             type="search"
             placeholder="Search by store or product"
             aria-label="Search orders"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="min-w-0 flex-1 bg-transparent text-[13.5px] text-app-ink outline-none placeholder:text-[#A79C94] dark:text-gray-100"
+            className="min-w-0 flex-1 bg-transparent text-[13.5px] text-app-ink outline-none placeholder:text-[#6B8583] dark:text-gray-100"
           />
           {searchQuery ? (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               aria-label="Clear search"
-              className="flex h-6 w-6 items-center justify-center rounded-full text-[#9E958E] hover:bg-app-alt"
+              className="flex h-6 w-6 items-center justify-center rounded-full text-[#6B8583] hover:bg-app-alt"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -745,7 +746,7 @@ Order again from this seller in the ${companyName} app.`
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-app-cream pb-12 font-app dark:bg-[#0a0a0a]">
+      <div className="min-h-screen bg-app-page pb-12 font-app dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-5xl px-8 pt-8">
           {pageHeader("Track, manage and buy again")}
           <div className="mt-6 space-y-4" role="status" aria-label="Loading orders">
@@ -771,18 +772,18 @@ Order again from this seller in the ${companyName} app.`
 
   if (orders.length === 0) {
     return (
-      <div className="min-h-screen bg-app-cream pb-12 font-app dark:bg-[#0a0a0a]">
+      <div className="min-h-screen bg-app-page pb-12 font-app dark:bg-[#0a0a0a]">
         <div className="mx-auto max-w-5xl px-8 pt-8">
           {pageHeader("Track, manage and buy again")}
           <div className="mt-6 flex flex-col items-center rounded-[18px] border border-app-line bg-white px-6 py-14 text-center dark:border-gray-800 dark:bg-[#1a1a1a]">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-app-sand">
-              <Package className="h-8 w-8 text-app-brown" aria-hidden="true" />
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-app-mist">
+              <Package className="h-8 w-8 text-app-primary" aria-hidden="true" />
             </span>
-            <p className="mt-4 text-[18px] font-bold text-app-brown-deep dark:text-white">No orders yet</p>
+            <p className="mt-4 text-[18px] font-bold text-app-primary-deep dark:text-white">No orders yet</p>
             <p className="mt-1 text-[13px] text-app-muted">You haven&apos;t placed any orders yet</p>
             <Link
               to="/"
-              className="mt-5 flex h-[42px] items-center rounded-[20px] bg-app-brown px-7 text-[14px] font-bold text-white hover:bg-app-brown-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+              className="mt-5 flex h-[42px] items-center rounded-[20px] bg-app-primary px-7 text-[14px] font-bold text-white hover:bg-app-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
             >
               Start Shopping
             </Link>
@@ -800,7 +801,7 @@ Order again from this seller in the ${companyName} app.`
   }, { All: orders.length })
 
   return (
-    <div className="min-h-screen bg-app-cream pb-12 font-app dark:bg-[#0a0a0a]">
+    <div className="min-h-screen bg-app-page pb-12 font-app dark:bg-[#0a0a0a]">
       <div className="mx-auto max-w-5xl px-8 pt-8">
         {pageHeader(`${orders.length} order${orders.length === 1 ? "" : "s"} · Track, manage and buy again`)}
 
@@ -813,8 +814,8 @@ Order again from this seller in the ${companyName} app.`
               role="tab"
               aria-selected={statusTab === t}
               onClick={() => setStatusTab(t)}
-              className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown ${
-                statusTab === t ? "bg-app-brown text-white" : "bg-app-sand text-app-brown-deep hover:bg-app-tint-strong"
+              className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary ${
+                statusTab === t ? "bg-app-primary text-white" : "bg-app-mist text-app-primary-deep hover:bg-app-tint-strong"
               }`}
             >
               {t}
@@ -829,17 +830,17 @@ Order again from this seller in the ${companyName} app.`
         <div className="mt-5 space-y-4">
           {shownOrders.length === 0 ? (
             <div className="flex flex-col items-center rounded-[18px] border border-app-line bg-white px-6 py-12 text-center dark:border-gray-800 dark:bg-[#1a1a1a]">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-app-sand">
-                <Package className="h-7 w-7 text-app-brown" aria-hidden="true" />
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-app-mist">
+                <Package className="h-7 w-7 text-app-primary" aria-hidden="true" />
               </span>
-              <p className="mt-3 text-[16px] font-bold text-app-brown-deep dark:text-white">
+              <p className="mt-3 text-[16px] font-bold text-app-primary-deep dark:text-white">
                 {searchQuery.trim() ? "No orders found matching your search" : `Nothing ${statusTab.toLowerCase()} right now`}
               </p>
               {searchQuery.trim() ? (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mt-4 h-[38px] rounded-[20px] border-[1.2px] border-app-brown px-5 text-[13px] font-bold text-app-brown hover:bg-app-tint"
+                  className="mt-4 h-[38px] rounded-[20px] border-[1.2px] border-app-primary px-5 text-[13px] font-bold text-app-primary hover:bg-app-tint"
                 >
                   Clear search
                 </button>
@@ -884,12 +885,12 @@ Order again from this seller in the ${companyName} app.`
               const qty = (order.items || []).reduce((n, item) => n + (Number(item.quantity) || 1), 0)
 
               return (
-                <article key={order.id} className="relative rounded-[18px] border border-[#EFE8E2] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:border-gray-800 dark:bg-[#1a1a1a]">
+                <article key={order.id} className="relative rounded-[18px] border border-[#CFE5E3] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:border-gray-800 dark:bg-[#1a1a1a]">
                   <div className="flex gap-5">
                     {/* Photo */}
                     <Link
                       to={`/orders/${order.id}`}
-                      className="relative h-[110px] w-[96px] shrink-0 overflow-hidden rounded-[14px] bg-app-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+                      className="relative h-[110px] w-[96px] shrink-0 overflow-hidden rounded-[14px] bg-app-alt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
                       aria-label={`View order from ${order.seller}`}
                     >
                       <img
@@ -924,12 +925,12 @@ Order again from this seller in the ${companyName} app.`
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-app-muted">
                         <span className="inline-flex min-w-0 items-center gap-1">
                           <Store className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span className="truncate font-semibold text-app-brown-deep dark:text-gray-200">{order.seller}</span>
+                          <span className="truncate font-semibold text-app-primary-deep dark:text-gray-200">{order.seller}</span>
                         </span>
                         <span aria-hidden="true">·</span>
                         <span className="truncate">{location}</span>
                         {order.sellerId && (
-                          <Link to={`/sellers/${order.sellerId}`} className="font-semibold text-app-brown hover:underline">
+                          <Link to={`/sellers/${order.sellerId}`} className="font-semibold text-app-primary hover:underline">
                             Visit store
                           </Link>
                         )}
@@ -949,7 +950,7 @@ Order again from this seller in the ${companyName} app.`
                         onClick={() => toggleMenuForOrder(order.id)}
                         aria-label="More actions"
                         aria-expanded={activeMenuOrderId === order.id}
-                        className="-mr-1.5 -mt-1.5 rounded-full p-1.5 text-[#9E958E] transition-colors hover:bg-app-alt"
+                        className="-mr-1.5 -mt-1.5 rounded-full p-1.5 text-[#6B8583] transition-colors hover:bg-app-alt"
                       >
                         <MoreVertical className="h-5 w-5" />
                       </button>
@@ -985,7 +986,7 @@ Order again from this seller in the ${companyName} app.`
 
                   {/* Items and bill, folded away */}
                   <details className="group mt-4 rounded-[14px] bg-app-tint px-4 py-2.5 dark:bg-[#222]">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[12.5px] font-semibold text-app-brown [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-[12.5px] font-semibold text-app-primary [&::-webkit-details-marker]:hidden">
                       <span>
                         {itemCount} item{itemCount === 1 ? "" : "s"} · Payment: {order.paymentMethodText}
                       </span>
@@ -1042,7 +1043,7 @@ Order again from this seller in the ${companyName} app.`
                           <span className="font-medium text-app-ink dark:text-gray-200">{order.deliveryFee > 0 ? `₹${order.deliveryFee.toFixed(2)}` : "Free"}</span>
                         </div>
                         {order.quickDeliveryFee > 0 && (
-                          <div className="flex justify-between font-semibold text-app-brown"><span>Quick Mode</span><span>{"₹"}{order.quickDeliveryFee.toFixed(2)}</span></div>
+                          <div className="flex justify-between font-semibold text-app-primary"><span>Quick Mode</span><span>{"₹"}{order.quickDeliveryFee.toFixed(2)}</span></div>
                         )}
                         {order.packagingFee > 0 && (
                           <div className="flex justify-between"><span className="text-app-muted">Packaging</span><span className="font-medium text-app-ink dark:text-gray-200">{"₹"}{order.packagingFee.toFixed(2)}</span></div>
@@ -1094,11 +1095,11 @@ Order again from this seller in the ${companyName} app.`
                       ) : isDelivered && order.sellerRating && (!order.deliveryPartnerId || order.deliveryPartnerRating) ? (
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-app-ink dark:text-gray-200">You Rated</span>
-                          <span className="flex h-5 items-center gap-0.5 rounded bg-app-brown px-1.5 text-[10.5px] font-semibold text-white">
+                          <span className="flex h-5 items-center gap-0.5 rounded bg-app-primary px-1.5 text-[10.5px] font-semibold text-white">
                             Seller {order.sellerRating}<Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                           </span>
                           {order.deliveryPartnerId && (
-                            <span className="flex h-5 items-center gap-0.5 rounded bg-app-brown-mid px-1.5 text-[10.5px] font-semibold text-white">
+                            <span className="flex h-5 items-center gap-0.5 rounded bg-app-primary-mid px-1.5 text-[10.5px] font-semibold text-white">
                               Delivery {order.deliveryPartnerRating}<Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
                             </span>
                           )}
@@ -1107,7 +1108,7 @@ Order again from this seller in the ${companyName} app.`
                         <button
                           type="button"
                           onClick={() => handleOpenRating(order)}
-                          className="inline-flex items-center gap-1 font-semibold text-app-brown hover:underline"
+                          className="inline-flex items-center gap-1 font-semibold text-app-primary hover:underline"
                         >
                           <Star className="h-3.5 w-3.5" aria-hidden="true" />
                           Rate seller &amp; delivery
@@ -1115,13 +1116,13 @@ Order again from this seller in the ${companyName} app.`
                       ) : (
                         <div>
                           {order.status === 'pending_payment' ? (
-                            <Link to={`/orders/${order.id}`} className="font-semibold text-app-brown underline-offset-2 hover:underline">
+                            <Link to={`/orders/${order.id}`} className="font-semibold text-app-primary underline-offset-2 hover:underline">
                               Payment pending — complete it now
                             </Link>
                           ) : null}
                           {/* Countdown Timer */}
                           {countdowns[order.id] && countdowns[order.id] > 0 && (
-                            <p className="mt-0.5 flex items-center gap-1 font-medium text-app-brown">
+                            <p className="mt-0.5 flex items-center gap-1 font-medium text-app-primary">
                               <Clock size={12} aria-hidden="true" />
                               <span>{countdowns[order.id]} min{countdowns[order.id] !== 1 ? 's' : ''} remaining</span>
                             </p>
@@ -1135,7 +1136,7 @@ Order again from this seller in the ${companyName} app.`
                         <button
                           type="button"
                           onClick={() => handleReorder(order)}
-                          className="flex h-[38px] items-center gap-1.5 rounded-[20px] border-[1.2px] border-[#4A2C19] px-4 text-[13px] font-bold text-[#4A2C19] transition-colors hover:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown dark:border-gray-500 dark:text-gray-200"
+                          className="flex h-[38px] items-center gap-1.5 rounded-[20px] border-[1.2px] border-[#04504E] px-4 text-[13px] font-bold text-[#04504E] transition-colors hover:bg-app-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary dark:border-gray-500 dark:text-gray-200"
                         >
                           <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                           Buy Again
@@ -1143,7 +1144,7 @@ Order again from this seller in the ${companyName} app.`
                       )}
                       <Link
                         to={`/orders/${order.id}`}
-                        className="flex h-[38px] items-center gap-1 rounded-[20px] bg-[#4A2C19] px-5 text-[13px] font-bold text-white transition-colors hover:bg-app-brown-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+                        className="flex h-[38px] items-center gap-1 rounded-[20px] bg-[#04504E] px-5 text-[13px] font-bold text-white transition-colors hover:bg-app-primary-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
                       >
                         View Details
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1167,7 +1168,7 @@ Order again from this seller in the ${companyName} app.`
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 animate-in fade-in duration-200">
           <div className="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-300 font-app">
             {/* Header with gradient */}
-            <div className="bg-gradient-to-r from-app-brown to-app-brown-mid px-6 py-5">
+            <div className="bg-gradient-to-r from-app-primary to-app-primary-mid px-6 py-5">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <Star className="w-5 h-5 fill-white" />
@@ -1214,7 +1215,7 @@ Order again from this seller in the ${companyName} app.`
                   rows={2}
                   value={sellerFeedbackText}
                   onChange={(e) => setSellerFeedbackText(e.target.value)}
-                  className="w-full rounded-xl border-2 border-gray-200 dark:border-zinc-800 bg-transparent px-4 py-2 text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-app-brown/30 focus:border-app-brown resize-none transition-all"
+                  className="w-full rounded-xl border-2 border-gray-200 dark:border-zinc-800 bg-transparent px-4 py-2 text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-app-primary/30 focus:border-app-primary resize-none transition-all"
                   placeholder="Seller feedback (optional)"
                 />
               </div>
@@ -1248,7 +1249,7 @@ Order again from this seller in the ${companyName} app.`
                     rows={2}
                     value={deliveryFeedbackText}
                     onChange={(e) => setDeliveryFeedbackText(e.target.value)}
-                    className="w-full rounded-xl border-2 border-gray-200 dark:border-zinc-800 bg-transparent px-4 py-2 text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-app-brown/30 focus:border-app-brown resize-none transition-all"
+                    className="w-full rounded-xl border-2 border-gray-200 dark:border-zinc-800 bg-transparent px-4 py-2 text-sm text-gray-800 dark:text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-app-primary/30 focus:border-app-primary resize-none transition-all"
                     placeholder="Delivery partner feedback (optional)"
                   />
                 </div>
@@ -1259,7 +1260,7 @@ Order again from this seller in the ${companyName} app.`
                 type="button"
                 disabled={ratingSubmitDisabled}
                 onClick={handleSubmitRating}
-                className="w-full rounded-xl bg-app-brown text-white text-base font-bold py-3.5 hover:bg-app-brown-deep disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-[0_12px_24px_rgba(88,50,29,0.25)]"
+                className="w-full rounded-xl bg-app-primary text-white text-base font-bold py-3.5 hover:bg-app-primary-deep disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-[0_12px_24px_rgba(0,115,115,0.25)]"
               >
                 {submittingRating ? (
                   <>
@@ -1311,7 +1312,7 @@ Order again from this seller in the ${companyName} app.`
                 <button
                   type="button"
                   onClick={handleSystemShareFromModal}
-                  className="w-full rounded-2xl bg-app-brown px-4 py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 hover:bg-app-brown-deep transition-colors"
+                  className="w-full rounded-2xl bg-app-primary px-4 py-3 text-sm font-semibold text-white flex items-center justify-center gap-2 hover:bg-app-primary-deep transition-colors"
                 >
                   <Share2 className="w-4 h-4" />
                   Share via Apps

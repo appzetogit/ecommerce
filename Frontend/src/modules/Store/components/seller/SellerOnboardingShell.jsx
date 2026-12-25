@@ -39,21 +39,21 @@ export default function SellerOnboardingShell({
 
   return (
     <div
-      className="min-h-screen w-full bg-[#F0F2F5]"
+      className="min-h-screen w-full bg-app-page"
       style={{ fontFamily: ONBOARDING_FONT }}
     >
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[400px] flex-col border-r border-gray-200/80 xl:w-[440px] lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[400px] flex-col border-r border-app-line xl:w-[440px] lg:flex">
         <div className="flex h-full min-h-0 flex-col">
           <div className="min-h-0 flex-1 overflow-hidden">
             <SellerPartnerHero compact themeColor={SELLER_BRAND} />
           </div>
-          <div className="shrink-0 border-t border-white/10 bg-[#0f0b14] px-6 py-6 xl:px-8">
+          <div className="shrink-0 border-t border-white/10 bg-app-primary-darker px-6 py-6 xl:px-8">
             <div className="mb-5 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80">
                 Current step
               </p>
               <p className="mt-1 text-lg font-semibold text-white">{activeStep?.title}</p>
-              <p className="mt-0.5 text-xs text-white/60">{activeStep?.subtitle}</p>
+              <p className="mt-0.5 text-xs text-white/80">{activeStep?.subtitle}</p>
             </div>
             <OnboardingProgressBarVertical currentStep={step} />
           </div>
@@ -61,20 +61,20 @@ export default function SellerOnboardingShell({
       </aside>
 
       <div className="flex min-h-screen min-w-0 flex-col lg:ml-[400px] lg:h-screen lg:overflow-hidden xl:ml-[440px]">
-        <header className="sticky top-0 z-30 border-b border-gray-200 bg-white/95 backdrop-blur-md lg:hidden">
+        <header className="sticky top-0 z-30 border-b border-app-line bg-white/95 backdrop-blur-md lg:hidden">
           <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
             <div className="flex min-w-0 items-center gap-2">
               <button
                 type="button"
                 onClick={onBack}
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-gray-600 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wh-brand/30"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl text-app-muted transition-colors hover:bg-app-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wh-brand/30"
                 aria-label={step > 1 ? "Go back" : "Close onboarding"}
               >
                 {step > 1 ? <ChevronLeft className="h-5 w-5" /> : <X className="h-5 w-5" />}
               </button>
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-gray-900">Store onboarding</p>
-                <p className="truncate text-xs text-gray-500">{activeStep?.title}</p>
+                <p className="truncate text-sm font-semibold text-app-ink">Store onboarding</p>
+                <p className="truncate text-xs text-app-muted">{activeStep?.title}</p>
               </div>
             </div>
 
@@ -105,20 +105,20 @@ export default function SellerOnboardingShell({
             </div>
           </div>
 
-          <div className="border-t border-gray-100 px-4 pb-4 pt-3 sm:px-6">
+          <div className="border-t border-app-line px-4 pb-4 pt-3 sm:px-6">
             <OnboardingProgressBarHorizontal currentStep={step} />
           </div>
         </header>
 
-        <header className="hidden shrink-0 items-center justify-between border-b border-gray-200 bg-white px-8 py-5 lg:flex xl:px-10">
+        <header className="hidden shrink-0 items-center justify-between border-b border-app-line bg-white px-8 py-5 lg:flex xl:px-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-app-muted">
               Step {step} of {ONBOARDING_STEPS.length}
             </p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-gray-900">
+            <h1 className="mt-1 font-app-display text-[28px] font-extrabold leading-tight text-app-ink">
               {activeStep?.title}
             </h1>
-            <p className="mt-1 text-sm text-gray-500">{activeStep?.subtitle}</p>
+            <p className="mt-1 text-sm text-app-muted">{activeStep?.subtitle}</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -153,9 +153,9 @@ export default function SellerOnboardingShell({
         >
           <div className="mx-auto w-full max-w-3xl space-y-5">
             {loading ? (
-              <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-gray-200 bg-white py-20 shadow-sm">
-                <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-gray-200 border-t-wh-brand" />
-                <p className="text-sm font-medium text-gray-500">Loading your onboarding details...</p>
+              <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-app-line bg-white py-20 shadow-sm">
+                <div className="h-10 w-10 animate-spin rounded-full border-[3px] border-app-line border-t-wh-brand" />
+                <p className="text-sm font-medium text-app-muted">Loading your onboarding details...</p>
               </div>
             ) : (
               <div className={!isEditing ? "pointer-events-none select-none opacity-95" : ""}>
@@ -174,7 +174,7 @@ export default function SellerOnboardingShell({
         )}
 
         <footer
-          className={`shrink-0 border-t border-gray-200 bg-white/95 backdrop-blur-md lg:sticky lg:bottom-0 lg:z-30 ${
+          className={`shrink-0 border-t border-app-line bg-white/95 backdrop-blur-md lg:sticky lg:bottom-0 lg:z-30 ${
             keyboardInset ? "hidden" : ""
           }`}
         >
@@ -184,7 +184,7 @@ export default function SellerOnboardingShell({
               variant="ghost"
               disabled={step === 1 || saving}
               onClick={onBack}
-              className="cursor-pointer text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-40"
+              className="cursor-pointer text-sm font-medium text-app-muted hover:bg-app-tint hover:text-app-ink disabled:opacity-40"
             >
               Back
             </Button>
@@ -192,8 +192,7 @@ export default function SellerOnboardingShell({
               type="button"
               onClick={onNext}
               disabled={nextDisabled}
-              className={`min-w-[140px] cursor-pointer rounded-xl px-8 text-sm font-semibold ${nextDisabled ? "text-white" : "text-wh-text"} shadow-sm transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50`}
-              style={{ backgroundColor: nextDisabled ? undefined : SELLER_BRAND }}
+              className="h-11 min-w-[140px] cursor-pointer rounded-xl px-8 text-base font-bold bg-app-pop text-app-ink shadow-none transition-colors hover:bg-wh-cta-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {label}
             </Button>

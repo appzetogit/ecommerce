@@ -204,7 +204,7 @@ export default function OfferBanners() {
           <button
             type="button"
             onClick={openNew}
-            className="flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+            className="flex items-center justify-center gap-2 rounded-xl bg-app-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-app-primary-deep"
           >
             <Plus className="h-4 w-4" /> Add Banner
           </button>
@@ -221,7 +221,7 @@ export default function OfferBanners() {
               role="tab"
               aria-selected={scope === t.id}
               onClick={() => setScope(t.id)}
-              className={`rounded-lg px-4 py-1.5 font-semibold ${scope === t.id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+              className={`rounded-lg px-4 py-1.5 font-semibold ${scope === t.id ? "bg-app-primary text-white" : "text-slate-600 hover:bg-slate-100"}`}
             >
               {t.label}
             </button>
@@ -369,7 +369,7 @@ export default function OfferBanners() {
                 {CHANNELS.map((c) => {
                   const on = form.channels.includes(c.id)
                   return (
-                    <label key={c.id} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 text-slate-700"}`}>
+                    <label key={c.id} className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold ${on ? "border-app-primary bg-app-primary text-white" : "border-slate-300 text-slate-700"}`}>
                       <input type="checkbox" checked={on} onChange={() => toggleChannel(c.id)} className="sr-only" />
                       {c.label}
                     </label>
@@ -405,7 +405,7 @@ export default function OfferBanners() {
               <button type="button" onClick={close} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700">
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
+              <button type="submit" disabled={saving} className="flex items-center gap-2 rounded-lg bg-app-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-60">
                 {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                 {editing === "new" ? "Add Banner" : "Save"}
               </button>

@@ -363,19 +363,19 @@ export default function Profile() {
   const addressCount = addresses?.length || 0;
 
   return (
-    <AnimatedPage className="min-h-screen bg-app-cream font-app text-app-ink dark:bg-[#0a0a0a]">
+    <AnimatedPage className="min-h-screen bg-app-page font-app text-app-ink dark:bg-[#0a0a0a]">
       <div className="max-w-xl mx-auto px-4 pt-4 pb-24 space-y-4 lg:grid lg:max-w-5xl lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:gap-y-6 lg:space-y-0 lg:px-8 lg:pt-8 lg:pb-16">
         {/* Title */}
         <div className="flex items-start gap-2 lg:col-span-2">
           <Link
             to="/"
             aria-label="Back"
-            className="-ml-2 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-sand"
+            className="-ml-2 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-app-mist"
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </Link>
           <div className="min-w-0">
-            <h1 className="text-[26px] font-bold leading-tight text-app-ink lg:font-app-display lg:text-[38px] lg:text-app-brown-deep">Profile</h1>
+            <h1 className="text-[26px] font-bold leading-tight text-app-ink lg:font-app-display lg:text-[38px] lg:text-app-primary-deep">Profile</h1>
             <p className="mt-1 text-[13px] text-app-muted">
               Manage your account, orders &amp; preferences
             </p>
@@ -385,21 +385,21 @@ export default function Profile() {
         {/* Wide screens: account card and shortcuts on the left, settings on the right */}
         <div className="space-y-4 lg:sticky lg:top-28">
         {/* User card */}
-        <div className="rounded-[20px] border border-app-brown/25 bg-app-tint-strong p-4">
+        <div className="rounded-[20px] border border-app-primary/25 bg-app-tint-strong p-4">
           <div className="flex items-center gap-3.5">
             <Link to="/profile/edit" className="relative shrink-0" aria-label="Edit profile photo">
-              <Avatar className="h-16 w-16 rounded-full border-2 border-app-brown bg-app-brown/15">
+              <Avatar className="h-16 w-16 rounded-full border-2 border-app-primary bg-app-primary/15">
                 {userProfile?.profileImage && (
                   <AvatarImage
                     src={resolveMediaUrl(userProfile.profileImage) || undefined}
                     alt={displayName}
                   />
                 )}
-                <AvatarFallback className="bg-app-brown/15 text-xl font-bold text-app-brown">
+                <AvatarFallback className="bg-app-primary/15 text-xl font-bold text-app-primary">
                   {avatarInitial}
                 </AvatarFallback>
               </Avatar>
-              <span className="absolute bottom-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-app-brown text-white">
+              <span className="absolute bottom-0 right-0 flex h-5 w-5 items-center justify-center rounded-full bg-app-primary text-white">
                 <Camera className="h-3 w-3" aria-hidden="true" />
               </span>
             </Link>
@@ -412,7 +412,7 @@ export default function Profile() {
                 <p className="truncate text-[13px] text-app-muted">{displayEmail}</p>
               ) : null}
               {!isComplete ? (
-                <p className="mt-1 text-[11.5px] font-medium text-app-brown">
+                <p className="mt-1 text-[11.5px] font-medium text-app-primary">
                   Profile {profileCompletion}% complete
                 </p>
               ) : null}
@@ -420,7 +420,7 @@ export default function Profile() {
           </div>
           <Link
             to="/profile/edit"
-            className="mt-3.5 flex h-[38px] w-full items-center justify-center rounded-xl border border-app-brown text-[13px] font-semibold text-app-brown active:bg-app-brown/10"
+            className="mt-3.5 flex h-[38px] w-full items-center justify-center rounded-xl border border-app-primary text-[13px] font-semibold text-app-primary active:bg-app-primary/10"
           >
             Edit Profile
           </Link>
@@ -501,7 +501,7 @@ export default function Profile() {
             <h2 className="text-[16px] font-bold text-app-ink">My Orders</h2>
             <Link
               to="/orders"
-              className="flex items-center text-[12.5px] font-semibold text-app-brown"
+              className="flex items-center text-[12.5px] font-semibold text-app-primary"
             >
               View All Orders
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -648,7 +648,7 @@ export default function Profile() {
               </Button>
               <Button
                 type="button"
-                className="flex-1 rounded-xl bg-app-brown hover:bg-app-brown-deep text-white"
+                className="flex-1 rounded-xl bg-app-primary hover:bg-app-primary-deep text-white"
                 onClick={() => {
                   setLogoutConfirmOpen(false);
                   handleLogout();
@@ -680,12 +680,12 @@ export default function Profile() {
                 setAppearanceOpen(false);
               }}
               className={`w-full p-3 rounded-xl border-2 transition-all flex items-center gap-3 ${appearance === "light"
-                  ? "border-app-brown bg-app-tint-strong dark:border-app-brown-mid dark:bg-app-brown/20"
+                  ? "border-app-primary bg-app-tint-strong dark:border-app-primary-mid dark:bg-app-primary/20"
                   : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600"
                 }`}>
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${appearance === "light"
-                    ? "border-app-brown bg-app-brown dark:border-app-brown-mid dark:bg-app-brown-mid"
+                    ? "border-app-primary bg-app-primary dark:border-app-primary-mid dark:bg-app-primary-mid"
                     : "border-gray-300 dark:border-gray-600"
                   }`}>
                 {appearance === "light" && (
@@ -708,12 +708,12 @@ export default function Profile() {
                 setAppearanceOpen(false);
               }}
               className={`w-full p-3 rounded-xl border-2 transition-all flex items-center gap-3 ${appearance === "dark"
-                  ? "border-app-brown bg-app-tint-strong dark:border-app-brown-mid dark:bg-app-brown/20"
+                  ? "border-app-primary bg-app-tint-strong dark:border-app-primary-mid dark:bg-app-primary/20"
                   : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-300 dark:hover:border-gray-600"
                 }`}>
               <div
                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${appearance === "dark"
-                    ? "border-app-brown bg-app-brown dark:border-app-brown-mid dark:bg-app-brown-mid"
+                    ? "border-app-primary bg-app-primary dark:border-app-primary-mid dark:bg-app-primary-mid"
                     : "border-gray-300 dark:border-gray-600"
                   }`}>
                 {appearance === "dark" && (

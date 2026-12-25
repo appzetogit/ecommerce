@@ -7,9 +7,9 @@ import { toast } from "sonner"
  * customer app's product_details_screen.dart (_Band, _Details, _TrustRow).
  */
 
-export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+export const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 /** For full-width rows, where an outside ring would be clipped. */
-export const focusRingInset = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown"
+export const focusRingInset = "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary"
 
 /** A full-width white band; the page is built from these on a cream page. */
 export function Band({ children, gap = "mt-2", className = "", ...rest }) {
@@ -48,7 +48,7 @@ export function ProductHighlights({ rows }) {
           type="button"
           onClick={copy}
           aria-label="Copy product highlights"
-          className={`rounded px-1 text-[13.5px] font-extrabold text-app-brown ${focusRing}`}
+          className={`rounded px-1 text-[13.5px] font-extrabold text-app-primary ${focusRing}`}
         >
           COPY
         </button>
@@ -116,7 +116,7 @@ export function TrustRow({ delivery, returnDays }) {
     <section className="mt-2 flex w-full bg-white py-[14px]" aria-label="Delivery and returns">
       {items.map(({ icon: Icon, label }, i) => (
         <div key={label} className={`flex flex-1 flex-col items-center px-2 text-center ${i > 0 ? "border-l border-[#E2E2E2]" : ""}`}>
-          <Icon className="h-[26px] w-[26px] text-app-brown" strokeWidth={1.6} aria-hidden="true" />
+          <Icon className="h-[26px] w-[26px] text-app-primary" strokeWidth={1.6} aria-hidden="true" />
           <span className="mt-1.5 text-[12px] font-medium text-app-ink">{label}</span>
         </div>
       ))}

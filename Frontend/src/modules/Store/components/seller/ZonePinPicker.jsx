@@ -124,9 +124,9 @@ export default function ZonePinPicker({ zones = [], zoneId = "", value = null, o
         polygon.current = new g.Polygon({
           map: map.current,
           paths: path,
-          strokeColor: "#EA580C",
+          strokeColor: "#007373",
           strokeWeight: 2,
-          fillColor: "#EA580C",
+          fillColor: "#007373",
           fillOpacity: 0.08,
           clickable: false,
         })
@@ -186,7 +186,7 @@ export default function ZonePinPicker({ zones = [], zoneId = "", value = null, o
                 disabled={disabled}
                 onClick={() => onZoneChange?.(z)}
                 className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
-                  on ? "border-[#EA580C] bg-[#EA580C] text-white" : "border-gray-300 bg-white text-gray-800"
+                  on ? "border-[#007373] bg-[#007373] text-white" : "border-gray-300 bg-white text-gray-800"
                 }`}
               >
                 {zoneName(z)}
@@ -204,7 +204,7 @@ export default function ZonePinPicker({ zones = [], zoneId = "", value = null, o
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className="flex items-center gap-1 text-xs font-semibold text-gray-800">
-              <MapPin className="h-3.5 w-3.5 text-[#EA580C]" aria-hidden="true" /> Pin your shop door inside {zoneName(zone)}
+              <MapPin className="h-3.5 w-3.5 text-[#007373]" aria-hidden="true" /> Pin your shop door inside {zoneName(zone)}
             </p>
             <button
               type="button"

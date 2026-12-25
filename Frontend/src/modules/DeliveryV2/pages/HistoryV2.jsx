@@ -143,23 +143,23 @@ export const HistoryV2 = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] font-poppins pb-32">
+    <div className="min-h-screen bg-app-page font-app pb-32">
        {/* 1. Header (Premium Floating Glass) */}
-       <div className="sticky top-0 z-[100] bg-[#f8f9fa]/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8">
+       <div className="sticky top-0 z-[100] bg-app-page/90 backdrop-blur-xl border-b border-gray-100 px-4 py-4 pt-8">
           <div className="flex items-center justify-between">
              <div className="flex items-center gap-4">
-               <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-gray-900 border border-gray-200 shadow-sm active:scale-95 transition-all">
+               <button onClick={goBack} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-app-ink border border-gray-200 shadow-sm active:scale-95 transition-all">
                   <ArrowLeft className="w-5 h-5" />
                </button>
                <div>
-                  <h1 className="text-xl font-black text-gray-900 tracking-tighter">TRIP HISTORY</h1>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-0.5">Your Milestones</p>
+                  <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tighter">TRIP HISTORY</h1>
+                  <p className="text-[12px] font-bold text-app-muted mt-0.5">Your past deliveries</p>
                </div>
              </div>
              <button onClick={() => setShowBonusModal(true)} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-emerald-500 border border-gray-200 shadow-sm relative active:scale-95 transition-all">
                 <Gift className="w-5 h-5" />
                 {bonusTransactions.length > 0 && (
-                   <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">
+                   <span className="absolute -top-1 -right-1 w-5 h-5 bg-emerald-500 text-white text-[12px] font-bold rounded-full flex items-center justify-center border-2 border-white shadow-sm">
                       {bonusTransactions.length}
                    </span>
                 )}
@@ -172,7 +172,7 @@ export const HistoryV2 = () => {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider relative z-10 transition-colors ${activeTab === tab ? 'text-gray-900' : 'text-gray-400'}`}
+                  className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider relative z-10 transition-colors ${activeTab === tab ? 'text-app-ink' : 'text-gray-400'}`}
                 >
                    {tab}
                    {activeTab === tab && (
@@ -187,7 +187,7 @@ export const HistoryV2 = () => {
        </div>
 
        {/* 3. Filter Controls */}
-       <div className="px-4 py-4 flex gap-3 sticky top-[152px] z-[80] bg-[#f8f9fa]">
+       <div className="px-4 py-4 flex gap-3 sticky top-[152px] z-[80] bg-app-page">
           <button 
              onClick={() => { setShowDatePicker(!showDatePicker); setShowTripTypePicker(false); }}
              className="flex-1 px-4 py-3.5 bg-white border border-gray-200 rounded-2xl flex items-center justify-between text-gray-800 shadow-sm active:scale-[0.98] transition-transform"
@@ -204,7 +204,7 @@ export const HistoryV2 = () => {
           >
              <div className="flex items-center gap-2">
                 <Filter className="w-4 h-4 text-gray-400" />
-                <span className="text-sm font-bold text-gray-900">{selectedTripType === "ALL TRIPS" ? "All" : selectedTripType}</span>
+                <span className="text-sm font-bold text-app-ink">{selectedTripType === "ALL TRIPS" ? "All" : selectedTripType}</span>
              </div>
              <ChevronDown className={`w-4 h-4 text-gray-400 transform transition-transform ${showTripTypePicker ? 'rotate-180' : ''}`} />
           </button>
@@ -254,19 +254,19 @@ export const HistoryV2 = () => {
              {codControlEnabled ? (
                <>
                  <div>
-                    <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1.5">COD Collected</p>
-                    <h3 className="text-2xl font-black text-gray-900 tracking-tight">₹{metrics.cod.toFixed(0)}</h3>
+                    <p className="text-[12px] font-bold text-app-muted mb-1.5">Cash collected</p>
+                    <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">₹{metrics.cod.toFixed(0)}</h3>
                  </div>
                  <div className="w-px h-12 bg-gray-100" />
                  <div className="text-right">
-                    <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1.5">Earnings</p>
-                    <h3 className="text-2xl font-black text-gray-900 tracking-tight">₹{metrics.earnings.toFixed(0)}</h3>
+                    <p className="text-[12px] font-bold text-emerald-500 mb-1.5">Earnings</p>
+                    <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">₹{metrics.earnings.toFixed(0)}</h3>
                  </div>
                </>
              ) : (
                <div className="w-full text-center">
-                  <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1.5">Earnings</p>
-                  <h3 className="text-2xl font-black text-gray-900 tracking-tight">₹{metrics.earnings.toFixed(0)}</h3>
+                  <p className="text-[12px] font-bold text-emerald-500 mb-1.5">Earnings</p>
+                  <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">₹{metrics.earnings.toFixed(0)}</h3>
                </div>
              )}
           </div>
@@ -275,7 +275,7 @@ export const HistoryV2 = () => {
           {loading ? (
              <div className="flex flex-col items-center justify-center py-24 gap-3">
                 <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
-                <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest">Syncing History...</p>
+                <p className="text-app-muted text-[12px] font-bold">Loading trips...</p>
              </div>
           ) : trips.length > 0 ? (
              <div className="space-y-4 pt-2">
@@ -296,13 +296,13 @@ export const HistoryV2 = () => {
                          <div className="flex justify-between items-start mb-3">
                              <div className="pr-4">
                                 <div className="flex items-center gap-2 mb-1.5">
-                                   <h4 className="text-sm font-black text-gray-900 uppercase tracking-widest">{trip.orderId || 'ORDER-ID'}</h4>
+                                   <h4 className="text-sm font-app-display font-extrabold text-app-ink uppercase tracking-wide">{trip.orderId || 'ORDER-ID'}</h4>
                                 </div>
                                 <p className="text-base font-bold text-gray-800 leading-tight mb-1">{trip.seller || trip.sellerName || 'Seller'}</p>
                                 <p className="text-xs text-gray-400 font-medium line-clamp-1">{extractItems(trip)}</p>
                              </div>
                              <div className={`px-2.5 py-1 rounded-full border flex items-center justify-center ${isCompleted ? 'bg-emerald-50 border-emerald-100 text-emerald-600' : isCancelled ? 'bg-red-50 border-red-100 text-red-600' : 'bg-orange-50 border-orange-100 text-orange-600'}`}>
-                                <span className="text-[9px] font-black uppercase tracking-wider">
+                                <span className="text-[12px] font-bold uppercase">
                                    {trip.status || 'Status'}
                                 </span>
                              </div>
@@ -310,16 +310,16 @@ export const HistoryV2 = () => {
 
                          <div className="bg-gray-50 rounded-2xl p-4 mt-4 grid grid-cols-3 gap-2 border border-gray-100/50">
                              <div>
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Time</p>
-                                <p className="text-sm font-bold text-gray-900">{trip.time || '--:--'}</p>
+                                <p className="text-[12px] font-bold text-app-muted mb-1">Time</p>
+                                <p className="text-sm font-bold text-app-ink">{trip.time || '--:--'}</p>
                              </div>
                              <div className="text-center">
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Date</p>
+                                <p className="text-[12px] font-bold text-app-muted mb-1">Date</p>
                                 <p className="text-xs font-bold mt-0.5 text-gray-700">{tripDateLabel}</p>
                              </div>
                              <div className="text-right">
-                                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Earning</p>
-                                <p className="text-sm font-bold text-gray-900">₹{payout.toFixed(0)}</p>
+                                <p className="text-[12px] font-bold text-app-muted mb-1">Earning</p>
+                                <p className="text-sm font-bold text-app-ink">₹{payout.toFixed(0)}</p>
                              </div>
                          </div>
                       </div>
@@ -331,7 +331,7 @@ export const HistoryV2 = () => {
                 <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
                    <Clock className="w-8 h-8 text-gray-300" />
                 </div>
-                <h3 className="text-lg font-black text-gray-900 mb-1">No Trips Yet</h3>
+                <h3 className="text-lg font-app-display font-extrabold text-app-ink mb-1">No Trips Yet</h3>
                 <p className="text-sm font-medium text-gray-400">You haven't made any deliveries in this period.</p>
              </div>
           )}
@@ -356,37 +356,37 @@ export const HistoryV2 = () => {
                       <div className="w-16 h-16 bg-emerald-50 rounded-[24px] flex items-center justify-center mx-auto mb-4 border border-emerald-100 text-emerald-500 shadow-inner">
                          <Gift className="w-8 h-8" />
                       </div>
-                      <h3 className="text-2xl font-black text-gray-900 tracking-tight mb-1">Incentives</h3>
-                      <p className="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em]">Extra bonuses from team</p>
+                      <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight mb-1">Incentives</h3>
+                      <p className="text-[12px] text-app-muted font-bold">Bonuses added to your account</p>
                    </div>
                    
                    <div className="flex-1 overflow-y-auto pr-1 space-y-3 no-scrollbar pb-6">
                       {bonusLoading ? (
                          <div className="py-12 flex flex-col items-center gap-3">
                             <Loader2 className="w-6 h-6 animate-spin text-emerald-500" />
-                            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400">Loading...</span>
+                            <span className="text-[12px] font-bold text-app-muted">Loading...</span>
                          </div>
                       ) : bonusTransactions.length > 0 ? bonusTransactions.map((tx, i) => (
                          <div key={i} className="bg-gray-50 rounded-[24px] p-5 border border-gray-100 flex justify-between items-center relative overflow-hidden group">
                             <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-400" />
                             <div className="pl-2">
-                               <p className="text-xl font-black text-gray-900 mb-0.5">₹{Number(tx.amount || 0).toFixed(0)}</p>
+                               <p className="text-xl font-black text-app-ink mb-0.5">₹{Number(tx.amount || 0).toFixed(0)}</p>
                                <p className="text-xs font-bold text-gray-500 line-clamp-1 mb-1">{tx.description || 'Bonus Payout'}</p>
-                               <p className="text-[9px] text-gray-400 font-black uppercase tracking-widest">{new Date(tx.createdAt || tx.date).toLocaleDateString()}</p>
+                               <p className="text-[12px] text-app-muted font-bold">{new Date(tx.createdAt || tx.date).toLocaleDateString()}</p>
                             </div>
-                            <span className="bg-white text-emerald-600 border border-emerald-100 text-[9px] font-black px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+                            <span className="bg-white text-emerald-600 border border-emerald-100 text-[12px] font-bold px-3 py-1.5 rounded-full shadow-sm">
                                DELIVERED
                             </span>
                          </div>
                       )) : (
                          <div className="py-12 text-center flex flex-col items-center bg-gray-50 rounded-[24px] border border-gray-100">
                              <Search className="w-10 h-10 text-gray-300 mb-3" />
-                             <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest">No Incentives Yet</p>
+                             <p className="text-[12px] font-bold text-app-muted">No bonuses yet</p>
                          </div>
                       )}
                    </div>
                    
-                   <button onClick={() => setShowBonusModal(false)} className="w-full py-5 bg-gray-900 text-white rounded-[24px] font-black text-sm tracking-widest uppercase active:scale-[0.98] transition-all shrink-0 mt-4 shadow-xl shadow-gray-900/20">
+                   <button onClick={() => setShowBonusModal(false)} className="w-full py-5 bg-app-primary-darker text-white rounded-[24px] font-black text-sm tracking-wide active:scale-[0.98] transition-all shrink-0 mt-4 shadow-xl shadow-gray-900/20">
                       Okay, Got It
                    </button>
                 </motion.div>

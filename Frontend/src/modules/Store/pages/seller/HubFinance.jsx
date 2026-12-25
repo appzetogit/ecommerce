@@ -280,7 +280,7 @@ export default function HubFinance() {
 
   const getWithdrawalStatusClass = (statusRaw) => {
     const status = String(statusRaw || '').trim().toLowerCase()
-    if (status === 'approved') return 'bg-[#dce8f5] text-[#2f5280]'
+    if (status === 'approved') return 'bg-[#DDF3F1] text-[#00605F]'
     if (status === 'rejected') return 'bg-red-100 text-red-700'
     return 'bg-amber-100 text-amber-700'
   }
@@ -877,19 +877,19 @@ export default function HubFinance() {
               onClick={() => navigate("/seller/withdrawal-history")}
               title="Withdrawal History"
             >
-              <Wallet className="w-5 h-5" style={{ color: "var(--module-theme-color, #2563EB)" }} />
+              <Wallet className="w-5 h-5" style={{ color: "var(--module-theme-color, #007373)" }} />
             </button>
             <button
               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
               onClick={() => navigate("/seller/notifications")}
             >
-              <Bell className="w-5 h-5" style={{ color: "var(--module-theme-color, #2563EB)" }} />
+              <Bell className="w-5 h-5" style={{ color: "var(--module-theme-color, #007373)" }} />
             </button>
             <button
               className="p-2 hover:bg-gray-100 rounded-full transition-colors"
               onClick={() => navigate("/seller/explore")}
             >
-              <Menu className="w-5 h-5" style={{ color: "var(--module-theme-color, #2563EB)" }} />
+              <Menu className="w-5 h-5" style={{ color: "var(--module-theme-color, #007373)" }} />
             </button>
           </div>
         </div>
@@ -905,12 +905,12 @@ export default function HubFinance() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="inline-flex rounded-full bg-[#141820] p-1 shadow-sm">
+          <div className="inline-flex rounded-full bg-[#032A27] p-1 shadow-sm">
             <button
               type="button"
               onClick={() => setActiveTab("payouts")}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${
-                activeTab === "payouts" ? "bg-[#4f6f9a] text-white" : "text-[#b8c2cf] hover:text-white"
+                activeTab === "payouts" ? "bg-[#007373] text-white" : "text-[#b8c2cf] hover:text-white"
               }`}
             >
               Payouts
@@ -919,7 +919,7 @@ export default function HubFinance() {
               type="button"
               onClick={() => setActiveTab("invoices")}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${
-                activeTab === "invoices" ? "bg-[#4f6f9a] text-white" : "text-[#b8c2cf] hover:text-white"
+                activeTab === "invoices" ? "bg-[#007373] text-white" : "text-[#b8c2cf] hover:text-white"
               }`}
             >
               Invoices & Taxes
@@ -946,9 +946,9 @@ export default function HubFinance() {
               : "bg-white text-gray-600 border border-gray-300"
               }`}
             style={activeTab === "payouts" ? {
-              backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.16)",
-              color: "var(--module-theme-color, #2563EB)",
-              border: "1px solid rgba(var(--module-theme-rgb, 37,99,235), 0.35)",
+              backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.16)",
+              color: "var(--module-theme-color, #007373)",
+              border: "1px solid rgba(var(--module-theme-rgb, 0,115,115), 0.35)",
             } : undefined}
           >
             Payouts
@@ -960,9 +960,9 @@ export default function HubFinance() {
               : "bg-white text-gray-600 border border-gray-300"
               }`}
             style={activeTab === "invoices" ? {
-              backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.16)",
-              color: "var(--module-theme-color, #2563EB)",
-              border: "1px solid rgba(var(--module-theme-rgb, 37,99,235), 0.35)",
+              backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.16)",
+              color: "var(--module-theme-color, #007373)",
+              border: "1px solid rgba(var(--module-theme-rgb, 0,115,115), 0.35)",
             } : undefined}
           >
             Invoices & Taxes
@@ -979,7 +979,7 @@ export default function HubFinance() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-4 mb-2 shadow-sm cursor-pointer md:col-start-2 md:row-start-1 md:mb-0"
+                className="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-4 mb-2 shadow-sm cursor-pointer md:col-start-2 md:row-start-1 md:mb-0"
                 onClick={() => navigate('/seller/subscription')}
               >
                 <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center flex-shrink-0 shadow-sm border border-amber-100">
@@ -1032,8 +1032,8 @@ export default function HubFinance() {
                         : "bg-gray-200 text-gray-500 cursor-not-allowed"
                         }`}
                       style={walletNetAvailable > 0 ? {
-                        background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 37,99,235), 0.9), var(--module-theme-color, #2563EB))",
-                        boxShadow: "0 10px 20px rgba(var(--module-theme-rgb, 37,99,235), 0.28)",
+                        background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,115,115), 0.9), var(--module-theme-color, #007373))",
+                        boxShadow: "0 10px 20px rgba(var(--module-theme-rgb, 0,115,115), 0.28)",
                       } : undefined}
                     >
                       <Wallet className="h-5 w-5" />
@@ -1044,13 +1044,13 @@ export default function HubFinance() {
               </div>
 
               {/* Desktop ink wallet rail */}
-              <div className="hidden md:block relative overflow-hidden rounded-[28px] bg-[#141820] text-white shadow-[0_30px_60px_-36px_rgba(20,24,32,0.65)]">
-                <div className="pointer-events-none absolute -right-10 top-0 h-40 w-40 rounded-full bg-[#4f6f9a]/25 blur-3xl" />
-                <div className="pointer-events-none absolute -left-8 bottom-8 h-32 w-32 rounded-full bg-[#a8bdda]/10 blur-2xl" />
+              <div className="hidden md:block relative overflow-hidden rounded-[28px] bg-[#032A27] text-white shadow-[0_30px_60px_-36px_rgba(20,24,32,0.65)]">
+                <div className="pointer-events-none absolute -right-10 top-0 h-40 w-40 rounded-full bg-[#007373]/25 blur-3xl" />
+                <div className="pointer-events-none absolute -left-8 bottom-8 h-32 w-32 rounded-full bg-[#7FD0CC]/10 blur-2xl" />
                 <div className="relative p-6">
                   <div className="flex items-center justify-between">
                     <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8b98a8]">Available balance</p>
-                    <TrendingUp className="w-4 h-4 text-[#a8bdda]" />
+                    <TrendingUp className="w-4 h-4 text-[#7FD0CC]" />
                   </div>
                   {loading ? (
                     <div className="py-10 text-sm text-[#8b98a8]">Loading...</div>
@@ -1061,7 +1061,7 @@ export default function HubFinance() {
                       </p>
                       <p className="mt-3 text-sm text-[#9aa7b6]">
                         Withdrawable{" "}
-                        <span className="font-semibold text-[#d7e2ef]">
+                        <span className="font-semibold text-[#DDF3F1]">
                           ₹{walletNetAvailable.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </span>
                       </p>
@@ -1099,7 +1099,7 @@ export default function HubFinance() {
                         disabled={!(walletNetAvailable > 0)}
                         className={`mt-6 w-full py-3.5 px-4 rounded-2xl font-bold flex items-center justify-center gap-2 transition-all ${
                           walletNetAvailable > 0
-                            ? "bg-[#4f6f9a] text-white hover:bg-[#3f5a80] shadow-[0_16px_30px_-18px_rgba(79,111,154,0.9)]"
+                            ? "bg-[#007373] text-white hover:bg-[#00605F] shadow-[0_16px_30px_-18px_rgba(0,115,115,0.9)]"
                             : "bg-white/10 text-white/40 cursor-not-allowed"
                         }`}
                       >
@@ -1119,7 +1119,7 @@ export default function HubFinance() {
                 <button
                   type="button"
                   onClick={() => navigate("/seller/withdrawal-history")}
-                  className="hidden md:inline-flex text-xs font-semibold text-[#4f6f9a] hover:underline"
+                  className="hidden md:inline-flex text-xs font-semibold text-[#007373] hover:underline"
                 >
                   View all
                 </button>
@@ -1164,7 +1164,7 @@ export default function HubFinance() {
                         type="button"
                         onClick={() => navigate("/seller/withdrawal-history")}
                         className="w-full text-sm font-medium hover:underline pt-1 md:hidden"
-                        style={{ color: "var(--module-theme-color, #2563EB)" }}
+                        style={{ color: "var(--module-theme-color, #007373)" }}
                       >
                         View all requests
                       </button>
@@ -1332,10 +1332,10 @@ export default function HubFinance() {
                   <div className="relative" ref={downloadMenuRef}>
                     <button
                       onClick={() => setShowDownloadMenu(!showDownloadMenu)}
-                      className="text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 transition-colors md:rounded-xl md:!bg-[#141820] md:!shadow-[0_12px_24px_-16px_rgba(20,24,32,0.55)] md:hover:!bg-[#1e2633]"
+                      className="text-white rounded-lg px-4 py-3 flex items-center justify-center gap-2 transition-colors md:rounded-xl md:!bg-[#032A27] md:!shadow-[0_12px_24px_-16px_rgba(20,24,32,0.55)] md:hover:!bg-[#04504E]"
                       style={{
-                        background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 37,99,235), 0.9), var(--module-theme-color, #2563EB))",
-                        boxShadow: "0 10px 22px rgba(var(--module-theme-rgb, 37,99,235), 0.28)",
+                        background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,115,115), 0.9), var(--module-theme-color, #007373))",
+                        boxShadow: "0 10px 22px rgba(var(--module-theme-rgb, 0,115,115), 0.28)",
                       }}
                     >
                       <Download className="w-4 h-4" />
@@ -1421,7 +1421,7 @@ export default function HubFinance() {
                 <h2 className="text-base font-bold text-gray-900 md:text-lg md:tracking-tight">Subscription billing</h2>
                 <button
                   onClick={() => navigate('/seller/subscription')}
-                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 md:text-[#4f6f9a]"
+                  className="text-xs font-semibold text-blue-600 hover:text-blue-700 md:text-[#007373]"
                 >
                   View all
                 </button>
@@ -1464,7 +1464,7 @@ export default function HubFinance() {
         {activeTab === "invoices" && (
           <div className="space-y-4 md:space-y-6">
             <div className="hidden md:flex items-center gap-3 mb-1">
-              <div className="w-10 h-10 rounded-2xl bg-[#141820] text-[#a8bdda] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-[#032A27] text-[#7FD0CC] flex items-center justify-center">
                 <Receipt className="w-5 h-5" />
               </div>
               <div>
@@ -1487,7 +1487,7 @@ export default function HubFinance() {
                   <p className="text-xs text-gray-600">Commission</p>
                   <p className="text-base font-semibold text-gray-900 md:text-xl md:font-black tabular-nums">₹{invoiceSummary.commission.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
-                <div className="rounded-md bg-gray-50 p-3 md:rounded-2xl md:bg-[#141820] md:border md:border-[#141820]">
+                <div className="rounded-md bg-gray-50 p-3 md:rounded-2xl md:bg-[#032A27] md:border md:border-[#032A27]">
                   <p className="text-xs text-gray-600 md:text-[#8b98a8]">Gross amount</p>
                   <p className="text-base font-semibold text-gray-900 md:text-xl md:font-black md:text-white tabular-nums">₹{invoiceSummary.gross.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
@@ -1636,7 +1636,7 @@ export default function HubFinance() {
                     onChange={(e) => setWithdrawalAmount(e.target.value)}
                     placeholder="0.00"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent outline-none"
-                    style={{ "--tw-ring-color": "rgba(var(--module-theme-rgb, 37,99,235), 0.25)" }}
+                    style={{ "--tw-ring-color": "rgba(var(--module-theme-rgb, 0,115,115), 0.25)" }}
                   />
                   {withdrawalAmount && parseFloat(withdrawalAmount) > walletNetAvailable && (
                     <p className="text-sm text-red-600 mt-1">Amount exceeds your withdrawable limit</p>
@@ -1704,7 +1704,7 @@ export default function HubFinance() {
                     disabled={submittingWithdrawal || !withdrawalAmount || parseFloat(withdrawalAmount) <= 0 || parseFloat(withdrawalAmount) > walletNetAvailable}
                     className="flex-1 px-4 py-3 text-white rounded-lg font-medium transition-all disabled:bg-gray-300 disabled:cursor-not-allowed shadow-lg"
                     style={{
-                      background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 37,99,235), 0.9), var(--module-theme-color, #2563EB))",
+                      background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,115,115), 0.9), var(--module-theme-color, #007373))",
                     }}
                   >
                     {submittingWithdrawal ? 'Submitting...' : 'Submit Request'}

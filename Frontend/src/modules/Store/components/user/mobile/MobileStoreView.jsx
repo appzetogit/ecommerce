@@ -92,7 +92,7 @@ export default function MobileStoreView({ slug }) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center p-6 text-center lg:hidden">
         <p className="text-[16px] font-bold text-gray-900">This store isn&apos;t available</p>
-        <button type="button" onClick={() => navigate(-1)} className="mt-3 rounded-lg bg-[#EA580C] px-4 py-2 text-[14px] font-bold text-white">
+        <button type="button" onClick={() => navigate(-1)} className="mt-3 rounded-lg bg-[#007373] px-4 py-2 text-[14px] font-bold text-white">
           Go Back
         </button>
       </div>
@@ -152,9 +152,9 @@ export default function MobileStoreView({ slug }) {
             </p>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-gray-800">
               {Number.isFinite(km) ? <span>{km.toFixed(1)} km</span> : null}
-              <span className="flex items-center gap-1 text-[#157A38]">
+              <span className="flex items-center gap-1 text-app-ok">
                 {isQuick ? <Zap className="h-3.5 w-3.5" aria-hidden="true" /> : <Truck className="h-3.5 w-3.5" aria-hidden="true" />}
-                {isQuick ? `${eta} min delivery` : "2-4 days delivery"}
+                {isQuick ? `${eta} min delivery` : "Courier delivery"}
               </span>
             </p>
           </div>
@@ -169,7 +169,7 @@ export default function MobileStoreView({ slug }) {
               type="button"
               onClick={() => setCategory(c)}
               className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold ${
-                category === c ? "bg-[#EA580C] text-white" : "bg-gray-100 text-gray-700"
+                category === c ? "bg-[#007373] text-white" : "bg-gray-100 text-gray-700"
               }`}
             >
               {c === "all" ? "All" : c}

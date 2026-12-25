@@ -149,7 +149,7 @@ export default function Gallery() {
         {/* Page Header */}
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center">
               <Folder className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-slate-900">File Manager</h1>

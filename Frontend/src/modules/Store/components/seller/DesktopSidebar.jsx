@@ -23,6 +23,7 @@ import {
   Wallet,
   CreditCard,
 } from "lucide-react"
+import { BRAND_ICON } from "@/config/brandMark"
 import { sellerAPI } from "@store/api"
 import { getCompanyName, getModuleLogoUrl, getCachedSettings, loadBusinessSettings } from "@store/utils/businessSettings"
 import { logoutSellerSession } from "@store/utils/sellerLogout"
@@ -221,14 +222,14 @@ export default function DesktopSidebar() {
   }
 
   return (
-    <aside className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 bg-white border-r border-gray-100 shadow-[2px_0_10px_rgba(0,0,0,0.02)] z-50">
+    <aside className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 bg-white border-r border-gray-100 z-50">
       <div className="p-5">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center shrink-0 overflow-hidden">
+          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shrink-0 overflow-hidden">
             {logoUrl ? (
               <img src={logoUrl} alt="Logo" className="w-full h-full object-cover rounded-xl" />
             ) : (
-              <Store className="w-5 h-5 text-green-600" />
+              <img src={BRAND_ICON} alt="" className="h-full w-full" />
             )}
           </div>
           <div className="flex flex-col min-w-0">
@@ -258,13 +259,13 @@ export default function DesktopSidebar() {
                       to={item.path}
                       className={`flex items-center justify-between px-3 py-2.5 rounded-xl transition-all duration-200 ${
                         isActive
-                          ? "bg-green-50 text-green-700"
+                          ? "bg-[#17734F] text-white"
                           : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <item.icon
-                          className={`w-4 h-4 shrink-0 ${isActive ? "text-green-600" : "text-gray-400"}`}
+                          className={`w-4 h-4 shrink-0 ${isActive ? "text-app-pop" : "text-gray-500"}`}
                         />
                         <span className={`text-sm truncate ${isActive ? "font-semibold" : "font-medium"}`}>
                           {item.name}
@@ -285,7 +286,7 @@ export default function DesktopSidebar() {
           onClick={() => navigate(`${BASE}/outlet-info`)}
           className="flex w-full items-center gap-3 rounded-xl bg-gray-50 p-2 mb-3 text-left transition-colors hover:bg-gray-100"
         >
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-green-600 text-sm font-bold text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#17734F] text-sm font-bold text-white">
             {ownerImage ? (
               <img src={ownerImage} alt={ownerName} className="h-full w-full object-cover" />
             ) : (

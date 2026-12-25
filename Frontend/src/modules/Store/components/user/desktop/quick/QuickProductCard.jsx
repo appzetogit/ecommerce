@@ -52,7 +52,7 @@ function QuickAddControl({ product, name, to }) {
         aria-label={`Choose options for ${name}`}
         className={cx(
           BOX,
-          "inline-flex items-center justify-center border border-wh-brand-ink bg-wh-brand-50 text-[12px] text-wh-brand-ink transition-colors hover:bg-wh-brand hover:text-wh-text",
+          "inline-flex items-center justify-center border border-wh-brand-ink bg-wh-brand-50 text-[12px] text-wh-brand-ink transition-colors hover:bg-wh-brand hover:text-white",
           focusRing,
         )}
       >
@@ -72,7 +72,7 @@ function QuickAddControl({ product, name, to }) {
           type="button"
           onClick={decrease}
           aria-label={qty === 1 ? `Remove ${name} from cart` : `Decrease quantity of ${name}`}
-          className={cx("flex w-[20px] items-center justify-center hover:bg-[#93400a]", focusRing)}
+          className={cx("flex w-[20px] items-center justify-center hover:bg-[#00605F]", focusRing)}
         >
           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -85,7 +85,7 @@ function QuickAddControl({ product, name, to }) {
           disabled={atMax}
           aria-label={`Increase quantity of ${name}`}
           className={cx(
-            "flex w-[20px] items-center justify-center hover:bg-[#93400a] disabled:cursor-not-allowed disabled:opacity-50",
+            "flex w-[20px] items-center justify-center hover:bg-[#00605F] disabled:cursor-not-allowed disabled:opacity-50",
             focusRing,
           )}
         >
@@ -102,7 +102,7 @@ function QuickAddControl({ product, name, to }) {
       aria-label={`Add ${name} to cart`}
       className={cx(
         BOX,
-        "border border-wh-brand-ink bg-wh-brand-50 text-wh-brand-ink transition-colors hover:bg-wh-brand hover:text-wh-text",
+        "border border-wh-brand-ink bg-wh-brand-50 text-wh-brand-ink transition-colors hover:bg-wh-brand hover:text-white",
         focusRing,
       )}
     >

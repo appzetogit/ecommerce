@@ -16,7 +16,7 @@ export default function NotFound() {
       </p>
       <Link
         to={storePath("/")}
-        className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#EA580C] px-6 text-sm font-bold text-white transition hover:bg-[#C2410C]"
+        className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-[#007373] px-6 text-sm font-bold text-white transition hover:bg-[#00605F]"
       >
         Go to Home
       </Link>

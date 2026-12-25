@@ -71,7 +71,7 @@ export default function RtoQueue() {
         <select className="border border-slate-200 rounded-md px-2 py-2" value={state} onChange={(e) => { setPage(1); setState(e.target.value) }}>
           {STATES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
-        <button type="submit" className="px-3 py-1.5 rounded-md bg-slate-900 text-white">Search</button>
+        <button type="submit" className="px-3 py-1.5 rounded-md bg-app-primary text-white">Search</button>
       </form>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-x-auto">
@@ -95,7 +95,7 @@ export default function RtoQueue() {
                 <td className="px-3 py-2 text-xs capitalize">{r.rto?.refund?.status ? label(r.rto.refund.status) : r.prepaid ? "pending" : "n/a"}</td>
                 <td className="px-3 py-2 text-right">
                   {(!r.rto?.receivedAt || (r.prepaid && r.rto?.refund?.status === "failed")) && (
-                    <button type="button" disabled={busy === r._id} onClick={() => receive(r)} className="px-2 py-1 rounded-md bg-slate-900 text-white text-xs disabled:opacity-60">
+                    <button type="button" disabled={busy === r._id} onClick={() => receive(r)} className="px-2 py-1 rounded-md bg-app-primary text-white text-xs disabled:opacity-60">
                       {r.rto?.receivedAt ? "Retry refund" : "Mark received"}
                     </button>
                   )}

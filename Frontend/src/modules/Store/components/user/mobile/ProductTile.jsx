@@ -16,7 +16,7 @@ import SizeSheet from "./SizeSheet"
  * The phone product card, styled after the customer app's ListingGridCard /
  * ListingCard: a 4:5 photo with a discount flag, heart, delivery chip and
  * rating chip, then brand (or store), name, price against MRP, a "Sizes:"
- * line, and an outlined "Add to Cart" that becomes a brown stepper.
+ * line, and an outlined "Add to Cart" that becomes a teal stepper.
  *
  * It adds real products only. A product with sizes opens the size sheet from
  * Add; the size picked there is remembered so the stepper follows that line.
@@ -206,7 +206,7 @@ export default function ProductTile({ product, showSizes = true }) {
     ? `${eta} min`
     : Number.isFinite(minDays) && Number.isFinite(maxDays) && maxDays > 0
       ? `${minDays}-${maxDays} days`
-      : "2-4 days"
+      : ""
 
   const brand = typeof product?.brand === "string" ? product.brand.trim() : String(product?.brand?.name || "").trim()
   const byline = brand || sellerName
@@ -225,7 +225,7 @@ export default function ProductTile({ product, showSizes = true }) {
   const soldOut = !stock.enabled || !stock.inStock
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[14px] bg-white p-[5px] font-app shadow-[0_2px_8px_rgba(25,20,17,0.08)]">
+    <article className="flex h-full flex-col overflow-hidden rounded-[14px] bg-white p-[5px] font-app shadow-[0_2px_8px_rgba(3,42,39,0.08)]">
       <Link
         to={storePath(`/product/${id}`)}
         className={`relative block aspect-[4/5] overflow-hidden rounded-[10px] bg-app-alt ${isRealImage(image) && !imageLoaded ? "animate-pulse" : ""}`}
@@ -244,7 +244,7 @@ export default function ProductTile({ product, showSizes = true }) {
           <ImagePlaceholder name={product?.name} />
         )}
         {off > 0 ? (
-          <span className="absolute left-0 top-0 rounded-br-[10px] bg-app-brown px-2 py-[3px] text-[10px] font-semibold leading-tight text-white">
+          <span className="absolute left-0 top-0 rounded-br-[10px] bg-app-primary px-2 py-[3px] text-[10px] font-semibold leading-tight text-white">
             {off}% OFF
           </span>
         ) : null}
@@ -253,18 +253,20 @@ export default function ProductTile({ product, showSizes = true }) {
           onClick={toggleLike}
           aria-label={liked ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={liked}
-          className="absolute right-1.5 top-1.5 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(25,20,17,0.12)] active:scale-90"
+          className="absolute right-1.5 top-1.5 flex h-[30px] w-[30px] after:absolute after:-inset-1.5 items-center justify-center rounded-full bg-white shadow-[0_1px_3px_rgba(3,42,39,0.12)] active:scale-90"
         >
           <Heart className={`h-[17px] w-[17px] ${liked ? "fill-[#D32F2F] text-[#D32F2F]" : "text-app-muted"}`} aria-hidden="true" />
         </button>
+        {deliveryChip ? (
         <span className="absolute bottom-1.5 left-1.5 flex items-center gap-0.5 rounded-xl bg-white/[0.94] px-[7px] py-[3px] text-[10.5px] font-semibold leading-tight text-app-ink">
           {isQuick ? (
-            <Zap className="h-[13px] w-[13px] fill-app-brown text-app-brown" aria-hidden="true" />
+            <Zap className="h-[13px] w-[13px] fill-app-primary text-app-primary" aria-hidden="true" />
           ) : (
-            <Truck className="h-[13px] w-[13px] text-app-brown" aria-hidden="true" />
+            <Truck className="h-[13px] w-[13px] text-app-primary" aria-hidden="true" />
           )}
           {deliveryChip}
         </span>
+        ) : null}
         {rating && ratingCount ? (
           <span className="absolute bottom-1.5 right-1.5 flex items-center rounded-md bg-white/[0.92] px-1.5 py-[3px] text-[11px] leading-tight text-app-ink">
             <span className="font-bold">{rating.toFixed(1)}</span>
@@ -281,13 +283,13 @@ export default function ProductTile({ product, showSizes = true }) {
 
       <div className="flex flex-1 flex-col px-1 pb-0.5 pt-1.5">
         {byline ? <p className="line-clamp-1 text-[13px] font-bold leading-[18px] text-app-ink">{byline}</p> : null}
-        <Link to={storePath(`/product/${id}`)} className="line-clamp-2 h-[30px] text-[11.5px] leading-[15px] text-app-muted">
-          {product?.name}
+        <Link to={storePath(`/product/${id}`)} className="-my-[5px] block py-[5px]">
+          <span className="line-clamp-2 h-[30px] text-[11.5px] leading-[15px] text-app-muted">{product?.name}</span>
         </Link>
         <p className="mt-1 flex flex-wrap items-baseline gap-x-[5px]">
           <span className="text-[13.5px] font-bold text-app-ink">₹{price.toLocaleString("en-IN")}</span>
           {mrp > price ? <span className="text-[10.5px] text-app-muted line-through">₹{mrp.toLocaleString("en-IN")}</span> : null}
-          {off > 0 ? <span className="text-[11.5px] font-bold text-app-brown">{off}% OFF</span> : null}
+          {off > 0 ? <span className="text-[11.5px] font-bold text-app-primary">{off}% OFF</span> : null}
         </p>
         {showSizes && sizeNames.length > 1 ? (
           <p className="mt-0.5 line-clamp-1 text-[10.5px] text-app-muted">Sizes: {sizeNames.join(" · ")}</p>
@@ -295,12 +297,12 @@ export default function ProductTile({ product, showSizes = true }) {
 
         <div className="mt-auto pt-2">
           {qty > 0 ? (
-            <div className="flex h-[38px] items-center justify-between rounded-[10px] bg-app-brown text-white">
+            <div className="flex h-10 items-center justify-between rounded-[10px] bg-app-primary text-white">
               <button
                 type="button"
                 onClick={step(-1)}
                 aria-label="One fewer"
-                className="mx-1 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white/[0.18] active:bg-white/30"
+                className="relative mx-1 flex h-[30px] w-[30px] after:absolute after:-inset-[5px] items-center justify-center rounded-full bg-white/[0.18] active:bg-white/30"
               >
                 <Minus className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
@@ -311,7 +313,7 @@ export default function ProductTile({ product, showSizes = true }) {
                 type="button"
                 onClick={step(1)}
                 aria-label="One more"
-                className="mx-1 flex h-[30px] w-[30px] items-center justify-center rounded-full bg-white/[0.18] active:bg-white/30"
+                className="relative mx-1 flex h-[30px] w-[30px] after:absolute after:-inset-[5px] items-center justify-center rounded-full bg-white/[0.18] active:bg-white/30"
               >
                 <Plus className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
@@ -321,7 +323,7 @@ export default function ProductTile({ product, showSizes = true }) {
               type="button"
               onClick={add}
               disabled={soldOut}
-              className="flex h-[38px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border-[1.5px] border-app-brown px-1.5 text-[12.5px] font-bold text-app-brown transition active:scale-[0.98] active:bg-app-tint disabled:cursor-not-allowed disabled:border-app-alt disabled:bg-app-alt disabled:text-[#BDB5AE] disabled:active:scale-100"
+              className="flex h-10 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border-[1.5px] border-app-primary px-1.5 text-[12.5px] font-bold text-app-primary transition active:scale-[0.98] active:bg-app-tint disabled:cursor-not-allowed disabled:border-app-alt disabled:bg-app-alt disabled:text-[#A3BFBD] disabled:active:scale-100"
             >
               <ShoppingCart className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
               {soldOut ? "Out of Stock" : "Add to Cart"}

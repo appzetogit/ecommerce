@@ -319,11 +319,11 @@ export default function OTP() {
   if (!authData) return null
 
   const box =
-    "h-[60px] w-[58px] rounded-2xl border-[1.8px] bg-white text-center text-[22px] font-bold text-app-ink caret-app-brown outline-none transition focus:border-app-brown focus:shadow-[0_3px_10px_rgba(88,50,29,0.15)] disabled:opacity-60"
+    "h-[60px] w-[58px] rounded-2xl border-[1.8px] bg-white text-center text-[22px] font-bold text-app-ink caret-app-primary outline-none transition focus:border-app-primary focus:shadow-[0_3px_10px_rgba(0,115,115,0.15)] disabled:opacity-60"
 
   return (
     <AppAuthShell
-      title={showNameInput ? "One last step" : "Verify OTP 🔒"}
+      title={showNameInput ? "One last step" : "Check your messages"}
       subtitle={showNameInput ? "Tell us what to call you" : `Enter the 4-digit code sent to ${contactInfo}`}
       onBack={() => navigate("/auth/login")}
       footer={<p className="text-[11.5px]">{companyName} keeps your {contactType === "email" ? "email" : "number"} private.</p>}
@@ -355,7 +355,7 @@ export default function OTP() {
                   onKeyDown={(e) => handleKeyDown(index, e)}
                   onPaste={index === 0 ? handlePaste : undefined}
                   disabled={isLoading || success}
-                  className={`${box} ${digit ? "border-app-brown/60" : "border-app-line"}`}
+                  className={`${box} ${digit ? "border-app-primary/60" : "border-app-line"}`}
                 />
               ))}
             </div>
@@ -381,16 +381,16 @@ export default function OTP() {
               <p>
                 {contactType === "email" ? "No email? Check spam, or" : "Didn't receive OTP?"}{" "}
                 {resendTimer > 0 ? (
-                  <span className="font-bold text-app-brown">
+                  <span className="font-bold text-app-primary">
                     Resend in <span className="tabular-nums">{resendTimer}s</span>
                   </span>
                 ) : (
-                  <button type="button" onClick={handleResend} disabled={isLoading} className="font-bold text-app-brown underline-offset-2 hover:underline disabled:opacity-60">
+                  <button type="button" onClick={handleResend} disabled={isLoading} className="font-bold text-app-primary underline-offset-2 hover:underline disabled:opacity-60">
                     Resend OTP
                   </button>
                 )}
               </p>
-              <button type="button" onClick={() => navigate("/auth/login")} className="font-semibold text-app-brown underline-offset-2 hover:underline">
+              <button type="button" onClick={() => navigate("/auth/login")} className="font-semibold text-app-primary underline-offset-2 hover:underline">
                 {contactType === "email" ? "Edit Email" : "Edit Number"}
               </button>
             </div>
@@ -420,7 +420,7 @@ export default function OTP() {
                 }}
                 disabled={isLoading}
                 placeholder="Your Name"
-                className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-brown placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
+                className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-primary placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
               />
             </label>
             {nameError || error ? (

@@ -79,7 +79,7 @@ export default function QuickRateNudge() {
     >
       <div className="flex items-center gap-3 rounded-2xl border border-app-line bg-white p-3 font-app shadow-xl">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-app-tint">
-          <Star className="h-5 w-5 fill-app-champagne text-app-brown-mid" aria-hidden="true" />
+          <Star className="h-5 w-5 fill-app-pop text-app-primary-mid" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-[14px] font-semibold text-app-ink">Rate Your Order Experience</span>
@@ -91,7 +91,7 @@ export default function QuickRateNudge() {
         <Link
           to={`/orders/${id}`}
           onClick={dismiss}
-          className="shrink-0 rounded-full bg-app-brown px-3.5 py-1.5 text-[13px] font-semibold text-white"
+          className="shrink-0 rounded-full bg-app-primary px-3.5 py-1.5 text-[13px] font-semibold text-white"
         >
           RATE
         </Link>

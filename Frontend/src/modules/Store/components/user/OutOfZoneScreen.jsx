@@ -27,7 +27,7 @@ const OutOfZoneScreen = ({ location }) => {
   }, []);
 
   return (
-    <div className="flex flex-col h-[100dvh] overflow-hidden fixed inset-0 z-[200]" style={{ background: "linear-gradient(160deg, var(--wh-nav, #131921) 0%, var(--wh-nav-2, #232F3E) 100%)" }}>
+    <div className="flex flex-col h-[100dvh] overflow-hidden fixed inset-0 z-[200]" style={{ background: "linear-gradient(160deg, var(--wh-nav, #032A27) 0%, var(--wh-nav-2, #04504E) 100%)" }}>
       <div className="absolute top-0 left-0 right-0 pt-6 pb-4 px-4 z-50 bg-transparent">
         <div className="flex items-start gap-3">
           <div className="flex-1 min-w-0">
@@ -75,12 +75,12 @@ const OutOfZoneScreen = ({ location }) => {
             Quick delivery isn't here yet
           </h2>
           <p className="text-[15px] font-medium text-white/85 leading-[1.5] max-w-[340px] mx-auto">
-            Our 10-minute delivery doesn't reach this location yet. You can still
+            Quick delivery doesn't reach this location yet. You can still
             shop everything else, delivered to your door by courier.
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex items-center justify-center rounded-full bg-[#FD920B] px-6 py-3 text-[15px] font-bold text-[#0F1111] no-underline hover:bg-wh-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="mt-6 inline-flex items-center justify-center rounded-full bg-app-pop px-6 py-3 text-[15px] font-bold text-app-ink no-underline hover:bg-wh-cta-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Shop on {companyName}
           </Link>

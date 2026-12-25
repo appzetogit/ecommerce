@@ -7,7 +7,7 @@ import { getUserSellerDistance, normalizeSellerLocation } from '@store/utils/geo
 import { fetchDrivingDistanceKm, formatDistanceLabel } from '@store/utils/roadDistance';
 
 /**
- * NewOrderModal — Rest → User distance.
+ * NewOrderModal — Shop to customer distance.
  * Prefer Google road trip km (what partners said is correct, e.g. 7.7),
  * then client Directions, then Haversine fallback (~6.9).
  */
@@ -150,21 +150,21 @@ export const NewOrderModal = ({ order, onAccept, onReject, onMinimize, swapGuard
           <div
             className="px-6 py-5 flex justify-between items-center text-white"
             style={{
-              backgroundColor: "var(--module-theme-color, #00B761)",
-              borderBottom: "1px solid rgba(var(--module-theme-rgb, 0,183,97), 0.25)",
+              backgroundColor: "var(--module-theme-color, #007373)",
+              borderBottom: "1px solid rgba(var(--module-theme-rgb, 0,115,115), 0.25)",
             }}
           >
             <div>
-              <p className="text-white/80 text-[10px] font-black uppercase tracking-[0.2em] mb-1">
+              <p className="text-white/80 text-[12px] font-bold mb-1">
                 New Order <span className="opacity-50 mx-1">•</span> #{lockedOrder?.shortId || lockedOrder?.orderId || lockedOrder?._id?.slice(-6) || 'N/A'}
               </p>
               <div className="flex items-baseline gap-1">
                 <span className="text-xl font-bold opacity-80">₹</span>
-                <h2 className="text-4xl font-black tracking-tighter">{Number(earnings || 0).toFixed(2)}</h2>
+                <h2 className="text-4xl font-app-display font-extrabold tracking-tighter">{Number(earnings || 0).toFixed(2)}</h2>
               </div>
             </div>
             <div className="bg-black/15 border border-white/20 rounded-2xl px-4 py-2 text-white flex flex-col items-center min-w-[80px]">
-              <span className="text-[9px] font-black uppercase tracking-widest opacity-60">Expires</span>
+              <span className="text-[12px] font-bold opacity-90">Time left</span>
               <span className="font-black text-2xl tabular-nums leading-none">{timeLeft}s</span>
             </div>
           </div>
@@ -176,8 +176,8 @@ export const NewOrderModal = ({ order, onAccept, onReject, onMinimize, swapGuard
                     <Clock className="w-5 h-5" />
                  </div>
                  <div className="flex flex-col">
-                    <span className="text-[9px] text-gray-400 font-black uppercase tracking-widest leading-none mb-1">Trip Time</span>
-                    <span className="text-sm font-black text-gray-900 tracking-tight leading-none">{etaMins ?? '--'} MINS</span>
+                    <span className="text-[12px] text-app-muted font-bold leading-none mb-1">Trip time</span>
+                    <span className="text-sm font-black text-app-ink tracking-tight leading-none">{etaMins ?? '--'} min</span>
                  </div>
                </div>
                <div className="flex-1 p-3 bg-gray-50 rounded-2xl border border-gray-100 flex items-center gap-3">
@@ -185,8 +185,8 @@ export const NewOrderModal = ({ order, onAccept, onReject, onMinimize, swapGuard
                     <MapPin className="w-5 h-5" />
                  </div>
                  <div className="flex flex-col">
-                    <span className="text-[9px] text-gray-400 font-black uppercase tracking-widest leading-none mb-1">Rest → User</span>
-                    <span className="text-sm font-black text-gray-900 tracking-tight leading-none">{distanceLabel ?? '--'}</span>
+                    <span className="text-[12px] text-app-muted font-bold leading-none mb-1">Shop to customer</span>
+                    <span className="text-sm font-black text-app-ink tracking-tight leading-none">{distanceLabel ?? '--'}</span>
                  </div>
                </div>
             </div>
@@ -201,23 +201,23 @@ export const NewOrderModal = ({ order, onAccept, onReject, onMinimize, swapGuard
 
                 <div className="flex-1 space-y-4">
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.15em] text-emerald-600 mb-0.5">Seller Pickup</h4>
-                    <h3 className="text-gray-950 font-black text-lg leading-tight mb-0.5 line-clamp-1">{sellerName}</h3>
-                    <p className="text-gray-500 text-[11px] font-bold line-clamp-1">{sellerAddress}</p>
+                    <h4 className="text-[12px] font-app-display font-extrabold text-emerald-600 mb-0.5">Pick up from</h4>
+                    <h3 className="text-app-ink font-app-display font-extrabold text-lg leading-tight mb-0.5 line-clamp-1">{sellerName}</h3>
+                    <p className="text-gray-500 text-[12px] font-bold line-clamp-1">{sellerAddress}</p>
                   </div>
                   <div>
-                    <h4 className="text-[10px] font-black uppercase tracking-[0.15em] text-blue-600 mb-0.5">Customer Drop</h4>
+                    <h4 className="text-[12px] font-app-display font-extrabold text-blue-600 mb-0.5">Deliver to</h4>
                     {mapsLink ? (
                       <a
                         href={mapsLink}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-gray-950 font-black text-base leading-tight underline decoration-blue-200 underline-offset-2"
+                        className="text-app-ink font-black text-base leading-tight underline decoration-blue-200 underline-offset-2"
                       >
                         {customerAddress}
                       </a>
                     ) : (
-                      <p className="text-gray-950 font-black text-base leading-tight">{customerAddress}</p>
+                      <p className="text-app-ink font-black text-base leading-tight">{customerAddress}</p>
                     )}
                   </div>
                 </div>
@@ -228,22 +228,21 @@ export const NewOrderModal = ({ order, onAccept, onReject, onMinimize, swapGuard
 
         <div className="p-6 pt-2 bg-white border-t border-gray-50 space-y-3">
           {swapGuard && (
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black uppercase tracking-wider">
-              <span className="text-base leading-none">⚠</span>
-              Order changed — previous offer was taken. Review before accepting.
+            <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-[14px] font-bold">
+              The last order was taken by someone else. This is a new one, please check it first.
             </div>
           )}
           <ActionSlider
-            label="Slide to Accept"
+            label="Slide to accept"
             disabled={swapGuard}
             onConfirm={() => onAccept?.(lockedOrder)}
-            color="var(--module-theme-color, #00B761)"
+            color="bg-app-primary"
           />
           <button
             onClick={onReject}
-            className="w-full py-3 text-sm font-black uppercase tracking-widest text-gray-400 hover:text-red-500 transition-colors"
+            className="w-full py-3 text-[15px] font-bold text-app-muted hover:text-red-600 transition-colors"
           >
-            Reject Order
+            Reject order
           </button>
         </div>
       </motion.div>

@@ -28,13 +28,13 @@ const dateFmt = (d) => {
  */
 const GRADES = {
   5: ["Very Good", "#0F8A4F"],
-  4: ["Good", "#3CC47C"],
-  3: ["Ok-Ok", "#F5B223"],
-  2: ["Bad", "#EF7A2B"],
+  4: ["Good", "#17734F"],
+  3: ["Ok-Ok", "#A15C00"],
+  2: ["Bad", "#C2410C"],
   1: ["Very Bad", "#D32F2F"],
 }
 const gradeOf = (rating) => GRADES[Math.min(5, Math.max(1, Math.round(Number(rating) || 1)))]
-const appRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+const appRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
 const postedAgo = (d) => {
   const t = new Date(d).getTime()
@@ -84,7 +84,7 @@ function AppReviewItem({ review, signedIn, onVote, onReport }) {
         </span>
       </p>
       {review.reply ? (
-        <div className="mt-2 rounded-lg border-l-4 border-app-brown bg-app-tint px-3 py-2">
+        <div className="mt-2 rounded-lg border-l-4 border-app-primary bg-app-tint px-3 py-2">
           <p className="inline-flex items-center gap-1 text-[12px] font-bold text-app-ink">
             <Store className="h-3.5 w-3.5" aria-hidden="true" /> Response from the seller
           </p>
@@ -101,7 +101,7 @@ function AppReviewItem({ review, signedIn, onVote, onReport }) {
               onClick={() => act(() => onVote(review))}
               aria-pressed={Boolean(review.votedHelpful)}
               className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-medium ${appRing} ${
-                review.votedHelpful ? "border-app-brown bg-app-tint text-app-brown" : "border-app-line bg-white text-app-ink"
+                review.votedHelpful ? "border-app-primary bg-app-tint text-app-primary" : "border-app-line bg-white text-app-ink"
               }`}
             >
               <ThumbsUp className="h-3.5 w-3.5" aria-hidden="true" /> Helpful
@@ -116,7 +116,7 @@ function AppReviewItem({ review, signedIn, onVote, onReport }) {
             </button>
           </>
         ) : null}
-        {review.isMine ? <span className="font-medium text-app-brown">Your Review</span> : null}
+        {review.isMine ? <span className="font-medium text-app-primary">Your Review</span> : null}
       </div>
     </li>
   )
@@ -161,7 +161,7 @@ function AppStyleReviews({
                     aria-label={`${label}: ${n} rating${n === 1 ? "" : "s"}${n ? (star === s ? ", showing only these" : ", show only these") : ""}`}
                     className={`flex w-full items-center gap-2 rounded py-1 text-left disabled:cursor-default ${appRing} ${star && star !== s ? "opacity-50" : ""}`}
                   >
-                    <span className="w-[66px] shrink-0 text-[12.5px] text-[#4A423D]">{label}</span>
+                    <span className="w-[66px] shrink-0 text-[12.5px] text-[#3D5654]">{label}</span>
                     <span className="h-[5px] flex-1 overflow-hidden rounded-[3px] bg-[#E9E9E9]" aria-hidden="true">
                       <span className="block h-full rounded-[3px]" style={{ width: `${pct}%`, background: colour }} />
                     </span>
@@ -178,14 +178,14 @@ function AppStyleReviews({
         <button
           type="button"
           onClick={() => setFormOpen(true)}
-          className={`mt-[14px] inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-app-brown bg-white px-4 text-[13.5px] font-semibold text-app-brown active:bg-app-tint ${appRing}`}
+          className={`mt-[14px] inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-app-primary bg-white px-4 text-[13.5px] font-semibold text-app-primary active:bg-app-tint ${appRing}`}
         >
           <PenLine className="h-[18px] w-[18px]" aria-hidden="true" />
           {myReview ? "Edit your review" : "Write a review"}
         </button>
       ) : !signedIn ? (
         <p className="mt-[14px] text-[13px] text-app-muted">
-          <Link to="/auth/login" className={`rounded font-semibold text-app-brown underline ${appRing}`}>Sign in</Link> to review products you've received.
+          <Link to="/auth/login" className={`rounded font-semibold text-app-primary underline ${appRing}`}>Sign in</Link> to review products you've received.
         </p>
       ) : null}
 
@@ -194,7 +194,7 @@ function AppStyleReviews({
           <p className="font-bold text-app-ink">
             {star ? `${GRADES[star][0]} reviews` : "Top Reviews"}
             {star ? (
-              <button type="button" onClick={() => setStar(null)} className={`ml-2 rounded text-[12px] font-semibold text-app-brown underline ${appRing}`}>Show all</button>
+              <button type="button" onClick={() => setStar(null)} className={`ml-2 rounded text-[12px] font-semibold text-app-primary underline ${appRing}`}>Show all</button>
             ) : null}
           </p>
           <label className="inline-flex items-center gap-2">
@@ -226,7 +226,7 @@ function AppStyleReviews({
           type="button"
           disabled={loading}
           onClick={() => (canExpand ? setShowAll(true) : onMore())}
-          className={`mt-4 inline-flex h-9 items-center justify-center rounded-lg border border-app-line bg-white px-4 text-[13px] font-semibold text-app-brown disabled:opacity-50 ${appRing}`}
+          className={`mt-4 inline-flex h-9 items-center justify-center rounded-lg border border-app-line bg-white px-4 text-[13px] font-semibold text-app-primary disabled:opacity-50 ${appRing}`}
         >
           {loading ? "Loading…" : "More Reviews"}
         </button>
@@ -346,7 +346,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
     <section aria-labelledby={headingId} className="rounded-[18px] bg-white px-6 py-6 font-app text-app-ink">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-12">
         <div>
-          <h2 id={headingId} className="font-app-display text-[28px] font-bold leading-[1.1] text-app-brown">Ratings &amp; Reviews</h2>
+          <h2 id={headingId} className="font-app-display text-[28px] font-bold leading-[1.1] text-app-primary">Ratings &amp; Reviews</h2>
 
           {total > 0 ? (
             <div className="mt-5 flex items-start gap-4">
@@ -373,7 +373,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
                         aria-label={`${label}: ${n} rating${n === 1 ? "" : "s"}${n ? (star === s ? ", showing only these" : ", show only these") : ""}`}
                         className={`flex w-full items-center gap-2 rounded px-1 py-1 text-left hover:bg-app-alt disabled:cursor-default disabled:hover:bg-transparent ${appRing} ${star && star !== s ? "opacity-50" : ""}`}
                       >
-                        <span className="w-[66px] shrink-0 text-[12.5px] text-[#4A423D]">{label}</span>
+                        <span className="w-[66px] shrink-0 text-[12.5px] text-[#3D5654]">{label}</span>
                         <span className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-[#E9E9E9]" aria-hidden="true">
                           <span className="block h-full rounded-[3px]" style={{ width: `${pct}%`, background: colour }} />
                         </span>
@@ -395,7 +395,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
               <button
                 type="button"
                 onClick={() => setFormOpen(true)}
-                className={`mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-app-brown px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-app-brown-deep ${appRing}`}
+                className={`mt-3 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-app-primary px-4 text-[13.5px] font-semibold text-white transition-colors hover:bg-app-primary-deep ${appRing}`}
               >
                 <PenLine className="h-[18px] w-[18px]" aria-hidden="true" />
                 {myReview ? "Edit your review" : "Write a review"}
@@ -403,7 +403,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
             </div>
           ) : !signedIn ? (
             <p className="mt-5 text-[13px] text-app-muted">
-              <Link to="/auth/login" className={`rounded font-semibold text-app-brown underline ${appRing}`}>Sign in</Link> to review products you've received.
+              <Link to="/auth/login" className={`rounded font-semibold text-app-primary underline ${appRing}`}>Sign in</Link> to review products you've received.
             </p>
           ) : null}
         </div>
@@ -413,7 +413,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
             <p className="text-[15px] font-bold text-app-ink">
               {star ? `${GRADES[star][0]} reviews` : "Top Reviews"}
               {star ? (
-                <button type="button" onClick={() => setStar(null)} className={`ml-2 rounded text-[12px] font-semibold text-app-brown underline ${appRing}`}>Show all</button>
+                <button type="button" onClick={() => setStar(null)} className={`ml-2 rounded text-[12px] font-semibold text-app-primary underline ${appRing}`}>Show all</button>
               ) : null}
             </p>
             <label className="inline-flex items-center gap-2">
@@ -444,7 +444,7 @@ export default function ProductReviews({ productId, productName, variant = "mobi
               type="button"
               disabled={loading}
               onClick={() => load(page + 1)}
-              className={`mt-3 inline-flex h-10 items-center justify-center rounded-full border border-app-brown bg-white px-5 text-[13px] font-semibold text-app-brown transition-colors hover:bg-app-tint disabled:opacity-50 ${appRing}`}
+              className={`mt-3 inline-flex h-10 items-center justify-center rounded-full border border-app-primary bg-white px-5 text-[13px] font-semibold text-app-primary transition-colors hover:bg-app-tint disabled:opacity-50 ${appRing}`}
             >
               {loading ? "Loading…" : "More Reviews"}
             </button>

@@ -19,13 +19,13 @@ import { Play, Navigation, Info, Circle } from 'lucide-react';
 const LIBRARIES = ['geometry', 'places'];
 
 const RIDER_BIKE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
-  <circle cx="30" cy="30" r="28" fill="white" stroke="#ff8100" stroke-width="4" />
+  <circle cx="30" cy="30" r="28" fill="white" stroke="#007373" stroke-width="4" />
   <g transform="translate(15, 15) scale(1.2)">
-    <path d="M19 7c0-1.1-.9-2-2-2h-3v2h3v2.65l-2.13 1.52c-.31.22-.5.57-.5.95V13h-4.4a2 2 0 00-1.92 1.45L6 20H2v2h4.5c1.07 0 1.97-.85 1.97-1.97V20l.4-1.2h3.13l.4 1.2c.4 1.2 1.5 2 2.77 2h.3c1.07 0 1.97-.85 1.97-1.97V20l-.4-1.2H14.1l-.33-1H18v-2h-2.17l-.67-2H18c1.1 0 2-.9 2-2V7h-1zM7 18h-.5C5.67 18 5 17.33 5 16.5S5.67 15 6.5 15H7v3zm8.5 0h-.5V15h.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z" fill="#ff8100" />
+    <path d="M19 7c0-1.1-.9-2-2-2h-3v2h3v2.65l-2.13 1.52c-.31.22-.5.57-.5.95V13h-4.4a2 2 0 00-1.92 1.45L6 20H2v2h4.5c1.07 0 1.97-.85 1.97-1.97V20l.4-1.2h3.13l.4 1.2c.4 1.2 1.5 2 2.77 2h.3c1.07 0 1.97-.85 1.97-1.97V20l-.4-1.2H14.1l-.33-1H18v-2h-2.17l-.67-2H18c1.1 0 2-.9 2-2V7h-1zM7 18h-.5C5.67 18 5 17.33 5 16.5S5.67 15 6.5 15H7v3zm8.5 0h-.5V15h.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z" fill="#007373" />
   </g>
 </svg>`;
 
-const SELLER_PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#FF6B35">
+const SELLER_PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="#00A6A6">
   <path d="M12 2C8.13 2 5 5.13 5 9c0 4.17 4.42 9.92 6.24 12.11.4.48 1.08.48 1.52 0C14.58 18.92 19 13.17 19 9c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5z"/>
   <circle cx="12" cy="9" r="3" fill="#FFFFFF"/>
 </svg>`;
@@ -349,7 +349,7 @@ const DeliveryTrackingMap = ({
               return decoded;
             })()}
             options={{
-              strokeColor: isOrderPickedUp ? '#3b82f6' : '#22c55e',
+              strokeColor: isOrderPickedUp ? '#008C8C' : '#22c55e',
               strokeWeight: 6,
               strokeOpacity: 1,
               zIndex: 10
@@ -372,7 +372,7 @@ const DeliveryTrackingMap = ({
               suppressMarkers: true,
               preserveViewport: true,
               polylineOptions: {
-                strokeColor: isOrderPickedUp ? '#3b82f6' : '#22c55e',
+                strokeColor: isOrderPickedUp ? '#008C8C' : '#22c55e',
                 strokeWeight: 6,
                 strokeOpacity: 0.8,
                 zIndex: 10
@@ -465,7 +465,7 @@ const DeliveryTrackingMap = ({
         )}
       </GoogleMap>
 
-      {/* 4. LIVE ARRIVAL BADGE (Pro Orange) */}
+      {/* 4. LIVE ARRIVAL BADGE (brand teal) */}
       <AnimatePresence>
         {riderLocation && currentEta && (
           <motion.div 
@@ -473,7 +473,7 @@ const DeliveryTrackingMap = ({
             animate={{ x: 0, opacity: 1 }}
             className="absolute top-4 left-4 z-[150] pointer-events-none"
           >
-            <div className="bg-orange-500/95 backdrop-blur-xl rounded-2xl p-3 shadow-[0_10px_30px_rgba(249,115,22,0.4)] border border-orange-400/50 flex flex-col min-w-[90px] group overflow-hidden relative">
+            <div className="bg-orange-500/95 backdrop-blur-xl rounded-2xl p-3 shadow-[0_10px_30px_rgba(0,115,115,0.35)] border border-orange-400/50 flex flex-col min-w-[90px] group overflow-hidden relative">
               <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent pointer-events-none" />
               <div className="flex flex-col z-10">
                 <span className="text-[9px] text-white/80 font-black uppercase tracking-[0.2em] mb-0.5">Arrival</span>

@@ -8,16 +8,12 @@ import useAppBackNavigation from "@store/hooks/useAppBackNavigation"
 // Import banner
 import collectionsBanner from "@store/assets/collectionspagebanner.png"
 
-// Gradient colors for collection cards
+// Brand colours for collection cards
 const gradientColors = [
-  "bg-gradient-to-br from-red-400 to-red-600",
-  "bg-gradient-to-br from-orange-400 to-orange-600",
-  "bg-gradient-to-br from-purple-500 to-pink-600",
-  "bg-gradient-to-br from-green-400 to-emerald-600",
-  "bg-gradient-to-br from-orange-400 to-red-500",
-  "bg-gradient-to-br from-amber-400 to-yellow-600",
-  "bg-gradient-to-br from-pink-400 to-rose-600",
-  "bg-gradient-to-br from-amber-400 to-orange-600",
+  "bg-app-primary",
+  "bg-app-ok",
+  "bg-app-primary-deep",
+  "bg-app-primary-chip",
 ]
 
 export default function Collections() {
@@ -61,7 +57,7 @@ export default function Collections() {
       </button>
 
       {/* Banner Section - Clean without dark overlay */}
-      <div className="relative w-full overflow-hidden min-h-[25vh] md:min-h-[30vh] bg-gradient-to-b from-amber-50 to-white">
+      <div className="relative w-full overflow-hidden min-h-[25vh] md:min-h-[30vh] bg-app-mist">
         <div className="absolute inset-0 z-0">
           <img
             src={collectionsBanner}
@@ -100,7 +96,7 @@ export default function Collections() {
                       {/* Left card - Food */}
                       <div className="absolute left-0 top-2 w-14 h-11 bg-white rounded-lg shadow-lg transform -rotate-12 overflow-hidden">
                         <div className="w-full h-full bg-gray-50 flex items-center justify-center p-1">
-                          <div className="w-8 h-8 bg-amber-400 rounded-full flex items-center justify-center">
+                          <div className="w-8 h-8 bg-app-primary rounded-full flex items-center justify-center">
                             <Shirt className="h-4 w-4 text-white" />
                           </div>
                         </div>
@@ -114,8 +110,8 @@ export default function Collections() {
                           <Store className="h-6 w-6 text-orange-500" />
                         </div>
                         {/* Striped awning */}
-                        <div className="absolute -top-0.5 left-0 right-0 h-2 bg-gradient-to-r from-orange-400 via-white to-orange-400"
-                          style={{ backgroundSize: '8px 100%', backgroundImage: 'repeating-linear-gradient(90deg, #fb923c 0px, #fb923c 4px, white 4px, white 8px)' }}
+                        <div className="absolute -top-0.5 left-0 right-0 h-2 "
+                          style={{ backgroundSize: '8px 100%', backgroundImage: 'repeating-linear-gradient(90deg, #00A6A6 0px, #00A6A6 4px, white 4px, white 8px)' }}
                         />
                       </div>
                     </div>
@@ -137,7 +133,7 @@ export default function Collections() {
               onClick={() => setIsCreateDialogOpen(true)}
               className="bg-white dark:bg-[#1a1a1a] border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-4 h-48 flex flex-col items-center justify-center gap-3 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
             >
-              <div className="w-12 h-12 rounded-full bg-[#FFF2EB] dark:bg-wh-brand/20 flex items-center justify-center border-2 border-wh-brand/30 dark:border-wh-brand/40">
+              <div className="w-12 h-12 rounded-full bg-[#E3F5F4] dark:bg-wh-brand/20 flex items-center justify-center border-2 border-wh-brand/30 dark:border-wh-brand/40">
                 <Plus className="h-6 w-6 text-wh-brand-ink dark:text-wh-brand" />
               </div>
               <div className="text-center">
@@ -217,7 +213,7 @@ export default function Collections() {
               <Button
                 onClick={handleCreateCollection}
                 disabled={!newCollectionName.trim()}
-                className="flex-1 h-11 bg-wh-brand hover:bg-wh-brand-600 text-wh-text rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 h-11 bg-wh-brand hover:bg-wh-brand-600 text-white rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Create Collection
               </Button>

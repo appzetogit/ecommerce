@@ -271,7 +271,7 @@ export default function SubmitComplaint() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-wh-brand text-wh-text py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-wh-brand-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-wh-brand text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-wh-brand-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting ? (
               <>

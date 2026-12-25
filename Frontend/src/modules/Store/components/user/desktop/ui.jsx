@@ -63,7 +63,7 @@ export function CtaButton({ variant = 'primary', children, className, type = 'bu
   const tone =
     variant === 'secondary'
       ? 'bg-wh-cta-2 hover:bg-wh-cta-2-hover border-wh-cta-2 text-white'
-      : 'bg-wh-cta hover:bg-wh-cta-hover border-[#DDB089] text-wh-text'
+      : 'bg-wh-cta hover:bg-wh-cta-hover border-[#F0E300] text-wh-text'
   return (
     <button
       type={type}
@@ -124,6 +124,7 @@ export function DeliveryPromise({ mode = 'shop', etaMinutes, date, className }) 
         : typeof date === 'string' ? date : null
     text = label ? `Delivery by ${label}` : formatDeliveryWindow(estimate)
   }
+  if (!text) return null
   return <p className={cx('text-[13px] font-medium text-wh-success', className)}>{text}</p>
 }
 

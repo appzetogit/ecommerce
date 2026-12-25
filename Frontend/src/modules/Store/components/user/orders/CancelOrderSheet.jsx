@@ -66,7 +66,7 @@ export default function CancelOrderSheet({ order, onClose, onCancelled }) {
                 onClick={() => setReason(r)}
                 aria-pressed={reason === r}
                 className={`rounded-full border px-3 py-1.5 text-[12px] font-semibold ${
-                  reason === r ? "border-[#EA580C] bg-[#FFF1E7] text-[#C2410C]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
+                  reason === r ? "border-[#007373] bg-[#E3F5F4] text-[#00605F]" : "border-gray-200 text-gray-700 dark:border-zinc-700 dark:text-gray-200"
                 }`}
               >
                 {r}

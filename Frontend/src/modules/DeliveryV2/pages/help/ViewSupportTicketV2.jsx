@@ -42,7 +42,7 @@ export const ViewSupportTicketV2 = () => {
   }, [ticketId]);
 
   if (loading) return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="w-8 h-8 animate-spin text-orange-500" /></div>;
-  if (!ticket) return <div className="p-20 text-center text-gray-400 font-bold uppercase tracking-widest h-screen">Ticket Not Found</div>;
+  if (!ticket) return <div className="p-20 text-center text-gray-400 font-bold tracking-wide h-screen">Request not found</div>;
 
   const getStatusColor = (status) => {
     switch (status?.toLowerCase()) {
@@ -54,23 +54,23 @@ export const ViewSupportTicketV2 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 font-poppins pb-20">
+    <div className="min-h-screen bg-gray-50 font-app pb-20">
       {/* Header */}
       <div className="bg-white px-4 py-5 flex items-center gap-4 fixed top-0 w-full z-50 shadow-sm border-b border-gray-50">
         <button onClick={goBack} className="p-1 hover:bg-gray-50 rounded-full">
-           <ArrowLeft className="w-6 h-6 text-gray-950" />
+           <ArrowLeft className="w-6 h-6 text-app-ink" />
         </button>
-        <h1 className="text-xl font-black text-gray-950 uppercase tracking-tight">Ticket Info</h1>
+        <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight">Help request</h1>
       </div>
 
       <div className="pt-24 px-4 space-y-6">
          {/* Status & ID */}
          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center justify-between">
             <div className="space-y-1">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">ID Reference</p>
-               <h3 className="text-lg font-black text-gray-950">#{ticket.ticketId || "Pending"}</h3>
+               <p className="text-[12px] font-bold text-app-muted">Request ID</p>
+               <h3 className="text-lg font-app-display font-extrabold text-app-ink">#{ticket.ticketId || "Pending"}</h3>
             </div>
-            <div className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest ${getStatusColor(ticket.status)}`}>
+            <div className={`px-4 py-2 rounded-xl text-[12px] font-bold uppercase ${getStatusColor(ticket.status)}`}>
                {ticket.status}
             </div>
          </div>
@@ -78,11 +78,11 @@ export const ViewSupportTicketV2 = () => {
          {/* Subject & Description */}
          <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 space-y-4">
             <div className="space-y-1">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Subject</p>
-               <h4 className="text-sm font-black text-gray-950">{ticket.subject}</h4>
+               <p className="text-[12px] font-bold text-app-muted">Subject</p>
+               <h4 className="text-sm font-app-display font-extrabold text-app-ink">{ticket.subject}</h4>
             </div>
             <div className="space-y-1 pt-4 border-t border-gray-50">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Detail Description</p>
+               <p className="text-[12px] font-bold text-app-muted">Details</p>
                <p className="text-xs text-gray-600 font-medium leading-relaxed">{ticket.description}</p>
             </div>
          </div>
@@ -93,12 +93,12 @@ export const ViewSupportTicketV2 = () => {
                <ShieldCheck className="w-5 h-5 text-orange-500" />
             </div>
             <div className="space-y-2">
-               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Support Response</p>
+               <p className="text-[12px] font-bold text-app-muted">Our reply</p>
                <p className="text-xs text-orange-600 font-bold leading-relaxed italic">
                  {ticket.adminResponse || "Our support team is currently reviewing your ticket. You'll receive a notification once there is an update."}
                </p>
                {ticket.respondedAt && (
-                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                 <p className="text-[12px] font-bold text-app-muted">
                    Updated {new Date(ticket.respondedAt).toLocaleString()}
                  </p>
                )}
@@ -107,7 +107,7 @@ export const ViewSupportTicketV2 = () => {
 
          <div className="mt-10 flex flex-col items-center justify-center opacity-20 gap-4">
             <Mail className="w-12 h-12" />
-            <p className="text-[10px] font-black uppercase tracking-[0.4em] text-center">{companyName} Support</p>
+            <p className="text-[12px] font-bold text-center">{companyName} Support</p>
          </div>
       </div>
     </div>

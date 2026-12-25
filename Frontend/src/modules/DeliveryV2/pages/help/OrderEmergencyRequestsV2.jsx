@@ -93,20 +93,20 @@ export const OrderEmergencyRequestsV2 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f7f8] pb-12 font-poppins">
+    <div className="min-h-screen bg-[#f7f7f8] pb-12 font-app">
       <div className="sticky top-0 z-40 flex items-center gap-4 border-b border-gray-100 bg-white px-4 py-5">
         <button
           onClick={goBack}
           className="rounded-full p-1 hover:bg-gray-50"
           aria-label="Go back"
         >
-          <ArrowLeft className="h-6 w-6 text-gray-950" />
+          <ArrowLeft className="h-6 w-6 text-app-ink" />
         </button>
         <div>
-          <h1 className="text-lg font-black text-gray-950">
+          <h1 className="text-lg font-app-display font-extrabold text-app-ink">
             Active Order Emergency
           </h1>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+          <p className="text-[12px] font-bold text-app-muted">
             Request delivery reassignment
           </p>
         </div>
@@ -121,7 +121,7 @@ export const OrderEmergencyRequestsV2 = () => {
           <>
             <section className="rounded-3xl border border-gray-100 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
-                <h2 className="text-sm font-black uppercase tracking-wide text-gray-950">
+                <h2 className="text-sm font-app-display font-extrabold tracking-wide text-app-ink">
                   Current order
                 </h2>
                 <button
@@ -135,7 +135,7 @@ export const OrderEmergencyRequestsV2 = () => {
 
               {activeOrder ? (
                 <div className="space-y-2 rounded-2xl bg-gray-50 p-4">
-                  <p className="text-base font-black text-gray-950">
+                  <p className="text-base font-black text-app-ink">
                     Order #{getOrderId(activeOrder)}
                   </p>
                   <p className="text-xs font-semibold text-gray-600">
@@ -144,7 +144,7 @@ export const OrderEmergencyRequestsV2 = () => {
                       activeOrder?.sellerName ||
                       "Seller"}
                   </p>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-orange-600">
+                  <p className="text-[12px] font-bold text-orange-600">
                     {orderStatus.replaceAll("_", " ")}
                   </p>
                 </div>
@@ -173,7 +173,7 @@ export const OrderEmergencyRequestsV2 = () => {
                   <button
                     onClick={submitRequest}
                     disabled={submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 p-4 text-sm font-black uppercase tracking-widest text-white disabled:opacity-50"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-red-600 p-4 text-sm font-black tracking-wide text-white disabled:opacity-50"
                   >
                     {submitting ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
@@ -199,7 +199,7 @@ export const OrderEmergencyRequestsV2 = () => {
             </section>
 
             <section className="space-y-3">
-              <h2 className="px-1 text-xs font-black uppercase tracking-widest text-gray-500">
+              <h2 className="px-1 text-xs font-app-display font-extrabold tracking-wide text-gray-500">
                 Request history
               </h2>
               {requests.length === 0 ? (
@@ -214,7 +214,7 @@ export const OrderEmergencyRequestsV2 = () => {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-sm font-black text-gray-950">
+                        <p className="text-sm font-black text-app-ink">
                           Order #{getOrderId(request.order)}
                         </p>
                         <p className="mt-2 text-xs font-medium leading-relaxed text-gray-600">
@@ -222,7 +222,7 @@ export const OrderEmergencyRequestsV2 = () => {
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 rounded-full border px-3 py-1 text-[9px] font-black uppercase tracking-wider ${
+                        className={`shrink-0 rounded-full border px-3 py-1 text-[12px] font-bold uppercase ${
                           statusClass[request.status] || statusClass.closed
                         }`}
                       >

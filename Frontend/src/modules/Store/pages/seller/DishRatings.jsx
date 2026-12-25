@@ -112,7 +112,7 @@ function ReviewCard({ review, onReplied }) {
             <button
               type="submit"
               disabled={busy || !text.trim()}
-              className="rounded-full bg-wh-brand px-4 py-1.5 text-xs font-semibold text-wh-text disabled:opacity-50"
+              className="rounded-full bg-wh-brand px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
             >
               {busy ? "Posting…" : "Post reply"}
             </button>
@@ -193,7 +193,7 @@ export default function DishRatings() {
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
               className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
-                filter === f.key ? "border-wh-brand bg-wh-brand text-wh-text" : "border-gray-300 bg-white text-gray-700"
+                filter === f.key ? "border-wh-brand bg-wh-brand text-white" : "border-gray-300 bg-white text-gray-700"
               }`}
             >
               {f.label}

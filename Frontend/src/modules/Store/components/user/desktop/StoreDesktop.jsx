@@ -89,10 +89,6 @@ export default function StoreDesktop({ seller, sections = [], coverImage, isOpen
                 <span className="inline-flex items-center gap-1 font-medium text-wh-success">
                   <Clock className="h-4 w-4" aria-hidden="true" /> Delivers in {eta}
                 </span>
-              ) : !isQuick ? (
-                <span className="inline-flex items-center gap-1 font-medium text-wh-success">
-                  <Clock className="h-4 w-4" aria-hidden="true" /> Ships in 2–4 days
-                </span>
               ) : null}
               {location || distance ? (
                 <span className="inline-flex items-center gap-1">

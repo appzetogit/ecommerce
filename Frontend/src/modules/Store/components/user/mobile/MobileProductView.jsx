@@ -110,7 +110,7 @@ export default function MobileProductView({
       ? minDays > 0 && minDays !== maxDays
         ? `${minDays}–${maxDays} days`
         : `${maxDays} day${maxDays === 1 ? "" : "s"}`
-      : "2–4 days"
+      : ""
 
   // This variant (or the product, when it has no variants) already in the cart.
   const hasVariants = (product?.variants || []).some((v) => v && v.isActive !== false)
@@ -199,7 +199,7 @@ export default function MobileProductView({
   const iconBtn = `relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-black/5 ${focusRing}`
 
   return (
-    <div className="min-h-screen bg-app-cream pb-[calc(84px+env(safe-area-inset-bottom))] font-app text-app-ink lg:hidden">
+    <div className="min-h-screen bg-app-page pb-[calc(84px+env(safe-area-inset-bottom))] font-app text-app-ink lg:hidden">
       {/* Top bar */}
       <header className="sticky top-0 z-40 flex h-14 items-center bg-white px-1.5">
         <button type="button" onClick={goBack} aria-label="Back" className={iconBtn}>
@@ -211,7 +211,7 @@ export default function MobileProductView({
           aria-label={delivering ? `${delivering}. Change delivery location` : "Set delivery location"}
           className={`flex min-w-0 flex-1 items-center gap-1 rounded px-1 text-left ${focusRing}`}
         >
-          <MapPin className="h-[17px] w-[17px] shrink-0 fill-app-brown text-white" strokeWidth={2} aria-hidden="true" />
+          <MapPin className="h-[17px] w-[17px] shrink-0 fill-app-primary text-white" strokeWidth={2} aria-hidden="true" />
           <span className="truncate text-[12.5px] font-bold text-app-ink">{delivering || "Set delivery location"}</span>
         </button>
         <Link to={storePath("/search")} aria-label="Search" className={iconBtn}>
@@ -225,7 +225,7 @@ export default function MobileProductView({
           {cartCount > 0 ? (
             <span
               key={cartCount}
-              className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-brown px-1 text-[10px] font-bold leading-none text-white"
+              className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-primary px-1 text-[10px] font-bold leading-none text-white"
             >
               {cartCount > 99 ? "99+" : cartCount}
             </span>
@@ -280,7 +280,7 @@ export default function MobileProductView({
             {images.map((src, i) => (
               <span
                 key={src}
-                className={`mx-[3px] h-[5px] rounded-[3px] transition-all duration-200 ${i === index ? "w-[22px] bg-app-brown" : "w-5 bg-[#E6E6E6]"}`}
+                className={`mx-[3px] h-[5px] rounded-[3px] transition-all duration-200 ${i === index ? "w-[22px] bg-app-primary" : "w-5 bg-[#E6E6E6]"}`}
               />
             ))}
           </div>
@@ -294,7 +294,7 @@ export default function MobileProductView({
             {similar.length} Similar Product{similar.length === 1 ? "" : "s"}
           </p>
           <ul className="mt-2.5 flex gap-2.5 overflow-x-auto px-[14px] pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <li className="h-[76px] w-[62px] shrink-0 overflow-hidden rounded-lg border-2 border-app-brown bg-white" aria-current="true">
+            <li className="h-[76px] w-[62px] shrink-0 overflow-hidden rounded-lg border-2 border-app-primary bg-white" aria-current="true">
               {images[0] ? <img src={images[0]} alt={`${product?.name} (this product)`} className="h-full w-full object-cover" /> : <ImagePlaceholder name={product?.name} />}
             </li>
             {similar.slice(0, 8).map((p) => {
@@ -319,9 +319,9 @@ export default function MobileProductView({
       <Band gap="mt-2.5">
         <div className="flex items-start">
           <div className="min-w-0 flex-1">
-            <h1 className="line-clamp-2 text-[14.5px] font-normal leading-[1.35] text-[#4A423D]">{product?.name}</h1>
+            <h1 className="line-clamp-2 text-[14.5px] font-normal leading-[1.35] text-[#3D5654]">{product?.name}</h1>
             {sellerName ? (
-              <Link to={sellerHref} className={`mt-1 inline-flex items-center gap-0.5 rounded text-[12.5px] font-semibold text-app-brown ${focusRing}`}>
+              <Link to={sellerHref} className={`mt-1 inline-flex items-center gap-0.5 rounded text-[12.5px] font-semibold text-app-primary ${focusRing}`}>
                 By {sellerName} <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             ) : null}
@@ -356,16 +356,18 @@ export default function MobileProductView({
           {discountPercent > 0 ? <span className="text-[13.5px] font-extrabold text-app-ok">{discountPercent}% off</span> : null}
         </p>
         <p className="mt-[3px] text-[11px] text-app-muted">Inclusive of All Taxes</p>
-        <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] font-bold text-app-ink">
-          {isQuick ? <Zap className="h-[17px] w-[17px] text-app-brown" aria-hidden="true" /> : <Truck className="h-[17px] w-[17px] text-app-brown" aria-hidden="true" />}
-          {deliveryLine}
-        </p>
+        {deliveryLine ? (
+          <p className="mt-2.5 flex items-center gap-1.5 text-[12.5px] font-bold text-app-ink">
+            {isQuick ? <Zap className="h-[17px] w-[17px] text-app-primary" aria-hidden="true" /> : <Truck className="h-[17px] w-[17px] text-app-primary" aria-hidden="true" />}
+            {deliveryLine}
+          </p>
+        ) : null}
 
         {notInThisStore ? (
           <div className="mt-2.5 rounded-lg bg-app-tint p-3 text-[13px] text-app-ink">
             Not sold in {isQuick ? "Quick" : "Shop"}.{" "}
             {altPath ? (
-              <Link to={altPath} className={`rounded font-bold text-app-brown underline ${focusRing}`}>
+              <Link to={altPath} className={`rounded font-bold text-app-primary underline ${focusRing}`}>
                 See it in {altChannel === "quick" ? "Quick" : "Shop"}
               </Link>
             ) : null}
@@ -409,7 +411,7 @@ export default function MobileProductView({
                             aria-label={enabled ? value : `${value} (sold out)`}
                             onClick={() => onSelectAttribute(opt.name, value)}
                             className={`h-14 w-12 overflow-hidden rounded-lg p-0.5 disabled:opacity-35 ${focusRing} ${
-                              selected ? "border-2 border-app-brown" : "border border-app-line"
+                              selected ? "border-2 border-app-primary" : "border border-app-line"
                             }`}
                           >
                             {photo ? (
@@ -430,7 +432,7 @@ export default function MobileProductView({
                           onClick={() => onSelectAttribute(opt.name, value)}
                           className={`min-w-12 rounded-lg px-4 py-2 text-[12px] transition-colors disabled:cursor-not-allowed disabled:line-through disabled:opacity-40 ${focusRing} ${
                             selected
-                              ? "border-[1.5px] border-app-brown bg-app-tint font-extrabold text-app-brown"
+                              ? "border-[1.5px] border-app-primary bg-app-tint font-extrabold text-app-primary"
                               : "border border-app-line bg-white font-semibold text-app-ink"
                           }`}
                         >
@@ -449,7 +451,7 @@ export default function MobileProductView({
       {/* Sold by */}
       {sellerName ? (
         <Link to={sellerHref} className={`mt-2 flex w-full items-center gap-3 bg-white px-[14px] py-[14px] ${focusRingInset}`}>
-          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-app-tint text-app-brown">
+          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-app-tint text-app-primary">
             <Store className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
           </span>
           <span className="min-w-0 flex-1">
@@ -488,7 +490,7 @@ export default function MobileProductView({
           type="button"
           onClick={add}
           disabled={disabled}
-          className={`flex h-[46px] flex-1 items-center justify-center gap-2 rounded-lg border-[1.5px] border-app-brown bg-white text-[14px] font-bold text-app-brown active:scale-[0.99] disabled:border-[#D6D6D6] disabled:text-[#9B9B9B] ${focusRing}`}
+          className={`flex h-[46px] flex-1 items-center justify-center gap-2 rounded-lg border-[1.5px] border-app-primary bg-white text-[14px] font-bold text-app-primary active:scale-[0.99] disabled:border-[#D6D6D6] disabled:text-[#9B9B9B] ${focusRing}`}
         >
           <ShoppingCart className="h-[18px] w-[18px]" aria-hidden="true" />
           {disabled ? disabledLabel : inCart ? "Go to Cart" : "Add to Cart"}
@@ -497,7 +499,7 @@ export default function MobileProductView({
           type="button"
           onClick={buyNow}
           disabled={disabled}
-          className={`flex h-[46px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-app-brown text-[14px] font-bold text-white active:scale-[0.99] disabled:bg-[#D6D6D6] ${focusRing}`}
+          className={`flex h-[46px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-app-primary text-[14px] font-bold text-white active:scale-[0.99] disabled:bg-[#D6D6D6] ${focusRing}`}
         >
           <Zap className="h-5 w-5 fill-white" aria-hidden="true" />
           Buy Now

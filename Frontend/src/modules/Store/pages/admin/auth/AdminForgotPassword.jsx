@@ -16,8 +16,8 @@ import {
   getModulePowerScanning,
 } from "@store/utils/businessSettings"
 
-const THEME = "#FD920B"
-const THEME_INK = "#B45309"
+const THEME = "#00A6A6"
+const THEME_INK = "#007373"
 const inkFor = (c) => (String(c).toUpperCase() === THEME ? THEME_INK : c)
 
 const STEP_META = {
@@ -260,25 +260,21 @@ export default function AdminForgotPassword() {
       }
 
   const inputClass =
-    "h-12 rounded-xl border border-gray-200 bg-white text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30"
+    "h-12 rounded-xl border border-gray-200 bg-white text-gray-900 transition-all placeholder:text-gray-400 focus:border-gray-300 focus:bg-white focus-visible:ring-2 focus-visible:ring-wh-brand/30"
 
   const { title, subtitle } = STEP_META[step]
 
   return (
     <div className="flex h-[100dvh] overflow-hidden bg-white">
       <div className="hidden h-full lg:block lg:w-1/2">
-        <AdminAuthHero themeColor={themeColor} logoUrl={logoUrl} />
+        <AdminAuthHero />
       </div>
 
-      <div className="flex h-full w-full flex-col bg-[#F0F2F5] lg:w-1/2">
+      <div className="flex h-full w-full flex-col bg-app-page lg:w-1/2">
         <div
           className="relative shrink-0 overflow-hidden px-6 py-5 lg:hidden"
-          style={{ backgroundColor: "#141018" }}
+          style={{ backgroundColor: "#032A27" }}
         >
-          <div
-            className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full blur-2xl"
-            style={{ backgroundColor: `${themeColor}35` }}
-          />
           <div className="relative flex items-center gap-2.5">
             <div
               className="flex h-8 w-8 items-center justify-center rounded-lg"
@@ -297,11 +293,11 @@ export default function AdminForgotPassword() {
           <motion.div {...formMotion} className="my-auto w-full max-w-[400px]">
             <div className="mb-6 text-center lg:text-left">
               <div className="mb-5 flex justify-center lg:justify-start">
-                <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+                <div className="flex h-[72px] items-center lg:hidden">
                   <img
                     src={logoUrl || brandMark}
                     alt={`${companyName} logo`}
-                    className="h-full w-full scale-[1.65] object-contain"
+                    className="h-full w-auto max-w-[220px] object-contain"
                     loading="lazy"
                     onError={(e) => {
                       if (e.target.src !== brandMark) {
@@ -315,7 +311,7 @@ export default function AdminForgotPassword() {
               <p className="mt-1 text-sm text-gray-500">{subtitle}</p>
             </div>
 
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.08)] sm:p-7">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6  sm:p-7">
               <StepIndicator step={step} themeColor={themeColor} />
 
               {error && (

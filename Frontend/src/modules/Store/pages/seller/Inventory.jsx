@@ -732,7 +732,7 @@ function SimpleCalendar({ selectedDate, onDateSelect, isOpen, onClose }) {
                     className={`h-10 text-sm rounded transition-colors ${!isCurrent
                         ? 'text-gray-300'
                         : isSelectedDate
-                          ? 'bg-black text-white'
+                          ? 'bg-app-primary text-white'
                           : isTodayDate
                             ? 'bg-gray-100 text-black font-semibold'
                             : 'text-gray-700 hover:bg-gray-100'
@@ -1597,7 +1597,7 @@ export default function Inventory() {
             {selectedFilter !== "all" ? (
               <span
                 className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full"
-                style={{ backgroundColor: "var(--module-theme-color, #2563EB)" }}
+                style={{ backgroundColor: "var(--module-theme-color, #007373)" }}
               />
             ) : null}
           </button>
@@ -1674,7 +1674,7 @@ export default function Inventory() {
                 <SlidersHorizontal className="w-4 h-4 text-slate-700" />
                 <span>Filters</span>
                 {selectedFilter !== "all" && (
-                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ backgroundColor: "var(--module-theme-color, #2563EB)" }} />
+                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full" style={{ backgroundColor: "var(--module-theme-color, #007373)" }} />
                 )}
               </button>
 
@@ -1706,18 +1706,18 @@ export default function Inventory() {
                         : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-white"
                     }`}
                     style={isActive ? {
-                      borderColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.5)",
-                      color: "var(--module-theme-color, #2563EB)",
-                      backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.16)",
-                      boxShadow: "0 14px 28px -24px rgba(var(--module-theme-rgb, 37,99,235), 0.65)",
+                      borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.5)",
+                      color: "var(--module-theme-color, #007373)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.16)",
+                      boxShadow: "0 14px 28px -24px rgba(var(--module-theme-rgb, 0,115,115), 0.65)",
                     } : undefined}
                   >
                     <span>{option.label}</span>
                     <span className={`ml-2 inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] ${
                       isActive ? "" : "bg-white text-slate-500"
                     }`} style={isActive ? {
-                      backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.12)",
-                      color: "var(--module-theme-color, #2563EB)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.12)",
+                      color: "var(--module-theme-color, #007373)",
                     } : undefined}>
                       {count}
                     </span>
@@ -1742,7 +1742,7 @@ export default function Inventory() {
                   <button
                     type="button"
                     onClick={() => setActiveDesktopCategory("all")}
-                    className={`w-full px-4 py-3 text-left text-sm transition-colors ${activeDesktopCategory === "all" ? "bg-slate-900 text-white font-semibold" : "text-slate-600 hover:bg-slate-50"}`}
+                    className={`w-full px-4 py-3 text-left text-sm transition-colors ${activeDesktopCategory === "all" ? "bg-app-primary text-white font-semibold" : "text-slate-600 hover:bg-slate-50"}`}
                   >
                     All items
                   </button>
@@ -1751,7 +1751,7 @@ export default function Inventory() {
                       type="button"
                       key={cat.id}
                       onClick={() => setActiveDesktopCategory(cat.id)}
-                      className={`w-full px-4 py-3 text-left text-sm transition-colors border-t border-slate-100 flex items-center justify-between gap-2 ${activeDesktopCategory === cat.id ? "bg-slate-900 text-white font-semibold" : "text-slate-600 hover:bg-slate-50"}`}
+                      className={`w-full px-4 py-3 text-left text-sm transition-colors border-t border-slate-100 flex items-center justify-between gap-2 ${activeDesktopCategory === cat.id ? "bg-app-primary text-white font-semibold" : "text-slate-600 hover:bg-slate-50"}`}
                     >
                       <span className="truncate">{cat.name}</span>
                       <span className={`text-xs font-bold ${activeDesktopCategory === cat.id ? "text-white/80" : "text-slate-400"}`}>
@@ -2182,7 +2182,7 @@ export default function Inventory() {
                   )}
                   <button
                     onClick={handleFilterApply}
-                    className={`${selectedFilter !== "all" ? 'flex-1' : 'w-full'} bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors`}
+                    className={`${selectedFilter !== "all" ? 'flex-1' : 'w-full'} bg-app-primary text-white py-3 rounded-lg font-medium hover:bg-app-primary-deep transition-colors`}
                   >
                     Apply
                   </button>
@@ -2353,7 +2353,7 @@ export default function Inventory() {
                   </button>
                   <button
                     onClick={handleToggleConfirm}
-                    className="flex-1 bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+                    className="flex-1 bg-app-primary text-white py-3 rounded-lg font-medium hover:bg-app-primary-deep transition-colors"
                   >
                     Confirm
                   </button>
@@ -2421,13 +2421,13 @@ export default function Inventory() {
                     })
                   }}
                   className="w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all group"
-                  style={{ borderColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.18)" }}
+                  style={{ borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.18)" }}
                 >
                   <div
                     className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"
                     style={{
-                      backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.10)",
-                      color: "var(--module-theme-color, #2563EB)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                      color: "var(--module-theme-color, #007373)",
                     }}
                   >
                     <Plus className="w-6 h-6" />
@@ -2444,13 +2444,13 @@ export default function Inventory() {
                     setIsBulkUploadModalOpen(true)
                   }}
                   className="w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-blue-200 transition-all group"
-                  style={{ borderColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.18)" }}
+                  style={{ borderColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.18)" }}
                 >
                   <div
                     className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform"
                     style={{
-                      backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.10)",
-                      color: "var(--module-theme-color, #2563EB)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
+                      color: "var(--module-theme-color, #007373)",
                     }}
                   >
                     <FileUp className="w-6 h-6" />
@@ -2473,8 +2473,8 @@ export default function Inventory() {
           onClick={() => setIsAddPopupOpen(true)}
           className="rounded-full px-5 py-3 text-sm font-semibold text-white"
           style={{
-            background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 37,99,235), 0.88), var(--module-theme-color, #2563EB))",
-            boxShadow: "0 22px 40px -24px rgba(var(--module-theme-rgb, 37,99,235), 0.75)",
+            background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,115,115), 0.88), var(--module-theme-color, #007373))",
+            boxShadow: "0 22px 40px -24px rgba(var(--module-theme-rgb, 0,115,115), 0.75)",
           }}
         >
           + Add item

@@ -756,7 +756,7 @@ export default function Coupons() {
                 <button
                   type="submit"
                   disabled={isSubmitting || Object.keys(errors).length > 0}
-                  className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 rounded-lg bg-app-primary text-white text-sm font-semibold hover:bg-app-primary-deep disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
                 >
                   {isSubmitting ? "Creating..." : "Create Coupon"}
                 </button>

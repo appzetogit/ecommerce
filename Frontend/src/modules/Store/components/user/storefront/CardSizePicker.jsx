@@ -39,7 +39,7 @@ export default function CardSizePicker({ product, channel = "shop", onPick, onCl
       ref={ref}
       role="dialog"
       aria-label={`Choose a ${optionName.toLowerCase()} for ${product?.name || "this product"}`}
-      className="absolute inset-x-[5px] bottom-[5px] z-20 rounded-[12px] border border-app-line bg-white p-3 font-app shadow-[0_-4px_18px_rgba(25,20,17,0.14)]"
+      className="absolute inset-x-[5px] bottom-[5px] z-20 rounded-[12px] border border-app-line bg-white p-3 font-app shadow-[0_-4px_18px_rgba(3,42,39,0.14)]"
       onClick={(e) => { e.preventDefault(); e.stopPropagation() }}
     >
       <div className="mb-2.5 flex items-start justify-between gap-2">
@@ -51,7 +51,7 @@ export default function CardSizePicker({ product, channel = "shop", onPick, onCl
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-app-muted transition-colors hover:bg-app-alt hover:text-app-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+          className="-mr-1 -mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-app-muted transition-colors hover:bg-app-alt hover:text-app-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -72,12 +72,12 @@ export default function CardSizePicker({ product, channel = "shop", onPick, onCl
               aria-pressed={selected}
               title={inStock ? label : `${label} — sold out`}
               aria-label={inStock ? undefined : `${label} (sold out)`}
-              className={`min-w-[42px] rounded-lg px-2.5 py-1.5 text-[12px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown ${
+              className={`min-w-[42px] rounded-lg px-2.5 py-1.5 text-[12px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary ${
                 !inStock
-                  ? "cursor-not-allowed border border-app-line bg-app-alt font-semibold text-[#BDB5AE] line-through"
+                  ? "cursor-not-allowed border border-app-line bg-app-alt font-semibold text-[#A3BFBD] line-through"
                   : selected
-                    ? "border-[1.5px] border-app-brown bg-app-tint font-extrabold text-app-brown"
-                    : "border border-app-line bg-white font-semibold text-app-ink hover:border-app-brown hover:bg-app-tint hover:text-app-brown"
+                    ? "border-[1.5px] border-app-primary bg-app-tint font-extrabold text-app-primary"
+                    : "border border-app-line bg-white font-semibold text-app-ink hover:border-app-primary hover:bg-app-tint hover:text-app-primary"
               }`}
             >
               {label}

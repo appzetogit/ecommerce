@@ -52,7 +52,7 @@ function BottomNavOrders() {
   return (
     <div className="md:hidden fixed bottom-0 left-0 right-0 z-[60] px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto w-full max-w-md">
-        <div className="relative overflow-hidden rounded-full bg-gray-900/96 backdrop-blur-xl py-1.5 px-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)] border border-white/10">
+        <div className="relative overflow-hidden rounded-full bg-app-primary-darker py-1.5 px-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)] border border-white/10">
           <div className="relative flex items-center justify-around gap-1">
             {tabs.map((tab) => {
               const Icon = tab.icon
@@ -71,20 +71,18 @@ function BottomNavOrders() {
                     <motion.div
                       layoutId="bottomNavActive"
                       className="absolute inset-x-1 inset-y-1 rounded-full"
-                      style={{ backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.16)" }}
+                      style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
                       initial={false}
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
                   <Icon
-                    className={`relative z-10 h-[18px] w-[18px] transition-all duration-300 ${isActive ? "scale-110" : "text-white/40"
+                    className={`relative z-10 h-[18px] w-[18px] transition-all duration-300 ${isActive ? "scale-110 text-app-pop" : "text-[#CFE5E3]"
                       }`}
-                    style={isActive ? { color: "var(--module-theme-color, #2563EB)" } : undefined}
                   />
                   <span
-                    className={`relative z-10 whitespace-nowrap text-[9px] font-bold tracking-tight transition-colors duration-300 ${isActive ? "" : "text-white/40"
+                    className={`relative z-10 whitespace-nowrap text-[12px] font-bold tracking-tight transition-colors duration-300 ${isActive ? "text-app-pop" : "text-[#CFE5E3]"
                       }`}
-                    style={isActive ? { color: "var(--module-theme-color, #2563EB)" } : undefined}
                   >
                     {tab.label}
                   </span>

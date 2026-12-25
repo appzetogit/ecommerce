@@ -1018,13 +1018,13 @@ export default function ItemDetailsPage() {
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={() => openAiStudio("enhance")}
-                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-violet-200 bg-violet-50 text-violet-700 text-sm font-semibold hover:bg-violet-100"
+                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100"
                 >
                   <Sparkles className="w-4 h-4" /> Enhance
                 </button>
                 <button
                   onClick={() => openAiStudio("mannequin")}
-                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-violet-200 bg-violet-50 text-violet-700 text-sm font-semibold hover:bg-violet-100"
+                  className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-sm font-semibold hover:bg-blue-100"
                 >
                   <Shirt className="w-4 h-4" /> Mannequin shots
                 </button>
@@ -1060,7 +1060,7 @@ export default function ItemDetailsPage() {
             />
             <button
               onClick={handleCameraClick}
-              className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-xl text-sm font-semibold cursor-pointer hover:from-gray-800 hover:to-gray-700 transition-all shadow-md hover:shadow-lg active:scale-95"
+              className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 bg-app-primary text-white rounded-xl text-sm font-semibold cursor-pointer hover:bg-app-primary-deep transition-all shadow-md hover:shadow-lg active:scale-95"
             >
               <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
                 <Plus className="w-4 h-4" />
@@ -1387,7 +1387,7 @@ export default function ItemDetailsPage() {
                       onClick={() => handleGstSelect(gstValue)}
                       className={`w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                         gst === gstValue
-                          ? "bg-gray-900 text-white"
+                          ? "bg-app-primary text-white"
                           : "bg-gray-50 text-gray-900 hover:bg-gray-100"
                       }`}
                     >
@@ -1421,7 +1421,7 @@ export default function ItemDetailsPage() {
             onClick={handleSave}
             disabled={uploadingImages}
             className={`${isNewItem ? 'w-full' : 'flex-1'} py-3 px-4 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2 md:w-auto md:flex-none md:min-w-[220px] ${!uploadingImages
-              ? "bg-black text-white hover:bg-black"
+              ? "bg-app-primary text-white hover:bg-app-primary-deep"
               : "bg-gray-300 text-gray-500 cursor-not-allowed"
               }`}
           >

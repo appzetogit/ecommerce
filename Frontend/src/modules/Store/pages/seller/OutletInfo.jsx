@@ -1040,7 +1040,7 @@ export default function OutletInfo() {
             <button
               onClick={() => handleImageClick('profile', profileImageInputRef, "Add Store Image")}
               disabled={uploadingImage}
-              className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white min-w-[90px] disabled:opacity-50 md:rounded-xl md:px-3.5 md:py-2.5 md:text-sm"
+              className="inline-flex items-center justify-center rounded-lg bg-app-primary px-3 py-2 text-xs font-semibold text-white min-w-[90px] disabled:opacity-50 md:rounded-xl md:px-3.5 md:py-2.5 md:text-sm"
             >
               {uploadingImage && imageType === 'profile' ? 'Uploading...' : 'Add image'}
             </button>
@@ -1094,7 +1094,7 @@ export default function OutletInfo() {
               <button
                 onClick={() => handleImageClick('cover', menuImageInputRef, "Add Cover Image", true)}
                 disabled={uploadingImage}
-                className="inline-flex items-center justify-center rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white min-w-[86px] disabled:opacity-50"
+                className="inline-flex items-center justify-center rounded-lg bg-app-primary px-3 py-2 text-xs font-semibold text-white min-w-[86px] disabled:opacity-50"
               >
                 {uploadingImage && imageType === 'menu' ? `Uploading ${uploadingCount}...` : 'Add image'}
               </button>
@@ -1121,13 +1121,13 @@ export default function OutletInfo() {
                   className="px-2.5 py-1.5 rounded flex items-center gap-1 shrink-0"
                   style={{
                     background:
-                      "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.90), var(--module-theme-color,#2563EB))",
+                      "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.90), var(--module-theme-color,#007373))",
                   }}
                 >
                   <span className="text-white text-sm font-bold">{Number(displayRating || 0).toFixed(1)}</span>
                   <Star className="w-3.5 h-3.5 text-white fill-white" />
                 </div>
-                <span className="text-sm font-semibold" style={{ color: "var(--module-theme-color, #2563EB)" }}>
+                <span className="text-sm font-semibold" style={{ color: "var(--module-theme-color, #007373)" }}>
                   {displayTotalRatings || 0} DELIVERY REVIEWS
                 </span>
                 <ChevronRight className="w-4 h-4 text-gray-400 shrink-0 ml-auto" />
@@ -1350,7 +1350,7 @@ export default function OutletInfo() {
           </div>
 
           <div
-            className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-4 border border-amber-200 shadow-sm cursor-pointer md:col-span-2 md:shadow-md hover:border-amber-300 transition-colors"
+            className="bg-amber-50 rounded-2xl p-4 border border-amber-200 shadow-sm cursor-pointer md:col-span-2 md:shadow-md hover:border-amber-300 transition-colors"
             onClick={() => navigate("/seller/subscription")}
           >
             <h3 className="text-sm font-semibold text-slate-900 mb-1">Subscription</h3>

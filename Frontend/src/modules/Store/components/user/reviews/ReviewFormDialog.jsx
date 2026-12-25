@@ -181,7 +181,7 @@ export default function ReviewFormDialog({ open, onOpenChange, productId, produc
             <button
               type="submit"
               disabled={saving || uploading}
-              className="inline-flex h-10 w-full items-center justify-center rounded-full border border-[#FCD200] bg-wh-cta text-sm font-medium text-wh-text hover:bg-wh-cta-hover disabled:opacity-50"
+              className="inline-flex h-10 w-full items-center justify-center rounded-full border border-wh-cta-hover bg-wh-cta text-sm font-medium text-wh-text hover:bg-wh-cta-hover disabled:opacity-50"
             >
               {saving ? "Saving…" : editing ? "Update Review" : "Submit Review"}
             </button>

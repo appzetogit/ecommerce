@@ -37,7 +37,7 @@ const derivePocketBalanceFromTransactions = (transactions = []) => {
 /**
  * PocketBalanceV2 - 1:1 Match with Old PocketBalance Page.
  * Features: Big Withdraw amount display, Withdraw button, and Detail rows.
- * Background: #f6e9dc
+ * Background: #DDF3F1
  * Font: Poppins
  */
 export const PocketBalanceV2 = () => {
@@ -174,21 +174,21 @@ export const PocketBalanceV2 = () => {
      <div className="py-4 flex justify-between items-start border-b border-gray-100/60 last:border-0">
         <div className="flex-1 pr-4">
            <p className="text-sm font-black text-gray-800 tracking-tight">{label}</p>
-           {subLabel && <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-relaxed mt-1">{subLabel}</p>}
+           {subLabel && <p className="text-[12px] text-app-muted font-bold leading-relaxed mt-1">{subLabel}</p>}
         </div>
-        <p className="text-sm font-black text-gray-900">{value}</p>
+        <p className="text-sm font-black text-app-ink">{value}</p>
      </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] font-poppins pb-32">
+    <div className="min-h-screen bg-app-page font-app pb-32">
        {/* Header */}
-       <div className="fixed top-0 inset-x-0 h-20 bg-[#f8f9fa]/90 backdrop-blur-xl z-50 px-5 flex items-center justify-between pb-2 pt-6">
+       <div className="fixed top-0 inset-x-0 h-20 bg-app-page/90 backdrop-blur-xl z-50 px-5 flex items-center justify-between pb-2 pt-6">
           <div className="flex items-center gap-3">
              <button onClick={goBack} className="p-3 bg-white hover:bg-gray-50 border border-gray-100 shadow-sm rounded-[20px] transition-all active:scale-95">
                 <ArrowLeft className="w-5 h-5 text-gray-700" />
              </button>
-             <h1 className="text-xl font-black text-gray-900 tracking-tight">Pocket Balance</h1>
+             <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight">Pocket Balance</h1>
           </div>
        </div>
 
@@ -196,7 +196,7 @@ export const PocketBalanceV2 = () => {
        {loading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
              <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
-             <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest">Loading Balance...</p>
+             <p className="text-app-muted text-[12px] font-bold">Loading Balance...</p>
           </div>
        ) : (
           <>
@@ -207,9 +207,9 @@ export const PocketBalanceV2 = () => {
                      <AlertTriangle className="w-5 h-5 text-orange-500" />
                   </div>
                   <div>
-                     <p className="text-sm font-black text-orange-900 tracking-tight mb-0.5">Withdraw Disabled</p>
-                     <p className="text-[10px] font-bold text-orange-600 uppercase tracking-widest leading-relaxed">
-                        {walletState.withdrawableAmount <= 0 ? 'Withdrawable amount is ₹0' : `Minimum withdrawal requirement is ₹${walletState.withdrawalLimit}`}
+                     <p className="text-sm font-black text-orange-900 tracking-tight mb-0.5">You cannot withdraw yet</p>
+                     <p className="text-[13px] font-medium text-orange-800 leading-relaxed">
+                        {walletState.withdrawableAmount <= 0 ? 'Withdrawable amount is ₹0' : `The minimum withdrawal is ₹${walletState.withdrawalLimit}`}
                      </p>
                   </div>
                </div>
@@ -219,8 +219,8 @@ export const PocketBalanceV2 = () => {
              <div className="bg-white p-8 rounded-[40px] border border-gray-100 shadow-[0_8px_30px_rgba(0,0,0,0.04)] text-center relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-full -mr-16 -mt-16 blur-2xl transition-colors" />
                 <div className="relative z-10">
-                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-3">Withdrawable Amount</p>
-                   <h2 className="text-[56px] font-black text-gray-900 mb-8 tracking-tighter leading-none">₹{walletState.withdrawableAmount.toFixed(0)}</h2>
+                   <p className="text-[12px] font-bold text-app-muted mb-3">Withdrawable Amount</p>
+                   <h2 className="text-[56px] font-app-display font-extrabold text-app-ink mb-8 tracking-tighter leading-none">₹{walletState.withdrawableAmount.toFixed(0)}</h2>
                    
                    <button 
                      onClick={() => {
@@ -228,25 +228,17 @@ export const PocketBalanceV2 = () => {
                        setShowWithdrawModal(true);
                      }}
                      disabled={!walletState.canWithdraw || withdrawSubmitting}
-                     className={`w-full py-4 rounded-[20px] font-black text-sm tracking-widest uppercase transition-all active:scale-[0.98] ${
-                        walletState.canWithdraw 
-                        ? 'text-white' 
-                        : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-                     } flex items-center justify-center gap-2`}
-                     style={walletState.canWithdraw ? {
-                       background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,183,97), 0.88), var(--module-theme-color, #00B761))",
-                       boxShadow: "0 8px 20px rgba(var(--module-theme-rgb, 0,183,97), 0.30)",
-                     } : undefined}
+                     className="az-btn az-btn-pop w-full disabled:cursor-not-allowed disabled:opacity-55"
                    >
                       {withdrawSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                      {withdrawSubmitting ? 'PROCESSING...' : 'WITHDRAW'}
+                      {withdrawSubmitting ? 'Processing...' : 'Withdraw'}
                    </button>
                 </div>
              </div>
 
              {/* Details Section */}
              <div className="pt-4">
-                <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] px-2 mb-3">Pocket Details</h3>
+                <h3 className="text-[12px] font-app-display font-extrabold text-app-muted px-2 mb-3">Balance details</h3>
                 <div className="bg-white rounded-[32px] p-2 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
                    <div className="px-4">
                       <DetailRow label="Earnings" value={formatCurrency(walletState.weeklyEarnings)} />
@@ -262,7 +254,7 @@ export const PocketBalanceV2 = () => {
                       />
                       <div className="py-4 flex justify-between items-start border-t border-gray-100 mt-2">
                          <div className="flex-1 pr-4">
-                            <p className="text-sm font-black text-gray-900 tracking-tight">Withdrawable amount</p>
+                            <p className="text-sm font-black text-app-ink tracking-tight">Withdrawable amount</p>
                          </div>
                          <p className="text-sm font-black text-emerald-600">{formatCurrency(walletState.withdrawableAmount)}</p>
                       </div>
@@ -278,8 +270,8 @@ export const PocketBalanceV2 = () => {
            <div className="w-full max-w-md bg-white rounded-[32px] border border-gray-100 shadow-[0_20px_60px_rgba(0,0,0,0.18)] p-6 mb-6 sm:mb-0">
              <div className="flex items-start justify-between gap-4 mb-5">
                <div>
-                 <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-2">Withdrawal Request</p>
-                 <h3 className="text-2xl font-black text-gray-900 tracking-tight">How much do you want to withdraw?</h3>
+                 <p className="text-[12px] font-bold text-app-muted mb-2">Withdrawal Request</p>
+                 <h3 className="text-2xl font-app-display font-extrabold text-app-ink tracking-tight">How much do you want to withdraw?</h3>
                </div>
                <button
                  onClick={() => {
@@ -294,7 +286,7 @@ export const PocketBalanceV2 = () => {
              </div>
 
              <div className="mb-4">
-               <label className="block text-[10px] font-black text-gray-400 uppercase tracking-[0.18em] mb-2">
+               <label className="block text-[12px] font-bold text-app-muted mb-2">
                  Amount
                </label>
                <div className="flex items-center gap-3 rounded-[24px] border border-gray-200 bg-gray-50 px-4 py-4">
@@ -307,10 +299,10 @@ export const PocketBalanceV2 = () => {
                    value={withdrawAmount}
                    onChange={(e) => setWithdrawAmount(e.target.value)}
                    placeholder="Enter amount"
-                   className="w-full bg-transparent text-2xl font-black text-gray-900 outline-none"
+                   className="w-full bg-transparent text-2xl font-black text-app-ink outline-none"
                  />
                </div>
-               <div className="mt-3 flex items-center justify-between text-[11px] font-bold text-gray-500">
+               <div className="mt-3 flex items-center justify-between text-[12px] font-bold text-gray-500">
                  <span>Min: {formatCurrency(walletState.withdrawalLimit)}</span>
                  <span>Available: {formatCurrency(walletState.withdrawableAmount)}</span>
                </div>
@@ -323,21 +315,17 @@ export const PocketBalanceV2 = () => {
                    setShowWithdrawModal(false);
                    setWithdrawAmount("");
                  }}
-                 className="py-4 rounded-[20px] border border-gray-200 text-sm font-black text-gray-700 tracking-widest uppercase"
+                 className="az-btn az-btn-plain"
                >
                  Cancel
                </button>
                <button
                  onClick={handleWithdraw}
                  disabled={withdrawSubmitting}
-                 className="py-4 rounded-[20px] text-sm font-black text-white tracking-widest uppercase flex items-center justify-center gap-2 disabled:opacity-70"
-                 style={{
-                   background: "linear-gradient(135deg, rgba(var(--module-theme-rgb, 0,183,97), 0.88), var(--module-theme-color, #00B761))",
-                   boxShadow: "0 8px 20px rgba(var(--module-theme-rgb, 0,183,97), 0.30)",
-                 }}
+                 className="az-btn az-btn-pop disabled:opacity-55"
                >
                  {withdrawSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                 {withdrawSubmitting ? 'SUBMITTING...' : 'SUBMIT'}
+                 {withdrawSubmitting ? 'Submitting...' : 'Submit'}
                </button>
              </div>
            </div>

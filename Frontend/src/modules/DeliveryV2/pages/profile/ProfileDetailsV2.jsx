@@ -433,36 +433,36 @@ export const ProfileDetailsV2 = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center font-poppins">
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center font-app">
          <div className="flex flex-col items-center gap-4">
             <div className="relative">
                <div className="w-16 h-16 border-4 border-orange-100 border-t-orange-500 rounded-full animate-spin" />
                <div className="absolute inset-0 flex items-center justify-center">
-                  <User className="w-6 h-6 text-orange-500" />
+                  <User className="w-6 h-6 text-app-primary" />
                </div>
             </div>
-            <p className="text-gray-400 text-sm font-bold uppercase tracking-widest">Initializing Profile...</p>
+            <p className="text-gray-400 text-sm font-bold tracking-wide">Loading profile...</p>
          </div>
       </div>
     )
   }
 
-  const InfoCard = ({ icon: Icon, label, value, color = "blue", badge = null, onEdit = null }) => (
+  const InfoCard = ({ icon: Icon, label, value, badge = null, onEdit = null }) => (
     <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100/80 flex items-center justify-between group">
       <div className="flex items-center gap-4">
-        <div className={`w-12 h-12 rounded-xl bg-${color}-50 flex items-center justify-center text-${color}-600 border border-${color}-100 transition-transform group-hover:scale-105`}>
+        <div className={`w-12 h-12 rounded-xl bg-app-tint flex items-center justify-center text-app-primary border border-app-line transition-transform group-hover:scale-105`}>
           <Icon className="w-6 h-6" />
         </div>
         <div>
-          <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.15em] mb-0.5">{label}</p>
+          <p className="text-[12px] font-bold text-app-muted mb-0.5">{label}</p>
           <div className="flex items-center gap-2">
-            <h4 className="text-sm font-bold text-gray-900">{value || "—"}</h4>
+            <h4 className="text-sm font-app-display font-extrabold text-app-ink">{value || "—"}</h4>
             {badge}
           </div>
         </div>
       </div>
       {onEdit && (
-        <button onClick={onEdit} className="p-2 hover:bg-gray-50 rounded-lg text-gray-400 hover:text-orange-500 transition-all active:scale-90">
+        <button onClick={onEdit} className="p-2 hover:bg-gray-50 rounded-lg text-gray-400 hover:text-app-primary transition-all active:scale-90">
           <Edit2 className="w-4 h-4" />
         </button>
       )}
@@ -470,17 +470,17 @@ export const ProfileDetailsV2 = () => {
   )
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] font-poppins pb-32">
+    <div className="min-h-screen bg-app-page font-app pb-32">
       {/* ─── HEADER ─── */}
-      <div className="fixed top-0 inset-x-0 h-20 bg-[#f8f9fa]/90 backdrop-blur-xl z-50 px-5 flex items-center justify-between pb-2 pt-6">
+      <div className="fixed top-0 inset-x-0 h-20 bg-app-page/90 backdrop-blur-xl z-50 px-5 flex items-center justify-between pb-2 pt-6">
         <div className="flex items-center gap-3">
           <button onClick={goBack} className="p-3 bg-white hover:bg-gray-50 border border-gray-100 shadow-sm rounded-[20px] transition-all active:scale-95">
             <ArrowLeft className="w-5 h-5 text-gray-700" />
           </button>
-          <h1 className="text-xl font-black text-gray-900 tracking-tight">Details</h1>
+          <h1 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight">Details</h1>
         </div>
-        <div className="bg-white border border-gray-100 text-gray-900 px-4 py-2 rounded-[16px] text-[10px] font-black uppercase tracking-[0.2em] shadow-sm">
-          ID: <span className="text-emerald-500">{profile?.deliveryId || "..."}</span>
+        <div className="bg-white border border-gray-100 text-app-ink px-4 py-2 rounded-[16px] text-[12px] font-bold shadow-sm">
+          ID: <span className="text-app-primary">{profile?.deliveryId || "..."}</span>
         </div>
       </div>
 
@@ -503,7 +503,7 @@ export const ProfileDetailsV2 = () => {
            <div className="flex items-center justify-center absolute -bottom-4 left-1/2 -translate-x-1/2 gap-3 z-10">
               <button 
                 onClick={() => handleTakeCameraPhoto('profilePhoto')}
-                className="w-12 h-12 bg-gray-900 text-white rounded-[20px] shadow-[0_8px_20px_rgba(0,0,0,0.12)] hover:bg-black transition-all active:scale-95 border-2 border-white flex items-center justify-center"
+                className="w-12 h-12 bg-app-primary-darker text-white rounded-[20px] shadow-[0_8px_20px_rgba(0,0,0,0.12)] hover:bg-app-primary-deep transition-all active:scale-95 border-2 border-white flex items-center justify-center"
                 title="Take Photo"
               >
                 <Camera className="w-5 h-5" />
@@ -511,7 +511,7 @@ export const ProfileDetailsV2 = () => {
               
               <button 
                 onClick={() => handlePickFromGallery('profilePhoto', fileInputRef)}
-                className="w-12 h-12 bg-white text-gray-900 rounded-[20px] shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:bg-gray-50 transition-all active:scale-95 border border-gray-100 flex items-center justify-center"
+                className="w-12 h-12 bg-white text-app-ink rounded-[20px] shadow-[0_8px_20px_rgba(0,0,0,0.06)] hover:bg-gray-50 transition-all active:scale-95 border border-gray-100 flex items-center justify-center"
                 title="Gallery"
               >
                 <ImageIcon className="w-5 h-5" />
@@ -521,16 +521,16 @@ export const ProfileDetailsV2 = () => {
         </div>
 
         <div className="text-center pt-6">
-           <h2 className="text-3xl font-black text-gray-900 tracking-tight">{profile?.name || "Partner"}</h2>
-           <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mt-2 mb-5">
-              Delivery Partner <span className="mx-1">•</span> {profile?.location?.city || "Unknown"}
+           <h2 className="text-3xl font-app-display font-extrabold text-app-ink tracking-tight">{profile?.name || "Rider"}</h2>
+           <p className="text-[12px] font-bold text-app-muted mt-2 mb-5">
+              Rider <span className="mx-1">•</span> {profile?.location?.city || "City not added"}
            </p>
            
            <div className="flex flex-wrap items-center justify-center gap-2">
-              <div className="bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-[16px] text-[10px] font-black uppercase tracking-widest border border-emerald-100 flex items-center gap-2">
+              <div className="bg-emerald-50 text-emerald-600 px-4 py-2.5 rounded-[16px] text-[12px] font-bold uppercase border border-emerald-100 flex items-center gap-2">
                  <CheckCircle className="w-4 h-4" /> {profile?.status || "Pending"}
               </div>
-              <div className="bg-white text-gray-700 px-4 py-2.5 rounded-[16px] text-[10px] font-black uppercase tracking-widest border border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex items-center gap-2">
+              <div className="bg-white text-gray-700 px-4 py-2.5 rounded-[16px] text-[12px] font-bold uppercase border border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex items-center gap-2">
                  <Smartphone className="w-4 h-4 text-gray-400" /> {profile?.phone || "N/A"}
               </div>
            </div>
@@ -539,25 +539,25 @@ export const ProfileDetailsV2 = () => {
         {/* ─── RIDER STATS ─── */}
         <div className="grid grid-cols-2 gap-3">
            <div className="bg-white border border-gray-100 p-5 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-center">
-              <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Rider Level</p>
-              <h4 className="text-xl font-black text-gray-900 tracking-tight">{riderLevel}</h4>
+              <p className="text-[12px] font-bold text-app-muted mb-1">Rider level</p>
+              <h4 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight">{riderLevel}</h4>
            </div>
            <div className="bg-white border border-gray-100 p-5 rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex flex-col justify-center">
-              <p className="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Rating</p>
-              <h4 className="text-xl font-black text-gray-900 tracking-tight">{ratingDisplay}</h4>
+              <p className="text-[12px] font-bold text-app-muted mb-1">Rating</p>
+              <h4 className="text-xl font-app-display font-extrabold text-app-ink tracking-tight">{ratingDisplay}</h4>
            </div>
         </div>
 
         {/* ─── VEHICLE SECTION ─── */}
         <section className="space-y-3">
-          <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] px-2 flex items-center gap-2">
+          <h3 className="text-[12px] font-app-display font-extrabold text-app-muted px-2 flex items-center gap-2">
               {(() => {
                 const type = String(profile?.vehicle?.type || "").toLowerCase();
                 if (type.includes("car")) return <Car className="w-3.5 h-3.5" />;
                 if (type.includes("bike") || type.includes("scooter") || type.includes("motorcycle")) return <Bike className="w-3.5 h-3.5" />;
                 if (type.includes("bicycle")) return <Bike className="w-3.5 h-3.5" />;
                 return <Truck className="w-3.5 h-3.5" />;
-              })()} Vehicle Assets
+              })()} Vehicle
           </h3>
           <div className="bg-white rounded-[28px] p-2 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
             <InfoCard 
@@ -570,8 +570,7 @@ export const ProfileDetailsV2 = () => {
               })()} 
               label="Vehicle Details" 
               value={[profile?.vehicle?.type, profile?.vehicle?.brand, vehicleNumber].filter(Boolean).map(v => String(v).toUpperCase()).join(" • ") || "N/A"} 
-              color="orange"
-              badge={!vehicleNumber && <span className="text-[9px] bg-red-50 text-red-500 px-2 py-0.5 rounded-md uppercase font-black tracking-wider ml-2">Missing</span>}
+              badge={!vehicleNumber && <span className="text-[12px] bg-red-50 text-red-500 px-2 py-0.5 rounded-md font-bold ml-2">Missing</span>}
               onEdit={() => { 
                   setVehicleInput({ number: vehicleNumber, brand: vehicleBrand, type: vehicleType }); 
                   setShowVehiclePopup(true); 
@@ -583,7 +582,7 @@ export const ProfileDetailsV2 = () => {
         {/* ─── BANK & PAYMENTS SECTION (ENHANCED) ─── */}
         <section className="space-y-3">
            <div className="flex items-center justify-between px-2">
-              <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] flex items-center gap-2">
+              <h3 className="text-[12px] font-app-display font-extrabold text-app-muted flex items-center gap-2">
                  <Banknote className="w-3.5 h-3.5" /> Bank & Payments
               </h3>
               <button 
@@ -601,21 +600,21 @@ export const ProfileDetailsV2 = () => {
                   setUpiQrPreview(null)
                   setShowBankDetailsPopup(true)
                 }} 
-                className="bg-white px-3 py-1.5 rounded-[12px] border border-gray-100 text-[9px] font-black text-gray-900 uppercase tracking-widest hover:bg-gray-50 active:scale-95 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
+                className="bg-white px-3 py-1.5 rounded-[12px] border border-gray-100 text-[12px] font-bold text-app-ink hover:bg-gray-50 active:scale-95 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
               >
                 Edit
               </button>
            </div>
            
            <div className="space-y-3">
-              <div className="bg-gray-900 rounded-[28px] p-6 text-white shadow-[0_8px_30px_rgba(0,0,0,0.1)] relative overflow-hidden group">
+              <div className="bg-app-primary-darker rounded-[28px] p-6 text-white shadow-[0_8px_30px_rgba(0,0,0,0.1)] relative overflow-hidden group">
                  <div className="absolute top-0 right-0 w-40 h-40 bg-white/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-white/10 transition-colors" />
                  <div className="absolute bottom-0 left-0 w-32 h-32 bg-emerald-500/10 rounded-full -ml-10 -mb-10 blur-xl" />
                  <div className="relative z-10">
                     <div className="flex justify-between items-start mb-12">
                        <div>
-                          <p className="text-white/40 text-[9px] font-black uppercase tracking-[0.2em] mb-1">Bank Account</p>
-                          <h4 className="text-lg font-black tracking-tight">{bankDetails.bankName || "Link Account"}</h4>
+                          <p className="text-white/75 text-[12px] font-bold mb-1">Bank Account</p>
+                          <h4 className="text-lg font-app-display font-extrabold tracking-tight">{bankDetails.bankName || "Not added"}</h4>
                        </div>
                        <div className="w-12 h-12 rounded-[16px] bg-white/10 flex items-center justify-center border border-white/5">
                           <Banknote className="w-6 h-6 text-white/50" />
@@ -623,14 +622,14 @@ export const ProfileDetailsV2 = () => {
                     </div>
                     <div className="flex justify-between items-end">
                        <div>
-                          <p className="text-sm font-mono font-medium text-white/80 tracking-[0.2em] mb-1">
+                          <p className="text-sm font-mono font-medium text-white/80 tracking-wide mb-1">
                              {bankDetails.accountNumber ? `•••• •••• •••• ${bankDetails.accountNumber.slice(-4)}` : "XXXX XXXX XXXX XXXX"}
                           </p>
-                          <p className="text-[10px] font-black text-white/40 uppercase tracking-widest">{bankDetails.accountHolderName || "Account Holder"}</p>
+                          <p className="text-[12px] font-bold text-white/75">{bankDetails.accountHolderName || "Account Holder"}</p>
                        </div>
                        <div className="text-right">
-                          <p className="text-[9px] font-black text-white/40 uppercase tracking-widest mb-1">IFSC Code</p>
-                          <p className="text-sm font-black tracking-widest">{bankDetails.ifscCode || "—"}</p>
+                          <p className="text-[12px] font-bold text-white/75 mb-1">IFSC Code</p>
+                          <p className="text-sm font-black tracking-wide">{bankDetails.ifscCode || "—"}</p>
                        </div>
                     </div>
                  </div>
@@ -639,17 +638,17 @@ export const ProfileDetailsV2 = () => {
               {/* UPI Section */}
               <div className="bg-white rounded-[28px] p-5 border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.02)] flex items-center justify-between group">
                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-purple-50 rounded-[18px] flex items-center justify-center text-purple-600 border border-purple-100 group-hover:scale-105 transition-transform">
+                    <div className="w-12 h-12 bg-app-tint rounded-[18px] flex items-center justify-center text-app-primary border border-app-line group-hover:scale-105 transition-transform">
                        <Smartphone className="w-6 h-6" />
                     </div>
                     <div>
-                       <p className="text-[9px] font-black text-gray-400 uppercase tracking-[0.2em] mb-1">UPI ID</p>
-                       <h4 className="text-sm font-black text-gray-900 tracking-tight">{bankDetails.upiId || "Not added"}</h4>
+                       <p className="text-[12px] font-bold text-app-muted mb-1">UPI ID</p>
+                       <h4 className="text-sm font-app-display font-extrabold text-app-ink tracking-tight">{bankDetails.upiId || "Not added"}</h4>
                     </div>
                  </div>
                  {bankDetails.upiQrCode && (
                     <button 
-                      onClick={() => { setSelectedDocument({ name: "UPI Scanner", url: bankDetails.upiQrCode }); setShowDocumentModal(true); }}
+                      onClick={() => { setSelectedDocument({ name: "UPI QR code", url: bankDetails.upiQrCode }); setShowDocumentModal(true); }}
                       className="w-12 h-12 bg-gray-50 rounded-[18px] border border-gray-100 flex items-center justify-center text-gray-400 hover:text-black hover:border-gray-200 transition-all active:scale-95"
                     >
                        <QrCode className="w-5 h-5" />
@@ -662,8 +661,8 @@ export const ProfileDetailsV2 = () => {
         {/* ─── DOCUMENTS SECTION ─── */}
         <section className="space-y-3">
           <div className="flex items-center justify-between px-2">
-             <h3 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] flex items-center gap-2">
-                <Shield className="w-3.5 h-3.5" /> Verification Docs
+             <h3 className="text-[12px] font-app-display font-extrabold text-app-muted flex items-center gap-2">
+                <Shield className="w-3.5 h-3.5" /> Documents
              </h3>
           </div>
           
@@ -677,9 +676,9 @@ export const ProfileDetailsV2 = () => {
                   <div className="flex items-center gap-4">
                      <div className="w-12 h-12 bg-gray-50 rounded-[18px] flex items-center justify-center text-gray-400 border border-gray-100"><item.icon className="w-5 h-5" /></div>
                      <div>
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-0.5">{item.label}</p>
-                        <p className="text-sm font-black text-gray-900 tracking-tight">{getDocumentVerificationLabel(item.doc)}</p>
-                        <p className="text-[11px] font-bold text-gray-500 mt-1">
+                        <p className="text-[12px] font-bold text-app-muted mb-0.5">{item.label}</p>
+                        <p className="text-sm font-black text-app-ink tracking-tight">{getDocumentVerificationLabel(item.doc)}</p>
+                        <p className="text-[12px] font-bold text-gray-500 mt-1">
                           {item.number || getDocumentNumber(item.doc) || "Number not added"}
                         </p>
                      </div>
@@ -729,20 +728,20 @@ export const ProfileDetailsV2 = () => {
             <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-6">
                 <AlertCircle className="w-10 h-10 text-red-500" />
             </div>
-            <h3 className="text-xl font-black text-gray-950 mb-2 uppercase tracking-tight">Are you sure?</h3>
+            <h3 className="text-xl font-app-display font-extrabold text-app-ink mb-2">Are you sure?</h3>
             <p className="text-sm font-medium text-gray-500 mb-8 max-w-[200px] mx-auto">This will remove your current profile picture.</p>
             
             <div className="grid grid-cols-2 gap-3 px-2">
                 <button 
                   onClick={() => setShowDeletePopup(false)}
-                  className="bg-gray-100 text-gray-500 py-4 rounded-2xl font-black uppercase tracking-widest text-[11px] active:scale-95"
+                  className="bg-gray-100 text-gray-500 py-4 rounded-2xl font-bold text-[12px] active:scale-95"
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={handleDeletePhoto}
                   disabled={isDeletingImage}
-                  className="bg-red-500 text-white py-4 rounded-2xl font-black uppercase tracking-widest text-[11px] shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2"
+                  className="bg-red-500 text-white py-4 rounded-2xl font-bold text-[12px] shadow-lg shadow-red-500/20 active:scale-95 flex items-center justify-center gap-2"
                 >
                   {isDeletingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : "Yes, Remove"}
                 </button>
@@ -759,17 +758,17 @@ export const ProfileDetailsV2 = () => {
                     <div className="w-8 h-8 flex items-center justify-center">
                         {(() => {
                            const t = String(vehicleInput.type || "").toLowerCase();
-                           if (t.includes("car")) return <Car className="w-5 h-5 text-orange-500" />;
-                           if (t.includes("bicycle")) return <Bike className="w-5 h-5 text-orange-500" />;
-                           return <Truck className="w-5 h-5 text-orange-500" />;
+                           if (t.includes("car")) return <Car className="w-5 h-5 text-app-primary" />;
+                           if (t.includes("bicycle")) return <Bike className="w-5 h-5 text-app-primary" />;
+                           return <Truck className="w-5 h-5 text-app-primary" />;
                         })()}
                     </div>
                     <div className="flex-1">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Vehicle Type</p>
+                        <p className="text-[12px] font-bold text-app-muted mb-1">Vehicle Type</p>
                         <select 
                             value={vehicleInput.type} 
                             onChange={(e) => setVehicleInput({...vehicleInput, type: e.target.value})} 
-                            className="w-full bg-transparent text-lg font-black text-black outline-none border-b-2 border-transparent focus:border-orange-500 cursor-pointer"
+                            className="w-full bg-transparent text-lg font-black text-app-ink outline-none border-b-2 border-transparent focus:border-app-primary cursor-pointer"
                         >
                             <option value="bike">Bike</option>
                             <option value="scooter">Scooter</option>
@@ -783,15 +782,15 @@ export const ProfileDetailsV2 = () => {
 
                 {/* Name/Brand Input */}
                 <div className="flex items-center gap-4 w-full">
-                    <div className="w-8 h-8 flex items-center justify-center"><Plus className="w-4 h-4 text-orange-500/50" /></div>
+                    <div className="w-8 h-8 flex items-center justify-center"><Plus className="w-4 h-4 text-app-primary" /></div>
                     <div className="flex-1">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Vehicle Name/Brand</p>
+                        <p className="text-[12px] font-bold text-app-muted mb-1">Vehicle Name/Brand</p>
                         <input 
                             type="text" 
                             value={vehicleInput.brand} 
                             onChange={(e) => setVehicleInput({...vehicleInput, brand: e.target.value})} 
                             placeholder="E.g. Honda Splendor"
-                            className="w-full bg-transparent text-lg font-black text-black outline-none border-b-2 border-transparent focus:border-orange-500 placeholder:text-gray-200"
+                            className="w-full bg-transparent text-lg font-black text-app-ink outline-none border-b-2 border-transparent focus:border-app-primary placeholder:text-gray-400"
                         />
                     </div>
                 </div>
@@ -800,15 +799,15 @@ export const ProfileDetailsV2 = () => {
 
                 {/* Number Input */}
                 <div className="flex items-center gap-4 w-full">
-                    <div className="w-8 h-8 flex items-center justify-center"><QrCode className="w-4 h-4 text-orange-500/50" /></div>
+                    <div className="w-8 h-8 flex items-center justify-center"><QrCode className="w-4 h-4 text-app-primary" /></div>
                     <div className="flex-1">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Vehicle Number</p>
+                        <p className="text-[12px] font-bold text-app-muted mb-1">Vehicle Number</p>
                         <input 
                             type="text" 
                             value={vehicleInput.number} 
                             onChange={(e) => setVehicleInput({...vehicleInput, number: e.target.value.toUpperCase()})} 
                             placeholder="E.g. UP 80 AB 1234"
-                            className="w-full bg-transparent text-lg font-black text-black outline-none border-b-2 border-transparent focus:border-orange-500 placeholder:text-gray-200"
+                            className="w-full bg-transparent text-lg font-black text-app-ink outline-none border-b-2 border-transparent focus:border-app-primary placeholder:text-gray-400"
                         />
                     </div>
                 </div>
@@ -842,11 +841,11 @@ export const ProfileDetailsV2 = () => {
                      setVehicleBrand(brand)
                      setVehicleType(type)
                      setShowVehiclePopup(false)
-                     toast.success("Flight details updated!")
+                     toast.success("Vehicle details updated")
                      await refreshProfile()
-                   } catch (e) { toast.error("Cloud storage sync failed") }
+                   } catch (e) { toast.error("Could not save vehicle details") }
                }}
-               className="w-full bg-black text-white py-5 rounded-[1.5rem] font-black uppercase tracking-[0.2em] shadow-xl hover:bg-gray-900 transition-all active:scale-95"
+               className="az-btn az-btn-pop w-full"
             >
                Save Changes
             </button>
@@ -872,8 +871,8 @@ export const ProfileDetailsV2 = () => {
                { label: "PAN Number", key: "panNumber", icon: FileText, maxLength: 10, type: 'alphanumeric' },
                { label: "UPI ID", key: "upiId", icon: Smartphone, maxLength: 60, type: 'upi' }
              ].map((field) => (
-               <div key={field.key} className="bg-gray-50/50 p-4 rounded-2xl border border-gray-100 group focus-within:border-orange-500/50 transition-all">
-                  <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2 mb-2">
+               <div key={field.key} className="bg-gray-50/50 p-4 rounded-2xl border border-gray-100 group focus-within:border-app-primary transition-all">
+                  <label className="text-[12px] font-bold text-app-muted flex items-center gap-2 mb-2">
                      <field.icon className="w-3.5 h-3.5" /> {field.label}
                   </label>
                   <input 
@@ -889,15 +888,15 @@ export const ProfileDetailsV2 = () => {
                         if (field.maxLength && val.length > field.maxLength) return;
                         setBankDetails({...bankDetails, [field.key]: val})
                     }} 
-                    className="w-full bg-transparent text-sm font-bold text-gray-950 outline-none"
+                    className="w-full bg-transparent text-sm font-bold text-app-ink outline-none"
                     placeholder={`Enter ${field.label.toLowerCase()}`}
                   />
                </div>
              ))}
 
              {/* UPI Scanner Upload */}
-             <div className="bg-purple-50 p-6 rounded-3xl border border-purple-100 flex flex-col items-center gap-4 text-center">
-                <p className="text-[10px] font-black text-purple-600 uppercase tracking-widest">UPI Payment QR Scanner</p>
+             <div className="bg-app-tint p-6 rounded-3xl border border-app-line flex flex-col items-center gap-4 text-center">
+                <p className="text-[12px] font-bold text-app-primary">UPI QR code</p>
                 
                 {upiQrPreview || bankDetails.upiQrCode ? (
                   <div className="relative">
@@ -915,30 +914,30 @@ export const ProfileDetailsV2 = () => {
                       onClick={() => handleTakeCameraPhoto("upiQrCode")}
                       className="flex-1 aspect-square rounded-3xl bg-gray-50 border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 transition-all"
                     >
-                       <Camera className="w-6 h-6 text-purple-300" />
-                       <span className="text-[8px] font-black text-purple-400 uppercase">Camera</span>
+                       <Camera className="w-6 h-6 text-app-primary" />
+                       <span className="text-[12px] font-bold text-app-primary">Camera</span>
                     </div>
                     <div 
                       onClick={() => handlePickFromGallery("upiQrCode", upiQrInputRef)}
                       className="flex-1 aspect-square rounded-3xl bg-gray-50 border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-100 transition-all"
                     >
-                       <ImageIcon className="w-6 h-6 text-purple-300" />
-                       <span className="text-[8px] font-black text-purple-400 uppercase">Gallery</span>
+                       <ImageIcon className="w-6 h-6 text-app-primary" />
+                       <span className="text-[12px] font-bold text-app-primary">Gallery</span>
                     </div>
                   </div>
                 )}
                 <input ref={upiQrInputRef} type="file" accept="image/*" className="hidden" onChange={handleUpiQrSelected} />
                 <input ref={upiQrCameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleUpiQrCameraSelected} />
-                <p className="text-[9px] text-purple-400 font-medium">Upload your UPI QR code from Google Pay, PhonePe, etc. to receive easy payouts.</p>
+                <p className="text-[12px] text-app-primary font-medium">Upload your UPI QR code from Google Pay, PhonePe, etc. to receive payouts.</p>
              </div>
           </div>
 
           <button 
             onClick={submitBankDetails} 
             disabled={isUpdatingBankDetails} 
-            className="w-full bg-black text-white py-5 rounded-[1.5rem] font-black uppercase tracking-[0.2em] shadow-xl hover:bg-gray-900 transition-all active:scale-95 flex items-center justify-center gap-3 disabled:opacity-50"
+            className="az-btn az-btn-pop w-full disabled:opacity-55"
           >
-            {isUpdatingBankDetails ? <><Loader2 className="w-5 h-5 animate-spin" /> saving...</> : "Update Systems"}
+            {isUpdatingBankDetails ? <><Loader2 className="w-5 h-5 animate-spin" /> Saving...</> : "Save"}
           </button>
         </div>
       </BottomPopup>
@@ -955,7 +954,7 @@ export const ProfileDetailsV2 = () => {
              className="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-xl flex flex-col items-center p-6"
           >
              <div className="w-full flex justify-between items-center mb-10 pt-safe">
-                <h3 className="text-white text-lg font-black uppercase tracking-widest">{selectedDocument.name}</h3>
+                <h3 className="text-white text-lg font-app-display font-extrabold">{selectedDocument.name}</h3>
                 <button onClick={() => setShowDocumentModal(false)} className="bg-white/10 text-white p-3 rounded-2xl hover:bg-white/20 transition-all active:scale-90">
                    <X className="w-6 h-6" />
                 </button>

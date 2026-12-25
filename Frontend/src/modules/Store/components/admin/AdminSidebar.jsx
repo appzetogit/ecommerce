@@ -66,7 +66,7 @@ import { adminAPI } from "@store/api"
 import { getCachedSettings, loadBusinessSettings } from "@store/utils/businessSettings"
 import { canAccessFeatureSettings, canAccessSuperPowers } from "@store/utils/adminPermissions"
 import { canAdminAccess, isSuperAdmin, resolvePermissionSectionByPath } from "@store/utils/adminRbac"
-import brandMark from "@/config/brandMark"
+import { BRAND_ICON, BRAND_LOGO_ON_DARK } from "@/config/brandMark"
 const debugLog = (...args) => {}
 const debugWarn = (...args) => {}
 const debugError = (...args) => {}
@@ -694,7 +694,7 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             "flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all duration-300 ease-out menu-item-animate text-left",
             isInSection ? "text-sm font-semibold" : "text-sm",
             isActive(item.path)
-              ? "bg-white/10 text-white border border-white/15 font-semibold"
+              ? "bg-app-primary text-white border border-transparent font-semibold"
               : "text-neutral-300 hover:bg-white/5 hover:text-white",
             isCollapsed && "justify-center px-2"
           )}
@@ -795,14 +795,14 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
                     className={cn(
                       "w-full grid grid-cols-[8px_minmax(0,1fr)_auto] items-center gap-2 px-3 py-1.5 rounded-md transition-all duration-300 ease-out text-sm font-normal text-left",
                       isSubItemActive
-                        ? "bg-white/10 text-white font-semibold"
+                        ? "bg-app-primary text-white font-semibold"
                         : "text-neutral-300 hover:bg-white/5 hover:text-white"
                     )}
                     style={{ animationDelay: `${subIndex * 0.03}s` }}
                   >
                     <span className={cn(
                       "w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-300",
-                      isSubItemActive ? "bg-white scale-125" : "bg-neutral-400"
+                      isSubItemActive ? "bg-app-pop scale-125" : "bg-neutral-400"
                     )}></span>
                     <span
                       className={cn(
@@ -874,14 +874,14 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         }
         
         .admin-sidebar-scroll {
-          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+          font-family: 'Mukta', system-ui, sans-serif;
         }
         
         .admin-sidebar-scroll::-webkit-scrollbar {
           width: 2px;
         }
         .admin-sidebar-scroll::-webkit-scrollbar-track {
-          background: rgba(17, 24, 39, 0.4);
+          background: rgba(3, 42, 39, 0.4);
         }
         .admin-sidebar-scroll::-webkit-scrollbar-thumb {
           background: rgba(255, 255, 255, 0.2);
@@ -896,12 +896,12 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
         }
         .admin-sidebar-scroll {
           scrollbar-width: thin;
-          scrollbar-color: rgba(255, 255, 255, 0.25) rgba(17, 24, 39, 0.4);
+          scrollbar-color: rgba(255, 255, 255, 0.25) rgba(3, 42, 39, 0.4);
         }
       `}</style>
       <div
         className={cn(
-          "bg-neutral-950 border-r border-neutral-800/60 h-screen fixed left-0 top-0 z-50 flex flex-col overflow-hidden",
+          "az-admin-nav bg-neutral-950 border-r border-neutral-800/60 h-screen fixed left-0 top-0 z-50 flex flex-col overflow-hidden",
           "transform transition-all duration-300 ease-in-out",
           "lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full",
@@ -913,25 +913,21 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
           <div className="flex items-center justify-between mb-3">
             {!isCollapsed && (
               <div className="flex items-center gap-2 animate-[slideIn_0.3s_ease-out]">
-                <div className="w-24 h-12 rounded-lg flex items-center justify-center shadow-black/20">
+                <div className="h-16 flex items-center">
                   {logoUrl ? (
                     <img
-                      src={logoUrl || brandMark}
+                      src={logoUrl || BRAND_LOGO_ON_DARK}
                       alt={companyName || "Company"}
-                      className="w-24 h-10 object-contain"
+                      className="h-16 w-auto max-w-[190px] object-contain"
                       loading="lazy"
                       onError={(e) => {
-                        if (e.target.src !== brandMark) {
-                          e.target.src = brandMark
+                        if (e.target.src !== BRAND_LOGO_ON_DARK) {
+                          e.target.src = BRAND_LOGO_ON_DARK
                         }
                       }}
                     />
-                  ) : companyName ? (
-                    <span className="text-xs font-semibold text-white px-2 truncate">
-                      {companyName}
-                    </span>
                   ) : (
-                    <img src={brandMark} alt="Company" className="w-24 h-10 object-contain" loading="lazy" />
+                    <img src={BRAND_LOGO_ON_DARK} alt="Company" className="h-16 w-auto max-w-[190px] object-contain" loading="lazy" />
                   )}
                 </div>
               </div>
@@ -939,20 +935,20 @@ export default function AdminSidebar({ isOpen = false, onClose, onCollapseChange
             {isCollapsed && (
               <div className="w-full flex items-center justify-center">
                 <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center shadow-lg shadow-black/20 ring-1 ring-white/10">
-                  {logoUrl || companyName ? (
+                  {logoUrl ? (
                     <img
-                      src={logoUrl || brandMark}
+                      src={logoUrl || BRAND_ICON}
                       alt={companyName || "Company"}
                       className="w-10 h-10 object-contain"
                       loading="lazy"
                       onError={(e) => {
-                        if (e.target.src !== brandMark) {
-                          e.target.src = brandMark
+                        if (e.target.src !== BRAND_ICON) {
+                          e.target.src = BRAND_ICON
                         }
                       }}
                     />
                   ) : (
-                    <img src={brandMark} alt="Company" className="w-10 h-10 object-contain" loading="lazy" />
+                    <img src={BRAND_ICON} alt="Company" className="w-10 h-10 object-contain" loading="lazy" />
                   )}
                 </div>
               </div>

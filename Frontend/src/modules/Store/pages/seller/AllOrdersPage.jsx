@@ -497,18 +497,18 @@ export default function AllOrdersPage() {
       case "DELIVERED":
         return { backgroundColor: "#16A34A", color: "#FFFFFF" }
       case "PREPARING":
-        return { backgroundColor: "#CA8A04", color: "#FFFFFF" }
+        return { backgroundColor: "#A16207", color: "#FFFFFF" }
       case "READY":
-        return { backgroundColor: "#2563EB", color: "#FFFFFF" }
+        return { backgroundColor: "#007373", color: "#FFFFFF" }
       case "OUT FOR DELIVERY":
-        return { backgroundColor: "#7C3AED", color: "#FFFFFF" }
+        return { backgroundColor: "#04504E", color: "#FFFFFF" }
       default:
         return { backgroundColor: "#4B5563", color: "#FFFFFF" }
     }
   }
 
   const getTagStyle = (tag) => {
-    if (tag === "HOME DELIVERY") return { backgroundColor: "#2563EB", color: "#FFFFFF" }
+    if (tag === "HOME DELIVERY") return { backgroundColor: "#007373", color: "#FFFFFF" }
     return { backgroundColor: "#374151", color: "#FFFFFF" }
   }
 
@@ -707,7 +707,7 @@ export default function AllOrdersPage() {
                 className="p-1.5 rounded-md transition-colors bg-slate-100 hover:bg-slate-200"
                 aria-label="Copy order ID"
               >
-                <Copy className="w-4 h-4" style={{ color: "var(--module-theme-color, #2563EB)" }} />
+                <Copy className="w-4 h-4" style={{ color: "var(--module-theme-color, #007373)" }} />
               </button>
             </div>
 
@@ -1052,7 +1052,7 @@ export default function AllOrdersPage() {
                 <button
                   onClick={handleApplyFilters}
                   disabled={isApplyingFilters}
-                  className="flex-1 px-4 py-2.5 bg-black rounded-lg text-sm font-medium text-white hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 px-4 py-2.5 bg-app-primary rounded-lg text-sm font-medium text-white hover:bg-app-primary-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isApplyingFilters ? (
                     <>
@@ -1100,7 +1100,7 @@ export default function AllOrdersPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
             transition={{ duration: 0.3 }}
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-60 bg-gray-900 text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2"
+            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-60 bg-app-primary text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-2"
           >
             <svg className="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />

@@ -132,16 +132,16 @@ export const PickupActionModal = ({
                   <img src={sellerLogo} alt="Logo" className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <h3 className="text-gray-950 text-2xl font-black tracking-tight leading-none mb-1.5">{sellerName}</h3>
-                  <p className="text-gray-400 text-[10px] font-black uppercase tracking-widest mb-2.5">Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
+                  <h3 className="text-app-ink text-2xl font-app-display font-extrabold tracking-tight leading-none mb-1.5">{sellerName}</h3>
+                  <p className="text-app-muted text-[12px] font-bold mb-2.5">Order #{order?.shortId || order?.orderId || order?._id?.slice(-6) || 'N/A'}</p>
                   <div className="flex items-center gap-2">
                     {isAtPickup ? (
                       <div className="bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
-                        <span className="text-emerald-600 text-[10px] font-black uppercase tracking-widest">At Seller √</span>
+                        <span className="text-emerald-600 text-[12px] font-bold">At the shop</span>
                       </div>
                     ) : (
                       <div className="bg-orange-50 px-3 py-1 rounded-full border border-orange-100">
-                        <span className="text-orange-600 text-[10px] font-black uppercase tracking-widest">
+                        <span className="text-orange-600 text-[12px] font-bold">
                           {(distanceToTarget / 1000).toFixed(1)} km • {eta || '--'} min
                         </span>
                       </div>
@@ -161,7 +161,7 @@ export const PickupActionModal = ({
                 )}
                 <button 
                   onClick={() => window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sellerAddress)}`, '_blank')}
-                  className="w-11 h-11 rounded-2xl bg-gray-950 flex items-center justify-center text-white shadow-xl hover:bg-gray-800 transition-colors active:scale-90"
+                  className="w-11 h-11 rounded-2xl bg-app-primary-darker flex items-center justify-center text-white shadow-xl hover:bg-app-primary-deep transition-colors active:scale-90"
                 >
                   <Navigation className="w-5 h-5" />
                 </button>
@@ -183,7 +183,7 @@ export const PickupActionModal = ({
                     <StickyNote className="w-5 h-5 text-orange-600" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-black text-orange-600 uppercase tracking-[0.2em] mb-1.5">Delivery Instructions</p>
+                    <p className="text-[12px] font-bold text-orange-600 mb-1.5">Delivery Instructions</p>
                     <p className="text-sm font-bold text-gray-800 leading-relaxed italic">"{deliveryNote}"</p>
                   </div>
                 </div>
@@ -196,12 +196,12 @@ export const PickupActionModal = ({
                   onClick={() => setShowItems(!showItems)}
                   className="w-full flex items-center justify-between p-5 bg-gray-50/80 rounded-[2rem] border border-gray-100 hover:bg-gray-100 transition-all group"
                 >
-                  <div className="flex items-center gap-4 text-gray-900">
+                  <div className="flex items-center gap-4 text-app-ink">
                     <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-gray-400 group-hover:text-blue-500 transition-colors">
                       <Package className="w-5 h-5" />
                     </div>
                     <div className="text-left">
-                      <span className="block text-[11px] font-black uppercase tracking-widest text-gray-400">Order Contents</span>
+                      <span className="block text-[12px] font-bold text-app-muted">Items in this order</span>
                       <span className="text-sm font-black tracking-tight">{items.length || 0} Items Reserved</span>
                     </div>
                   </div>
@@ -218,7 +218,7 @@ export const PickupActionModal = ({
                     >
                       {items.map((item, idx) => (
                         <div key={idx} className="flex justify-between items-center p-4 bg-gray-50/30 rounded-2xl border border-gray-50">
-                          <span className="text-gray-800 text-sm font-bold uppercase tracking-tight">{item.name || 'Item Name'}</span>
+                          <span className="text-gray-800 text-sm font-bold tracking-tight">{item.name || 'Item Name'}</span>
                           <span className="text-emerald-700 font-black bg-emerald-100/50 px-3 py-1 rounded-xl text-xs">x{item.quantity || 1}</span>
                         </div>
                       ))}
@@ -234,14 +234,14 @@ export const PickupActionModal = ({
         <div className="p-8 pt-0 pb-12 space-y-6 bg-white border-t border-gray-50">
           {!isAtPickup ? (
             <div className="pt-6">
-              <p className={`text-center text-[10px] font-black uppercase tracking-[0.2em] mb-4 transition-colors ${
+              <p className={`text-center text-[12px] font-bold mb-4 transition-colors ${
                 isWithinRange ? 'text-emerald-600' : 'text-orange-500 animate-pulse'
               }`}>
-                {isWithinRange ? 'Ready - Swipe to confirm arrival' : 'Get closer to seller'}
+                {isWithinRange ? 'You are here. Slide to confirm.' : 'Get closer to the shop'}
               </p>
               <ActionSlider 
                 key="action-reach"
-                label="Slide to Reach" 
+                label="Slide when you reach the shop" 
                 successLabel="Reached!"
                 disabled={!isWithinRange}
                 onConfirm={onReachedPickup}
@@ -255,14 +255,14 @@ export const PickupActionModal = ({
                    <>
                       <button
                         onClick={handleTakeCameraPhoto}
-                        className="flex-1 flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-gray-950 text-white font-black text-[11px] uppercase tracking-widest shadow-2xl active:scale-95 transition-all group"
+                        className="flex-1 flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-app-primary-darker text-white font-bold text-[12px] shadow-2xl active:scale-95 transition-all group"
                       >
                         <Camera className="w-5 h-5 group-hover:scale-110 transition-transform" />
                         <span>Camera</span>
                       </button>
                       <button
                         onClick={handlePickFromGallery}
-                        className="flex-1 flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-orange-50 text-orange-600 border-2 border-dashed border-orange-200 font-black text-[11px] uppercase tracking-widest active:scale-95 transition-all group"
+                        className="flex-1 flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-app-tint text-app-primary border-2 border-dashed border-app-line font-bold text-[12px] active:scale-95 transition-all group"
                       >
                         <ImageIcon className="w-5 h-5 group-hover:scale-110 transition-transform" />
                         <span>Gallery</span>
@@ -271,16 +271,16 @@ export const PickupActionModal = ({
                  )}
 
                  {isUploadingBill && (
-                    <div className="w-full flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-gray-50 text-gray-400 border border-gray-100 font-black text-[11px] uppercase tracking-widest">
+                    <div className="w-full flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-gray-50 text-app-muted border border-gray-100 font-bold text-[12px]">
                        <Loader2 className="w-5 h-5 animate-spin" />
-                       <span>Uploading Bill...</span>
+                       <span>Uploading bill...</span>
                     </div>
                  )}
 
                  {billImageUploaded && (
-                    <div className="w-full flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-emerald-50 text-emerald-700 border border-emerald-100 font-black text-[11px] uppercase tracking-widest shadow-inner">
+                    <div className="w-full flex items-center justify-center gap-3 py-5 rounded-[1.5rem] bg-emerald-50 text-emerald-700 border border-emerald-100 font-bold text-[12px] shadow-inner">
                        <CheckCircle2 className="w-5 h-5" />
-                       <span>Bill Verified ✓</span>
+                       <span>Bill uploaded</span>
                     </div>
                  )}
 
@@ -294,16 +294,16 @@ export const PickupActionModal = ({
               </div>
 
               <div>
-                <p className={`text-center text-[10px] font-black uppercase tracking-[0.2em] mb-4 ${billImageUploaded ? 'text-emerald-600' : 'text-gray-400'}`}>
-                  {billImageUploaded ? "Order Ready - Swipe to pick up" : "Capture bill to unlock pickup"}
+                <p className={`text-center text-[12px] font-bold mb-4 ${billImageUploaded ? 'text-emerald-600' : 'text-app-muted'}`}>
+                  {billImageUploaded ? "Bill added. Slide to pick up." : "Add a photo of the bill to pick up"}
                 </p>
                 <ActionSlider 
                   key="action-pickup"
-                  label="Slide to Pick Up" 
+                  label="Slide to pick up" 
                   successLabel="Picked Up!"
                   disabled={!billImageUploaded}
                   onConfirm={() => onPickedUp(billImageUrl)}
-                  color="bg-orange-500"
+                  color="bg-app-primary"
                 />
               </div>
             </div>

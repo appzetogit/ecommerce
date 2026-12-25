@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion, useReducedMotion } from "framer-motion"
 import { AlertCircle, Loader2 } from "lucide-react"
-import AuthShell, { secondaryBtn } from "@store/components/user/auth/AuthShell"
+import AuthShell, { primaryBtn, errorLine } from "@store/components/user/auth/AuthShell"
 import { sellerAPI } from "@store/api"
 import {
   setAuthData as setSellerAuthData,
@@ -13,8 +13,8 @@ import { useCompanyName } from "@store/hooks/useCompanyName"
 import { loadBusinessSettings, getModuleLogoUrl } from "@store/utils/businessSettings"
 import brandMark from "@/config/brandMark"
 
-const THEME = "#FD920B"
-const THEME_INK = "#B45309"
+const THEME = "#00A6A6"
+const THEME_INK = "#007373"
 
 export default function SellerOTP() {
   const companyName = useCompanyName()
@@ -274,19 +274,19 @@ export default function SellerOTP() {
   if (!authData) return null
 
   const box =
-    "h-16 w-14 rounded-2xl border-2 bg-white text-center text-[28px] font-bold text-gray-900 shadow-[0_8px_20px_rgba(0,0,0,0.15)] outline-none transition focus:border-[#7C2D12] disabled:opacity-60"
+    "h-16 w-14 rounded-2xl border-2 bg-white text-center text-[28px] font-bold text-gray-900 outline-none transition focus:border-app-primary focus:ring-4 focus:ring-app-teal/25 disabled:opacity-60"
 
   return (
     <AuthShell
-      title="Verify Your Number"
+      title="Check your messages"
       subtitle={`Enter the 4-digit code sent to ${contactInfo}`}
       onBack={() => navigate("/seller/login")}
-      footer={<p className="text-[11px] text-white/75">{companyName} Vendor App</p>}
+      footer={<p className="text-[11px] text-app-muted">{companyName} seller sign in</p>}
     >
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mt-auto space-y-5 pb-2"
+        className="space-y-5"
         style={{ paddingBottom: keyboardInset ? `${keyboardInset}px` : undefined }}
       >
         <div className="flex justify-center gap-3" role="group" aria-label="Verification code">
@@ -306,33 +306,33 @@ export default function SellerOTP() {
               onFocus={() => setFocusedIndex(index)}
               onBlur={() => setFocusedIndex(null)}
               disabled={isLoading}
-              className={`${box} ${digit || focusedIndex === index ? "border-white" : "border-transparent"}`}
+              className={`${box} ${digit || focusedIndex === index ? "border-app-primary" : "border-app-line"}`}
             />
           ))}
         </div>
 
         {error ? (
-          <p role="alert" className="flex items-center justify-center gap-1.5 rounded-xl bg-black/20 px-3 py-2 text-[13px] font-semibold">
+          <p role="alert" className={errorLine}>
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             {error}
           </p>
         ) : null}
 
-        <button type="button" onClick={() => handleVerify()} disabled={isLoading || !isOtpComplete} className={secondaryBtn}>
+        <button type="button" onClick={() => handleVerify()} disabled={isLoading || !isOtpComplete} className={primaryBtn}>
           {isLoading ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
           {isLoading ? "Verifying…" : "Verify"}
         </button>
 
         <div className="flex items-center justify-between text-[14px]">
-          <button type="button" onClick={() => navigate("/seller/login")} className="font-semibold text-white/95 underline-offset-2 hover:underline">
+          <button type="button" onClick={() => navigate("/seller/login")} className="font-semibold text-app-primary underline-offset-2 hover:underline">
             Edit Number
           </button>
           {resendTimer > 0 ? (
-            <span className="text-white/85">
+            <span className="text-app-muted">
               Resend Code in <span className="font-bold tabular-nums">{resendTimer}s</span>
             </span>
           ) : (
-            <button type="button" onClick={handleResend} disabled={isLoading} className="font-bold text-white underline-offset-2 hover:underline">
+            <button type="button" onClick={handleResend} disabled={isLoading} className="font-bold text-app-primary underline-offset-2 hover:underline">
               Resend Code
             </button>
           )}

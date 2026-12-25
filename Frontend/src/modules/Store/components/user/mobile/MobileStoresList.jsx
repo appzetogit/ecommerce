@@ -92,22 +92,22 @@ export default function MobileStoresList() {
   const shown = filter === "All" ? selling : selling.filter((s) => (soldBy[String(s._id)] || []).includes(filter))
 
   return (
-    <div className="min-h-screen bg-app-cream pb-6 font-app text-app-ink lg:hidden">
+    <div className="min-h-screen bg-app-page pb-6 font-app text-app-ink lg:hidden">
       <StoresHeaderBand
         title="Stores Near You"
         subtitle={loading ? "Finding stores…" : `${selling.length} store${selling.length === 1 ? "" : "s"} delivering to ${place}`}
         searchTo={storePath("/search")}
         homeTo={storePath("/")}
       />
-      <div className="sticky top-0 z-30 flex gap-2 overflow-x-auto border-b border-app-line bg-app-cream/95 px-3 py-2.5 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="sticky top-0 z-30 flex gap-2 overflow-x-auto border-b border-app-line bg-app-page/95 px-3 py-2.5 backdrop-blur [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {chips.map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => setFilter(c)}
             aria-pressed={filter === c}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-[0_2px_8px_rgba(25,20,17,0.08)] ${
-              filter === c ? "bg-app-brown text-white" : "bg-white text-app-ink"
+            className={`shrink-0 rounded-full px-4 py-1.5 text-[13px] font-semibold shadow-[0_2px_8px_rgba(3,42,39,0.08)] ${
+              filter === c ? "bg-app-primary text-white" : "bg-white text-app-ink"
             }`}
           >
             {c}
@@ -135,13 +135,13 @@ export default function MobileStoresList() {
                 <Link
                   key={s._id}
                   to={storePath(`/sellers/${slug}`)}
-                  className="wh-reveal is-visible flex gap-3 rounded-2xl border border-app-line bg-white p-3 shadow-[0_2px_12px_rgba(25,20,17,0.06)] active:scale-[0.99]"
+                  className="wh-reveal is-visible flex gap-3 rounded-2xl border border-app-line bg-white p-3 shadow-[0_2px_12px_rgba(3,42,39,0.06)] active:scale-[0.99]"
                 >
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-app-line bg-app-alt">
                     {s.profileImage ? (
                       <img src={mediaUrl(s.profileImage)} alt="" className="h-full w-full object-cover" />
                     ) : (
-                      <Store className="h-6 w-6 text-app-brown" aria-hidden="true" />
+                      <Store className="h-6 w-6 text-app-primary" aria-hidden="true" />
                     )}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -178,14 +178,16 @@ export default function MobileStoresList() {
                           <MapPin className="h-3 w-3" aria-hidden="true" /> {s.location.area}
                         </span>
                       ) : null}
-                      <span className="flex items-center gap-0.5">
-                        <Clock className="h-3 w-3" aria-hidden="true" /> {isQuick ? `${eta} min` : "2-4 days"}
-                      </span>
+                      {isQuick ? (
+                        <span className="flex items-center gap-0.5">
+                          <Clock className="h-3 w-3" aria-hidden="true" /> {eta} min
+                        </span>
+                      ) : null}
                     </span>
                     {tags.length ? (
                       <span className="mt-1.5 flex flex-wrap gap-1">
                         {tags.map((t) => (
-                          <span key={t} className="rounded-md bg-app-alt px-2 py-0.5 text-[11px] font-medium text-app-brown">
+                          <span key={t} className="rounded-md bg-app-alt px-2 py-0.5 text-[11px] font-medium text-app-primary">
                             {t}
                           </span>
                         ))}

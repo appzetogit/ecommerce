@@ -1,6 +1,6 @@
 /**
- * Seeds a believable apparel catalogue on Warehouses:
- * - Zone: Bengaluru Central
+ * Seeds a believable apparel catalogue:
+ * - Zone: Bengaluru Central (or one All India zone with --india)
  * - Sellers: Urban Thread (Shop + Quick), Kora Basics (Shop), Vogue Craft (Shop)
  * - Attributes & Attribute Set: Size (XS-XXL), Colour (hex swatches), "Apparel" set
  * - Categories: Men, Women, Activewear, Jackets (with 10 subcategories linked to Apparel)
@@ -13,6 +13,7 @@
  *
  * Usage:
  *   node scripts/seed-apparel.mjs         # Idempotent seed/update
+ *   node scripts/seed-apparel.mjs --india --no-reviews  # India-wide zone, no sample reviews
  *   node scripts/seed-apparel.mjs --wipe  # Clean rollback of apparel-seed-v1 data
  */
 
@@ -35,6 +36,7 @@ import { LandingSettings } from '../src/modules/commerce/landing/models/landingS
 import { ProductReview } from '../src/modules/commerce/reviews/models/productReview.model.js';
 import { User } from '../src/core/users/user.model.js';
 import { Offer } from '../src/modules/commerce/admin/models/offer.model.js';
+import { INDIA_ZONE } from './lib/india-zone.mjs';
 import { recomputeProductRating } from '../src/modules/commerce/reviews/services/productReview.service.js';
 
 const SEED_TAG = 'apparel-seed-v1';
@@ -918,6 +920,8 @@ const SEED_OFFERS = [
 
 async function main() {
     const isWipe = process.argv.includes('--wipe');
+    const allIndia = process.argv.includes('--india');
+    const withReviews = !process.argv.includes('--no-reviews');
     const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
 
     if (!mongoUri) {
@@ -971,21 +975,20 @@ async function main() {
     }
 
     console.log(`\n--- Step 1: Zone ---`);
+    const zoneSpec = allIndia ? INDIA_ZONE : {
+        name: 'Bengaluru Central',
+        zoneName: 'Bengaluru Central',
+        country: 'India',
+        serviceLocation: 'Central Bengaluru & Surrounds',
+        unit: 'kilometer',
+        coordinates: ZONE_COORDINATES,
+        etaMinutes: 10,
+        isActive: true,
+    };
+    // The India zone is a real setting, not demo data: untagged, so --wipe keeps it.
     const zone = await Zone.findOneAndUpdate(
-        { name: 'Bengaluru Central' },
-        {
-            $set: {
-                name: 'Bengaluru Central',
-                zoneName: 'Bengaluru Central',
-                country: 'India',
-                serviceLocation: 'Central Bengaluru & Surrounds',
-                unit: 'kilometer',
-                coordinates: ZONE_COORDINATES,
-                etaMinutes: 10,
-                isActive: true,
-                seedTag: SEED_TAG,
-            },
-        },
+        { name: zoneSpec.name },
+        { $set: { ...zoneSpec, ...(allIndia ? {} : { seedTag: SEED_TAG }) } },
         { upsert: true, new: true }
     );
     console.log(`Zone configured: ${zone.name} (${zone._id})`);
@@ -1284,7 +1287,8 @@ async function main() {
         productDoc.approvalStatus = 'approved';
         productDoc.approvedAt = new Date();
         productDoc.isAvailable = true;
-        productDoc.seedTag = SEED_TAG;
+        // Added to the schema after the model was compiled, so a plain assignment is not saved.
+        productDoc.set('seedTag', SEED_TAG, { strict: false });
 
         // Save triggers pre('validate') which executes computeAvailableIn
         await productDoc.save();
@@ -1355,7 +1359,7 @@ async function main() {
 
     console.log(`\n--- Step 7: Customer Product Reviews ---`);
     // Create/find test reviewer users
-    const reviewers = [
+    const reviewers = !withReviews ? [] : [
         { name: 'Priya Sharma', phone: '9111111101', email: 'priya.buyer@example.com' },
         { name: 'Rahul Verma', phone: '9111111102', email: 'rahul.buyer@example.com' },
         { name: 'Arjun Nambiar', phone: '9111111103', email: 'arjun.buyer@example.com' },
@@ -1384,7 +1388,7 @@ async function main() {
         reviewerDocs.push(u);
     }
 
-    for (let i = 0; i < SAMPLE_REVIEWS.length; i++) {
+    for (let i = 0; withReviews && i < SAMPLE_REVIEWS.length; i++) {
         const reviewData = SAMPLE_REVIEWS[i];
         const product = createdProducts[reviewData.productIndex];
         if (!product) continue;
@@ -1470,7 +1474,7 @@ async function main() {
     console.log(`Apparel Products:  ${createdProducts.length}`);
     console.log(`Hero Banners:      ${HERO_BANNERS.length}`);
     console.log(`Promo Banners:     ${PROMO_BANNERS.length}`);
-    console.log(`Reviews Seeded:    ${SAMPLE_REVIEWS.length}`);
+    console.log(`Reviews Seeded:    ${withReviews ? SAMPLE_REVIEWS.length : 0}`);
     console.log(`Offers Seeded:     ${SEED_OFFERS.length}`);
     console.log(`Media Files:       ${fileCount} files (${folderSizeMB} MB in ${SEED_MEDIA_DIR})`);
     console.log(`==============================================`);

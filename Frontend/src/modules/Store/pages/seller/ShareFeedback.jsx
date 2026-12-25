@@ -96,7 +96,7 @@ export default function ShareFeedback() {
                       transition={{ type: "spring", stiffness: 260, damping: 20 }}
                       className={`min-w-0 py-2.5 text-[11px] sm:text-xs font-medium border-l border-gray-200 first:border-l-0 focus:outline-none md:py-3 ${
                         isActive
-                          ? "bg-black text-white"
+                          ? "bg-app-primary text-white"
                           : "bg-white text-gray-900 hover:bg-gray-50"
                       }`}
                     >
@@ -124,13 +124,13 @@ export default function ShareFeedback() {
 
             {/* Illustration placeholder */}
             <div className="mt-8 flex items-center justify-center md:mt-4">
-              <div className="w-full max-w-xs h-44 rounded-3xl bg-gradient-to-r from-indigo-100 via-pink-100 to-yellow-100 flex items-end justify-center px-6 pb-6">
+              <div className="w-full max-w-xs h-44 rounded-3xl bg-app-mist flex items-end justify-center px-6 pb-6">
                 <div className="flex items-end gap-2 w-full justify-between">
                   <div className="w-10 h-20 rounded-full bg-indigo-300" />
-                  <div className="w-10 h-32 rounded-full bg-pink-300" />
+                  <div className="w-10 h-32 rounded-full bg-app-teal" />
                   <div className="w-10 h-24 rounded-full bg-purple-300" />
                   <div className="w-10 h-28 rounded-full bg-green-300" />
-                  <div className="w-10 h-22 rounded-full bg-yellow-300" />
+                  <div className="w-10 h-22 rounded-full bg-app-pop" />
                 </div>
               </div>
             </div>
@@ -149,8 +149,8 @@ export default function ShareFeedback() {
                 rating !== null && !isSubmitting
                   ? {
                       background:
-                        "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
-                      boxShadow: "0 8px 18px rgba(var(--module-theme-rgb,37,99,235),0.25)",
+                        "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
+                      boxShadow: "0 8px 18px rgba(var(--module-theme-rgb,0,115,115),0.25)",
                     }
                   : undefined
               }
@@ -196,7 +196,7 @@ export default function ShareFeedback() {
                   className="w-full py-2.5 rounded-full text-white text-sm font-medium"
                   style={{
                     background:
-                      "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.9), var(--module-theme-color,#2563EB))",
+                      "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.9), var(--module-theme-color,#007373))",
                   }}
                   onClick={() => {
                     setShowThanks(false)

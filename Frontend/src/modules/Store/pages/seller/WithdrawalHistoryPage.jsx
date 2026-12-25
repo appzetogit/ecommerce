@@ -51,7 +51,7 @@ function formatDateTime(dateValue) {
 }
 
 function statusBadgeClass(status) {
-  if (status === "Approved" || status === "Processed") return "bg-[#dce8f5] text-[#2f5280]"
+  if (status === "Approved" || status === "Processed") return "bg-[#DDF3F1] text-[#00605F]"
   if (status === "Rejected") return "bg-rose-100 text-rose-700"
   return "bg-amber-100 text-amber-800"
 }
@@ -102,7 +102,7 @@ function WithdrawalCard({ request, index }) {
       transition={{ delay: Math.min(index * 0.04, 0.24) }}
       className="relative overflow-hidden rounded-2xl border border-[#d6dce4] bg-white p-4 shadow-[0_14px_30px_-28px_rgba(20,24,32,0.45)] md:p-5"
     >
-      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#4f6f9a]/80" />
+      <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#007373]/80" />
       <div className="flex items-start justify-between gap-3 pl-2">
         <div className="min-w-0 flex-1">
           <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#5c6775]">
@@ -207,7 +207,7 @@ export default function WithdrawalHistoryPage() {
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5c6775]">Finance</p>
             <h1 className="text-lg font-black tracking-tight text-[#141820]">Withdrawals</h1>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-[#141820] text-[#a8bdda] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#032A27] text-[#7FD0CC] flex items-center justify-center">
             <History className="w-5 h-5" />
           </div>
         </div>
@@ -245,10 +245,10 @@ export default function WithdrawalHistoryPage() {
       {/* Summary strip */}
       <div className="px-4 pt-4 md:px-8 md:pt-6">
         <div className="grid grid-cols-3 gap-2 md:gap-4">
-          <div className="rounded-2xl border border-[#d6dce4] bg-[#141820] p-3 text-white md:p-5">
+          <div className="rounded-2xl border border-[#d6dce4] bg-[#032A27] p-3 text-white md:p-5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#8b98a8] md:text-[11px]">Pending</p>
-              <Clock3 className="w-3.5 h-3.5 text-[#a8bdda] md:w-4 md:h-4" />
+              <Clock3 className="w-3.5 h-3.5 text-[#7FD0CC] md:w-4 md:h-4" />
             </div>
             <p className="mt-2 text-lg font-black tabular-nums md:text-2xl">{stats.pendingCount}</p>
             <p className="mt-0.5 text-[11px] text-[#9aa7b6] truncate md:text-sm">{formatAmount(stats.pendingTotal)}</p>
@@ -256,7 +256,7 @@ export default function WithdrawalHistoryPage() {
           <div className="rounded-2xl border border-[#d6dce4] bg-white p-3 md:p-5">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#5c6775] md:text-[11px]">Paid out</p>
-              <Banknote className="w-3.5 h-3.5 text-[#4f6f9a] md:w-4 md:h-4" />
+              <Banknote className="w-3.5 h-3.5 text-[#007373] md:w-4 md:h-4" />
             </div>
             <p className="mt-2 text-lg font-black tabular-nums text-[#141820] md:text-2xl">{stats.paidCount}</p>
             <p className="mt-0.5 text-[11px] text-[#5c6775] truncate md:text-sm">{formatAmount(stats.paidTotal)}</p>
@@ -274,7 +274,7 @@ export default function WithdrawalHistoryPage() {
 
       {/* Tabs */}
       <div className="px-4 pt-4 md:px-8 md:pt-5">
-        <div className="inline-flex w-full md:w-auto rounded-full bg-[#141820] p-1 shadow-sm">
+        <div className="inline-flex w-full md:w-auto rounded-full bg-[#032A27] p-1 shadow-sm">
           {TABS.map((tab) => {
             const active = withdrawalHistoryTab === tab.id
             const Icon = tab.icon
@@ -290,7 +290,7 @@ export default function WithdrawalHistoryPage() {
                 type="button"
                 onClick={() => setWithdrawalHistoryTab(tab.id)}
                 className={`flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2.5 md:px-5 rounded-full text-sm font-semibold transition-colors ${
-                  active ? "bg-[#4f6f9a] text-white" : "text-[#b8c2cf] hover:text-white"
+                  active ? "bg-[#007373] text-white" : "text-[#b8c2cf] hover:text-white"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 hidden sm:block" />
@@ -361,7 +361,7 @@ export default function WithdrawalHistoryPage() {
                             >
                               <td className="px-4 py-4">
                                 <div className="flex items-center gap-2">
-                                  <span className="w-8 h-8 rounded-xl bg-[#edf1f5] text-[#4f6f9a] flex items-center justify-center">
+                                  <span className="w-8 h-8 rounded-xl bg-[#edf1f5] text-[#007373] flex items-center justify-center">
                                     <ArrowUpRight className="w-4 h-4" />
                                   </span>
                                   <div>
@@ -398,8 +398,8 @@ export default function WithdrawalHistoryPage() {
 
             {/* Desktop side rail */}
             <aside className="hidden md:block sticky top-0 space-y-4">
-              <div className="relative overflow-hidden rounded-[28px] bg-[#141820] text-white p-6 shadow-[0_30px_60px_-36px_rgba(20,24,32,0.65)]">
-                <div className="pointer-events-none absolute -right-8 top-0 h-28 w-28 rounded-full bg-[#4f6f9a]/25 blur-3xl" />
+              <div className="relative overflow-hidden rounded-[28px] bg-[#032A27] text-white p-6 shadow-[0_30px_60px_-36px_rgba(20,24,32,0.65)]">
+                <div className="pointer-events-none absolute -right-8 top-0 h-28 w-28 rounded-full bg-[#007373]/25 blur-3xl" />
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8b98a8]">Ledger snapshot</p>
                 <p className="mt-3 text-3xl font-black tracking-tight tabular-nums">{stats.allCount}</p>
                 <p className="mt-1 text-sm text-[#9aa7b6]">Total withdrawal records</p>
@@ -410,7 +410,7 @@ export default function WithdrawalHistoryPage() {
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-[#8b98a8]">Settled</span>
-                    <span className="font-semibold tabular-nums text-[#a8bdda]">{formatAmount(stats.paidTotal)}</span>
+                    <span className="font-semibold tabular-nums text-[#7FD0CC]">{formatAmount(stats.paidTotal)}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-[#8b98a8]">Returned</span>
@@ -426,7 +426,7 @@ export default function WithdrawalHistoryPage() {
                 <button
                   type="button"
                   onClick={() => navigate("/seller/hub-finance")}
-                  className="mt-4 w-full rounded-2xl bg-[#4f6f9a] py-3 text-sm font-bold text-white hover:bg-[#3f5a80] transition-colors"
+                  className="mt-4 w-full rounded-2xl bg-[#007373] py-3 text-sm font-bold text-white hover:bg-[#00605F] transition-colors"
                 >
                   Go to payouts
                 </button>

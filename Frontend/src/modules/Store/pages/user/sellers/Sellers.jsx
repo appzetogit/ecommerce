@@ -81,9 +81,9 @@ export default function Sellers() {
             id: seller?._id || seller?.sellerId || slug,
             slug,
             name: seller?.name || "Unknown Seller",
-            rating: Number(seller?.rating || 0) || 4.5,
-            deliveryTime: seller?.estimatedDeliveryTime || (seller?.estimatedDeliveryTimeMinutes ? `${seller.estimatedDeliveryTimeMinutes} mins` : "25-30 mins"),
-            distance: seller?.distance ? (typeof seller.distance === 'number' ? `${seller.distance.toFixed(1)} km` : seller.distance) : "1.2 km",
+            rating: Number(seller?.rating) || 0,
+            deliveryTime: seller?.estimatedDeliveryTime || (seller?.estimatedDeliveryTimeMinutes ? `${seller.estimatedDeliveryTimeMinutes} mins` : ""),
+            distance: seller?.distance ? (typeof seller.distance === 'number' ? `${seller.distance.toFixed(1)} km` : seller.distance) : "",
             priceRange: seller?.priceRange || "$$",
             image: pickSellerImage(seller),
           }
@@ -113,7 +113,7 @@ export default function Sellers() {
   if (isDesktop) return <StoresDesktop stores={sellers} loading={loading} />
 
   return (
-    <AnimatedPage className="min-h-screen bg-gradient-to-b from-yellow-50/30 dark:from-[#0a0a0a] via-white dark:via-[#0a0a0a] to-orange-50/20 dark:to-[#0a0a0a]">
+    <AnimatedPage className="min-h-screen bg-app-page dark:bg-[#0a0a0a]">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 xl:px-12 py-4 sm:py-6 md:py-8 lg:py-10 space-y-4 sm:space-y-6 lg:space-y-8">
         <ScrollReveal>
           <div className="flex items-center gap-3 sm:gap-4 lg:gap-5 mb-4 lg:mb-6">
@@ -171,10 +171,12 @@ export default function Sellers() {
                                     {seller.name}
                                   </CardTitle>
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/30 px-1.5 py-0.5 rounded-full">
-                                      <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-yellow-400 text-yellow-400" />
-                                      <span className="font-bold text-xs sm:text-sm text-yellow-700 dark:text-yellow-400">{seller.rating.toFixed(1)}</span>
-                                    </div>
+                                    {seller.rating > 0 ? (
+                                      <div className="flex items-center gap-1 bg-app-mist px-1.5 py-0.5 rounded-full">
+                                        <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-app-ok text-app-ok" />
+                                        <span className="font-bold text-xs sm:text-sm text-app-ink">{seller.rating.toFixed(1)}</span>
+                                      </div>
+                                    ) : null}
                                   </div>
                                 </div>
                                 <Button
@@ -189,16 +191,20 @@ export default function Sellers() {
                             </div>
                             <div className="flex items-center justify-between gap-2 mt-auto pt-2 border-t border-gray-200 dark:border-gray-800 flex-shrink-0">
                               <div className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 flex-wrap">
-                                <div className="flex items-center gap-1">
-                                  <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
-                                  <span className="font-medium whitespace-nowrap">{seller.deliveryTime}</span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
-                                  <span className="font-medium whitespace-nowrap">{seller.distance}</span>
-                                </div>
+                                {seller.deliveryTime ? (
+                                  <div className="flex items-center gap-1">
+                                    <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
+                                    <span className="font-medium whitespace-nowrap">{seller.deliveryTime}</span>
+                                  </div>
+                                ) : null}
+                                {seller.distance ? (
+                                  <div className="flex items-center gap-1">
+                                    <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 flex-shrink-0" />
+                                    <span className="font-medium whitespace-nowrap">{seller.distance}</span>
+                                  </div>
+                                ) : null}
                               </div>
-                              <Button className="bg-wh-brand hover:opacity-90 dark:hover:opacity-80 text-wh-text text-xs sm:text-sm h-7 sm:h-8 px-3 sm:px-4 flex-shrink-0 transition-opacity">
+                              <Button className="bg-wh-brand hover:opacity-90 dark:hover:opacity-80 text-white text-xs sm:text-sm h-7 sm:h-8 px-3 sm:px-4 flex-shrink-0 transition-opacity">
                                 Order Now
                               </Button>
                             </div>

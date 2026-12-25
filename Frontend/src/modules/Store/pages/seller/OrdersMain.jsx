@@ -1875,15 +1875,15 @@ export default function OrdersMain() {
                 }}
                 className={`shrink-0 px-4 py-2 md:px-5 md:py-2.5 rounded-xl md:rounded-full font-semibold md:font-medium text-[13px] whitespace-nowrap relative transition-all duration-300 ${isActive ? "text-white md:text-white" : "text-gray-500 hover:text-gray-900 bg-gray-50 md:bg-white md:border md:border-gray-100/50 md:hover:bg-gray-50"
                   }`}
-                style={isActive ? { color: "var(--module-theme-color, #2563EB)" } : undefined}
+                style={isActive ? { color: "var(--module-theme-color, #007373)" } : undefined}
                 whileTap={{ scale: 0.96 }}>
                 {isActive && (
                   <motion.div
                     layoutId="activeFilterBackground"
                     className="absolute inset-0 rounded-xl md:rounded-full -z-10"
                     style={{
-                      backgroundColor: "rgba(var(--module-theme-rgb, 37,99,235), 0.16)",
-                      boxShadow: "0 2px 8px rgba(var(--module-theme-rgb, 37,99,235), 0.10)",
+                      backgroundColor: "rgba(var(--module-theme-rgb, 0,115,115), 0.16)",
+                      boxShadow: "0 2px 8px rgba(var(--module-theme-rgb, 0,115,115), 0.10)",
                     }}
                     initial={false}
                     transition={{
@@ -2324,7 +2324,7 @@ export default function OrdersMain() {
                     onClick={handleRejectConfirm}
                     disabled={!rejectReason}
                     className={`flex-1 py-3 rounded-lg font-semibold text-sm transition-colors ${rejectReason
-                      ? "!bg-black !text-white"
+                      ? "!bg-app-primary !text-white"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed"
                       }`}>
                     Confirm Rejection
@@ -2553,7 +2553,7 @@ export default function OrdersMain() {
               </div>
 
               <button
-                className="w-full bg-black text-white py-2.5 rounded-xl text-sm font-medium"
+                className="w-full bg-app-primary text-white py-2.5 rounded-xl text-sm font-medium"
                 onClick={() => setIsSheetOpen(false)}>
                 Close
               </button>
@@ -2717,9 +2717,9 @@ function OrderCard({
               className="h-8 px-3 rounded-lg text-[11px] font-bold text-white transition-all shadow-sm"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.96), var(--module-theme-color,#2563EB))",
+                  "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.96), var(--module-theme-color,#007373))",
                 boxShadow:
-                  "0 8px 16px -10px rgba(var(--module-theme-rgb,37,99,235),0.85)",
+                  "0 8px 16px -10px rgba(var(--module-theme-rgb,0,115,115),0.85)",
               }}>
               {shopNeedsCourier ? "Book courier" : "Accept / Reject"}
             </button>
@@ -2732,9 +2732,9 @@ function OrderCard({
               className="h-8 px-3 rounded-lg text-[11px] font-bold text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(var(--module-theme-rgb,37,99,235),0.96), var(--module-theme-color,#2563EB))",
+                  "linear-gradient(135deg, rgba(var(--module-theme-rgb,0,115,115),0.96), var(--module-theme-color,#007373))",
                 boxShadow:
-                  "0 8px 16px -10px rgba(var(--module-theme-rgb,37,99,235),0.85)",
+                  "0 8px 16px -10px rgba(var(--module-theme-rgb,0,115,115),0.85)",
               }}>
               {isMarkingReady ? "Marking…" : "Mark Ready"}
             </button>
@@ -3404,7 +3404,7 @@ function EmptyState({ message = "Temporarily closed" }) {
       </h2>
 
       {/* View Status Button */}
-      <button className="bg-black text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors">
+      <button className="bg-app-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-app-primary-deep transition-colors">
         View status
       </button>
     </div>

@@ -95,7 +95,7 @@ export const exportSellersToPDF = (sellers, filename = "sellers") => {
             text-align: left; 
           }
           th { 
-            background-color: #3b82f6; 
+            background-color: #008C8C; 
             color: white; 
             font-weight: bold; 
           }

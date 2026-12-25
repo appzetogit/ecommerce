@@ -119,7 +119,7 @@ export const PocketStatementV2 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6e9dc] font-poppins pb-32">
+    <div className="min-h-screen bg-[#DDF3F1] font-app pb-32">
        {/* Header (Old Style) */}
        <div className="bg-white border-b border-gray-200 px-4 py-4 safe-top flex items-center gap-4">
           <button 
@@ -128,7 +128,7 @@ export const PocketStatementV2 = () => {
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
           </button>
-          <h1 className="text-xl font-bold text-gray-900 leading-none">Pocket statement</h1>
+          <h1 className="text-xl font-app-display font-extrabold text-app-ink leading-none">Pocket statement</h1>
        </div>
 
        {/* Main Content */}
@@ -138,27 +138,27 @@ export const PocketStatementV2 = () => {
           {/* Summary (Original Grid Style) */}
           <div className="bg-white rounded-xl border border-gray-100 p-5 mt-4 mb-6 shadow-sm">
              <div className="flex items-center gap-2 mb-4">
-                <CheckCircle className="w-4 h-4" style={{ color: "var(--module-theme-color, #00B761)" }} />
-                <span className="text-sm font-bold text-gray-800 uppercase tracking-tight">
+                <CheckCircle className="w-4 h-4" style={{ color: "var(--module-theme-color, #007373)" }} />
+                <span className="text-sm font-bold text-gray-800 tracking-tight">
                    Pocket summary
                 </span>
              </div>
              <div className="grid grid-cols-3 gap-4 text-center">
                 <div className="text-left">
-                   <p className="text-[10px] text-gray-400 font-bold uppercase mb-1">Orders</p>
-                   <p className="text-base font-bold text-black leading-none">
+                   <p className="text-[12px] text-app-muted font-bold mb-1">Orders</p>
+                   <p className="text-base font-bold text-app-ink leading-none">
                       ₹{summary.totalEarning.toFixed(0)}
                    </p>
                 </div>
                 <div>
-                   <p className="text-[10px] text-gray-400 font-bold uppercase mb-1">Bonus</p>
-                   <p className="text-base font-bold text-black leading-none">
+                   <p className="text-[12px] text-app-muted font-bold mb-1">Bonus</p>
+                   <p className="text-base font-bold text-app-ink leading-none">
                       ₹{summary.totalBonus.toFixed(0)}
                    </p>
                 </div>
                 <div className="text-right">
-                   <p className="text-[10px] text-gray-400 font-bold uppercase mb-1">Total</p>
-                   <p className="text-base font-bold leading-none" style={{ color: "var(--module-theme-color, #00B761)" }}>
+                   <p className="text-[12px] text-app-muted font-bold mb-1">Total</p>
+                   <p className="text-base font-bold leading-none" style={{ color: "var(--module-theme-color, #007373)" }}>
                       ₹{summary.grandTotal.toFixed(0)}
                    </p>
                 </div>
@@ -168,13 +168,13 @@ export const PocketStatementV2 = () => {
           {/* Orders List */}
           {loading ? (
              <div className="flex flex-col items-center justify-center py-20 gap-3">
-                <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--module-theme-color, #00B761)" }} />
-                <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Loading Statement...</p>
+                <Loader2 className="w-8 h-8 animate-spin" style={{ color: "var(--module-theme-color, #007373)" }} />
+                <p className="text-gray-400 text-xs font-bold tracking-wide">Loading Statement...</p>
              </div>
           ) : orders.length === 0 ? (
              <div className="bg-white rounded-xl p-10 text-center shadow-sm border border-gray-100">
                 <Clock className="w-10 h-10 text-gray-200 mx-auto mb-4" />
-                <p className="text-gray-900 text-lg font-bold mb-1">No transactions</p>
+                <p className="text-app-ink text-lg font-bold mb-1">No transactions</p>
                 <p className="text-gray-400 text-sm font-medium">Koi transaction nahi mili is hafta k liye.</p>
              </div>
           ) : (
@@ -202,13 +202,13 @@ export const PocketStatementV2 = () => {
                             <div className="flex items-start gap-4">
                                <div
                                  className="w-2 h-2 rounded mt-1.5"
-                                 style={{ backgroundColor: "var(--module-theme-color, #00B761)" }}
+                                 style={{ backgroundColor: "var(--module-theme-color, #007373)" }}
                                ></div>
                                <div>
-                                  <p className="text-gray-900 text-sm font-bold mb-0.5">
+                                  <p className="text-app-ink text-sm font-bold mb-0.5">
                                      Order #{orderId?.slice(-6) || '...'}
                                   </p>
-                                  <p className="text-gray-400 text-[11px] font-bold mb-1 uppercase tracking-tight">{dateText}</p>
+                                  <p className="text-app-muted text-[12px] font-bold mb-1">{dateText}</p>
                                   {trip.sellerName && (
                                      <p className="text-gray-500 text-xs font-medium italic">
                                         {trip.sellerName}
@@ -218,22 +218,22 @@ export const PocketStatementV2 = () => {
                             </div>
                             <div className="text-right">
                                <div className="mb-2">
-                                  <p className="text-[10px] text-gray-400 font-bold uppercase">Earning</p>
-                                  <p className="text-sm font-bold text-black">
+                                  <p className="text-[12px] text-app-muted font-bold">Earning</p>
+                                  <p className="text-sm font-bold text-app-ink">
                                      ₹{amounts.earning}
                                   </p>
                                </div>
                                {amounts.bonus > 0 && (
                                   <div className="mb-2">
-                                     <p className="text-[10px] font-bold uppercase" style={{ color: "var(--module-theme-color, #00B761)" }}>Bonus</p>
-                                     <p className="text-sm font-bold" style={{ color: "var(--module-theme-color, #00B761)" }}>
+                                     <p className="text-[12px] font-bold" style={{ color: "var(--module-theme-color, #007373)" }}>Bonus</p>
+                                     <p className="text-sm font-bold" style={{ color: "var(--module-theme-color, #007373)" }}>
                                         + ₹{amounts.bonus}
                                      </p>
                                   </div>
                                )}
                                <div className="pt-2 border-t border-gray-50">
-                                  <p className="text-[10px] text-gray-800 font-bold uppercase">Total</p>
-                                  <p className="text-base font-bold" style={{ color: "var(--module-theme-color, #00B761)" }}>
+                                  <p className="text-[12px] text-gray-800 font-bold">Total</p>
+                                  <p className="text-base font-bold" style={{ color: "var(--module-theme-color, #007373)" }}>
                                      ₹{amounts.total}
                                   </p>
                                </div>

@@ -80,7 +80,7 @@ export default function ShopHero({ banners = [], loading = false }) {
     <section
       aria-label="Offers"
       aria-roledescription="carousel"
-      className="group/hero relative mx-1.5 aspect-[2/1] touch-pan-y overflow-hidden rounded-[10px] bg-app-line lg:mx-0 lg:aspect-[3/1] lg:rounded-2xl lg:shadow-[0_6px_18px_rgba(25,20,17,0.10)]"
+      className="group/hero relative mx-1.5 aspect-[2/1] touch-pan-y overflow-hidden rounded-[10px] bg-app-line lg:mx-0 lg:aspect-[3/1] lg:rounded-2xl lg:shadow-[0_6px_18px_rgba(3,42,39,0.10)]"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
@@ -151,7 +151,7 @@ export default function ShopHero({ banners = [], loading = false }) {
               type="button"
               aria-label={label}
               onClick={() => setIndex((i) => (i + step + count) % count)}
-              className={`absolute top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-app-cream/90 text-app-brown shadow-[0_2px_10px_rgba(25,20,17,0.18)] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-champagne lg:flex lg:opacity-0 lg:group-hover/hero:opacity-100 lg:focus-visible:opacity-100 ${side}`}
+              className={`absolute top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-app-page/90 text-app-primary shadow-[0_2px_10px_rgba(3,42,39,0.18)] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-pop lg:flex lg:opacity-0 lg:group-hover/hero:opacity-100 lg:focus-visible:opacity-100 ${side}`}
             >
               <Icon className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -164,8 +164,8 @@ export default function ShopHero({ banners = [], loading = false }) {
                 aria-label={`Show offer ${i + 1} of ${count}`}
                 aria-current={i === active ? "true" : undefined}
                 onClick={() => setIndex(i)}
-                className={`h-2 rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.25)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-champagne ${
-                  i === active ? "w-7 bg-app-brown" : "w-2 bg-app-cream/80 hover:bg-white"
+                className={`h-2 rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.25)] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-pop ${
+                  i === active ? "w-7 bg-app-primary" : "w-2 bg-app-page/80 hover:bg-white"
                 }`}
               />
             ))}

@@ -287,10 +287,10 @@ export default function AddZone() {
       // Create polygon for existing zone with different color (gray/blue)
       const polygon = new google.maps.Polygon({
         paths: path,
-        strokeColor: "#3b82f6", // Blue color for existing zones
+        strokeColor: "#008C8C", // Blue color for existing zones
         strokeOpacity: 0.6,
         strokeWeight: 2,
-        fillColor: "#3b82f6",
+        fillColor: "#008C8C",
         fillOpacity: 0.15, // Lighter opacity so new zone stands out
         editable: false, // Not editable
         draggable: false,
@@ -360,7 +360,7 @@ export default function AddZone() {
       icon: {
         path: google.maps.SymbolPath.CIRCLE,
         scale: 8,
-        fillColor: "#9333ea",
+        fillColor: "#1B8A66",
         fillOpacity: 1,
         strokeColor: "#ffffff",
         strokeWeight: 2
@@ -415,7 +415,7 @@ export default function AddZone() {
     draftPolylineRef.current = new google.maps.Polyline({
       path,
       map,
-      strokeColor: "#9333ea",
+      strokeColor: "#1B8A66",
       strokeOpacity: 0.9,
       strokeWeight: 3,
       clickable: false
@@ -475,10 +475,10 @@ export default function AddZone() {
     // Create polygon
     const polygon = new google.maps.Polygon({
       paths: path,
-      strokeColor: "#9333ea",
+      strokeColor: "#1B8A66",
       strokeOpacity: 0.8,
       strokeWeight: 3,
-      fillColor: "#9333ea",
+      fillColor: "#1B8A66",
       fillOpacity: 0.35,
       editable: true,
       draggable: false,

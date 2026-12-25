@@ -75,7 +75,7 @@ function CategoryPhoto({ src, name }) {
   return isRealImage(src) ? (
     <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
   ) : (
-    <span className="flex h-full w-full items-center justify-center font-app-display text-[30px] font-bold text-app-brown/60" aria-hidden="true">
+    <span className="flex h-full w-full items-center justify-center font-app-display text-[30px] font-bold text-app-primary/60" aria-hidden="true">
       {String(name || "?").charAt(0).toUpperCase()}
     </span>
   )
@@ -104,10 +104,10 @@ export function CategoriesDesktop({ categories = [], loading }) {
   const tile = (c) => (
     <li key={c.id}>
       <Link to={storePath(`/category/${c.id}`)} className={cx("group block rounded-[18px]", appRing)}>
-        <span className="block aspect-square overflow-hidden rounded-[18px] bg-app-alt shadow-[0_1px_4px_rgba(25,20,17,0.06)]">
+        <span className="block aspect-square overflow-hidden rounded-[18px] bg-app-alt shadow-[0_1px_4px_rgba(3,42,39,0.06)]">
           <CategoryPhoto src={c.image} name={c.name} />
         </span>
-        <span className="mt-2 line-clamp-2 text-center text-[13.5px] font-medium leading-[1.25] text-app-ink group-hover:text-app-brown">{c.name}</span>
+        <span className="mt-2 line-clamp-2 text-center text-[13.5px] font-medium leading-[1.25] text-app-ink group-hover:text-app-primary">{c.name}</span>
       </Link>
     </li>
   )
@@ -119,13 +119,13 @@ export function CategoriesDesktop({ categories = [], loading }) {
         onClick={onClick}
         aria-current={on ? "true" : undefined}
         className={cx(
-          "relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown",
+          "relative flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary",
           on ? "bg-app-tint" : "hover:bg-app-alt",
         )}
       >
-        <span className={cx("absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r", on ? "bg-app-brown" : "")} aria-hidden="true" />
+        <span className={cx("absolute left-0 top-1/2 h-8 w-1 -translate-y-1/2 rounded-r", on ? "bg-app-primary" : "")} aria-hidden="true" />
         <span className="h-11 w-11 shrink-0">{face}</span>
-        <span className={cx("min-w-0 flex-1 line-clamp-2 text-[13.5px] leading-[1.2]", on ? "font-bold text-app-brown" : "font-medium text-app-ink")}>
+        <span className={cx("min-w-0 flex-1 line-clamp-2 text-[13.5px] leading-[1.2]", on ? "font-bold text-app-primary" : "font-medium text-app-ink")}>
           {label}
         </span>
       </button>
@@ -133,16 +133,16 @@ export function CategoriesDesktop({ categories = [], loading }) {
   )
 
   return (
-    <div className="min-h-screen bg-app-cream font-app text-app-ink">
+    <div className="min-h-screen bg-app-page font-app text-app-ink">
       <div className="mx-auto max-w-[1500px] px-3 pb-12 pt-6 sm:px-5">
         <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
-            <h1 className="font-app-display text-[32px] font-bold leading-[1.1] text-app-brown xl:text-[36px]">All Categories</h1>
+            <h1 className="font-app-display text-[32px] font-bold leading-[1.1] text-app-primary xl:text-[36px]">All Categories</h1>
             <p className="mt-1 text-[13px] text-app-muted">
               {loading ? "Loading…" : `${categories.length} categor${categories.length === 1 ? "y" : "ies"} to explore`}
             </p>
           </div>
-          <label className="flex h-11 w-full items-center gap-2 rounded-full border border-app-line bg-white px-4 focus-within:ring-2 focus-within:ring-app-champagne sm:w-80">
+          <label className="flex h-11 w-full items-center gap-2 rounded-full border border-app-line bg-white px-4 focus-within:ring-2 focus-within:ring-app-pop sm:w-80">
             <Search className="h-4 w-4 shrink-0 text-app-muted" aria-hidden="true" />
             <span className="sr-only">Find a category</span>
             <input
@@ -160,16 +160,16 @@ export function CategoriesDesktop({ categories = [], loading }) {
             <div className="hidden w-[232px] shrink-0 space-y-2 rounded-2xl bg-white p-3 lg:block">
               {Array.from({ length: 7 }).map((_, i) => (
                 <div key={i} className="flex items-center gap-3 px-2.5 py-2">
-                  <span className="h-11 w-11 animate-pulse rounded-xl bg-app-sand/80" />
-                  <span className="h-3 w-24 animate-pulse rounded bg-app-sand/70" />
+                  <span className="h-11 w-11 animate-pulse rounded-xl bg-app-mist/80" />
+                  <span className="h-3 w-24 animate-pulse rounded bg-app-mist/70" />
                 </div>
               ))}
             </div>
             <div className="grid flex-1 grid-cols-3 content-start gap-5 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {Array.from({ length: 12 }).map((_, i) => (
                 <div key={i}>
-                  <span className="block aspect-square animate-pulse rounded-[18px] bg-app-sand/70" />
-                  <span className="mx-auto mt-2 block h-3 w-2/3 animate-pulse rounded bg-app-sand/60" />
+                  <span className="block aspect-square animate-pulse rounded-[18px] bg-app-mist/70" />
+                  <span className="mx-auto mt-2 block h-3 w-2/3 animate-pulse rounded bg-app-mist/60" />
                 </div>
               ))}
             </div>
@@ -181,7 +181,7 @@ export function CategoriesDesktop({ categories = [], loading }) {
             {groups.length > 1 && !query ? (
               <nav
                 aria-label="Category groups"
-                className="hidden w-[232px] shrink-0 self-start rounded-2xl bg-white p-2 shadow-[0_1px_4px_rgba(25,20,17,0.05)] lg:sticky lg:top-[136px] lg:block lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto lg:[scrollbar-width:thin]"
+                className="hidden w-[232px] shrink-0 self-start rounded-2xl bg-white p-2 shadow-[0_1px_4px_rgba(3,42,39,0.05)] lg:sticky lg:top-[136px] lg:block lg:max-h-[calc(100vh-150px)] lg:overflow-y-auto lg:[scrollbar-width:thin]"
               >
                 <ul className="space-y-0.5">
                   {railItem({
@@ -190,7 +190,7 @@ export function CategoriesDesktop({ categories = [], loading }) {
                     on: !current,
                     onClick: () => setPicked(null),
                     face: (
-                      <span className="flex h-full w-full items-center justify-center rounded-full bg-app-brown text-white">
+                      <span className="flex h-full w-full items-center justify-center rounded-full bg-app-primary text-white">
                         <Sparkles className="h-5 w-5" aria-hidden="true" />
                       </span>
                     ),
@@ -223,11 +223,11 @@ export function CategoriesDesktop({ categories = [], loading }) {
                   {sections.map((s) => (
                     <section key={s.key} aria-label={s.title || "Categories"}>
                       <div className="mb-4 flex items-end justify-between gap-3 border-b border-app-line pb-2">
-                        <h2 className="font-app-display text-[28px] font-bold leading-[1.1] text-app-brown">{s.title}</h2>
+                        <h2 className="font-app-display text-[28px] font-bold leading-[1.1] text-app-primary">{s.title}</h2>
                         {s.parent ? (
                           <Link
                             to={storePath(`/category/${s.parent.id}`)}
-                            className={cx("inline-flex items-center gap-0.5 rounded text-[13px] font-semibold text-app-brown hover:underline", appRing)}
+                            className={cx("inline-flex items-center gap-0.5 rounded text-[13px] font-semibold text-app-primary hover:underline", appRing)}
                           >
                             Shop all {s.parent.name} <ChevronRight className="h-4 w-4" aria-hidden="true" />
                           </Link>

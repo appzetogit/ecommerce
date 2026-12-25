@@ -22,8 +22,8 @@ export default function FloatingFilterBar({ sortActive, brandActive, priceActive
       onClick={() => onOpen(section)}
       aria-label={ariaLabel}
       aria-haspopup="dialog"
-      className={`flex min-w-0 flex-1 flex-col items-center justify-center rounded-[20px] py-2 active:bg-app-alt focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-brown ${
-        active ? "text-app-brown" : "text-app-ink"
+      className={`flex min-w-0 flex-1 flex-col items-center justify-center rounded-[20px] py-2 active:bg-app-alt focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-app-primary ${
+        active ? "text-app-primary" : "text-app-ink"
       }`}
     >
       <Icon className="h-6 w-6" strokeWidth={active ? 2.2 : 1.8} aria-hidden="true" />

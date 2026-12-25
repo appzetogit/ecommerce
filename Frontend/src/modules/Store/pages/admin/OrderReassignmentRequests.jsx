@@ -174,7 +174,7 @@ export default function OrderReassignmentRequests() {
           </select>
           <button
             onClick={fetchRequests}
-            className="rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white"
+            className="rounded-lg bg-app-primary px-5 py-2.5 text-sm font-semibold text-white"
           >
             Search
           </button>

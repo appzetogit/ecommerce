@@ -125,13 +125,13 @@ function DesktopHomeBody() {
           <AppHeadingSkeleton />
           <div className="grid grid-cols-5 gap-4 xl:grid-cols-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className={`rounded-[14px] bg-white p-[5px] shadow-[0_2px_8px_rgba(25,20,17,0.08)] ${i === 5 ? "hidden xl:block" : ""}`}>
+              <div key={i} className={`rounded-[14px] bg-white p-[5px] shadow-[0_2px_8px_rgba(3,42,39,0.08)] ${i === 5 ? "hidden xl:block" : ""}`}>
                 <div className={`aspect-[4/5] w-full rounded-[10px] ${appShimmer}`} />
                 <div className="space-y-1.5 px-1 pb-1 pt-2">
                   <div className={`h-3.5 w-2/3 rounded ${appShimmer}`} />
                   <div className={`h-3 w-full rounded ${appShimmer}`} />
                   <div className={`h-3.5 w-1/2 rounded ${appShimmer}`} />
-                  <div className={`mt-2 h-[38px] w-full rounded-[10px] ${appShimmer}`} />
+                  <div className={`mt-2 h-10 w-full rounded-[10px] ${appShimmer}`} />
                 </div>
               </div>
             ))}
@@ -144,7 +144,7 @@ function DesktopHomeBody() {
 
 export function HomeSkeleton() {
   return (
-    <div className="min-h-screen bg-app-cream pb-16" role="status" aria-label="Loading the storefront">
+    <div className="min-h-screen bg-app-page pb-16" role="status" aria-label="Loading the storefront">
       <DesktopHomeBody />
     </div>
   )
@@ -210,15 +210,15 @@ export function ProductDetailSkeleton() {
  */
 export function StorefrontShellSkeleton() {
   return (
-    <div className="min-h-screen bg-gray-100/70 lg:bg-app-cream" role="status" aria-label="Loading the storefront">
+    <div className="min-h-screen bg-gray-100/70 lg:bg-app-page" role="status" aria-label="Loading the storefront">
       {/* Desktop: DesktopHeader's cream band and category bar, then the home. */}
       <div className="hidden lg:block">
-        <div className="bg-[linear-gradient(180deg,#F1E4D6_0%,#F8F1EA_100%)]">
+        <div className="bg-[linear-gradient(180deg,#DDF3F1_0%,#F2FAF9_100%)]">
           <div className="mx-auto flex h-[72px] max-w-[1400px] items-center gap-4 px-6">
             <div className={`h-[46px] w-[130px] rounded-lg ${appShimmer}`} />
             <div className={`h-9 w-36 rounded-lg ${appShimmer}`} />
             <div className="h-[44px] flex-1 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.05)]" />
-            <div className="h-9 w-24 rounded-full bg-[#191411]/80" />
+            <div className="h-9 w-24 rounded-full bg-[#0B2523]/80" />
             <div className={`h-9 w-9 rounded-full ${appShimmer}`} />
             <div className={`h-9 w-9 rounded-full ${appShimmer}`} />
             <div className={`h-9 w-9 rounded-full ${appShimmer}`} />
@@ -226,7 +226,7 @@ export function StorefrontShellSkeleton() {
         </div>
         <div className="border-y border-app-line bg-white">
           <div className="mx-auto flex h-[44px] max-w-[1400px] items-center gap-5 px-6">
-            <div className="h-[30px] w-[68px] rounded-full bg-app-brown/80" />
+            <div className="h-[30px] w-[68px] rounded-full bg-app-primary/80" />
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className={`h-3 w-16 rounded ${appShimmer}`} />
             ))}
@@ -237,7 +237,7 @@ export function StorefrontShellSkeleton() {
 
       <div className="lg:hidden">
         {/* Phones (and tablets): the phone-width shell, unchanged. */}
-        <div className="bg-gradient-to-r from-[#3A2619] via-[#58321D] to-[#6B3A22]">
+        <div className="bg-gradient-to-r from-[#04504E] via-[#007373] to-[#00605F]">
           <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-2 gap-y-1.5 px-2.5 py-2 lg:h-[62px] lg:flex-nowrap lg:px-[20px] lg:py-[6px]">
             <div className="h-[28px] w-[74px] rounded bg-white/25 lg:h-[42px] lg:w-[145px]" />
             <div className="h-5 w-24 rounded bg-white/25" />

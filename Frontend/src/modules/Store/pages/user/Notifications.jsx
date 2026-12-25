@@ -191,7 +191,7 @@ export default function Notifications() {
   }, [mergedNotifications])
 
   return (
-    <AnimatedPage className="min-h-screen bg-app-cream font-app text-app-ink dark:bg-[#0a0a0a]">
+    <AnimatedPage className="min-h-screen bg-app-page font-app text-app-ink dark:bg-[#0a0a0a]">
       <AccountAppBar
         title="Notifications"
         subtitle={unreadCount > 0 ? `${unreadCount} unread` : ""}
@@ -201,7 +201,7 @@ export default function Notifications() {
             <button
               type="button"
               onClick={handleClearAll}
-              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-app-brown active:bg-app-sand"
+              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-app-primary active:bg-app-mist"
             >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               Clear all
@@ -224,7 +224,7 @@ export default function Notifications() {
                     ? "bg-[#B3261E]/10 text-[#B3261E]"
                     : notification.type === "order"
                       ? "bg-app-ok/12 text-app-ok"
-                      : "bg-app-brown/10 text-app-brown"
+                      : "bg-app-primary/10 text-app-primary"
                 return (
                   <div
                     key={notification.id}
@@ -239,7 +239,7 @@ export default function Notifications() {
                     }}
                     className={`relative flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-colors ${
                       !notification.read
-                        ? "border-app-brown/25 bg-app-tint-strong/60"
+                        ? "border-app-primary/25 bg-app-tint-strong/60"
                         : "border-app-line bg-white"
                     }`}
                   >
@@ -255,7 +255,7 @@ export default function Notifications() {
                           }`}
                         >
                           {!notification.read ? (
-                            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-app-brown align-middle" aria-label="Unread" />
+                            <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-app-primary align-middle" aria-label="Unread" />
                           ) : null}
                           {notification.title}
                         </h3>
@@ -266,7 +266,7 @@ export default function Notifications() {
                             e.stopPropagation()
                             handleDeleteOne(notification.id, notification.source)
                           }}
-                          className="-mr-1 -mt-1 shrink-0 rounded-full p-1 text-app-muted hover:bg-app-sand hover:text-[#B3261E]"
+                          className="-mr-1 -mt-1 shrink-0 rounded-full p-1 text-app-muted hover:bg-app-mist hover:text-[#B3261E]"
                         >
                           <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -287,8 +287,8 @@ export default function Notifications() {
         {/* Empty State (if no notifications) */}
         {mergedNotifications.length === 0 && (
           <div className="flex flex-col items-center py-16 text-center">
-            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-brown/10">
-              <Bell className="h-9 w-9 text-app-brown" aria-hidden="true" />
+            <span className="flex h-20 w-20 items-center justify-center rounded-full bg-app-primary/10">
+              <Bell className="h-9 w-9 text-app-primary" aria-hidden="true" />
             </span>
             <h3 className="mt-4 text-[18px] font-semibold text-app-ink">No notifications</h3>
             <p className="mt-1 text-[13px] text-app-muted">You're all caught up!</p>

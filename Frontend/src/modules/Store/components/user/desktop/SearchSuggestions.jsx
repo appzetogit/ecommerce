@@ -87,7 +87,7 @@ export default function SearchSuggestions({ items, activeIndex, onPick, onHover,
     <ul
       id={listId}
       role="listbox"
-      className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-[440px] overflow-y-auto rounded-2xl border border-app-line bg-white py-1.5 font-app shadow-[0_12px_32px_rgba(25,20,17,0.16)]"
+      className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-[440px] overflow-y-auto rounded-2xl border border-app-line bg-white py-1.5 font-app shadow-[0_12px_32px_rgba(3,42,39,0.16)]"
     >
       {items.map((item, index) => {
         const active = index === activeIndex
@@ -113,13 +113,13 @@ export default function SearchSuggestions({ items, activeIndex, onPick, onHover,
                   className="h-10 w-8 shrink-0 rounded-md bg-app-alt object-cover"
                 />
               ) : (
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-app-sand text-app-brown">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-app-mist text-app-primary">
                   {item.type === "category" ? <Tag className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
                 </span>
               )}
               <span className={`min-w-0 flex-1 truncate ${item.type === "term" ? "font-semibold text-app-ink" : "text-app-ink"}`}>{item.label}</span>
               {item.type === "category" && (
-                <span className="shrink-0 rounded-full bg-app-sand px-2 py-0.5 text-[11.5px] font-medium text-app-brown">in Categories</span>
+                <span className="shrink-0 rounded-full bg-app-mist px-2 py-0.5 text-[11.5px] font-medium text-app-primary">in Categories</span>
               )}
               {item.type === "product" && item.categoryName && (
                 <span className="shrink-0 text-[12px] text-app-muted">in {item.categoryName}</span>

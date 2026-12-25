@@ -47,19 +47,19 @@ export function FrequentlyBought({ title, groups = [], seeAllTo }) {
                 )
               })}
             </span>
-            <span className="mt-2 block text-center text-[13.5px] font-semibold text-app-brown">{group.name}</span>
+            <span className="mt-2 block text-center text-[13.5px] font-semibold text-app-primary">{group.name}</span>
           </Link>
         ))}
       </Rail>
       {seeAllTo ? (
         <Link
           to={storePath(seeAllTo)}
-          className="mt-3 flex items-center justify-center gap-3 rounded-full bg-app-brown px-4 py-2 text-[14px] font-semibold text-white active:scale-[0.99]"
+          className="mt-3 flex items-center justify-center gap-3 rounded-full bg-app-primary px-4 py-2 text-[14px] font-semibold text-white active:scale-[0.99]"
         >
           {thumbs.length ? (
             <span className="flex -space-x-2">
               {thumbs.map((src) => (
-                <img key={src} src={src} alt="" className="h-8 w-8 rounded-full border-2 border-app-champagne bg-white object-cover" />
+                <img key={src} src={src} alt="" className="h-8 w-8 rounded-full border-2 border-app-pop bg-white object-cover" />
               ))}
             </span>
           ) : null}
@@ -88,7 +88,7 @@ export function FeaturedRail({ items = [] }) {
               key={item._id || item.title}
               to={item.link}
               className={`wh-lift relative block aspect-[105/125] snap-start overflow-hidden rounded-2xl border-[3px] ${
-                launch ? "border-app-champagne bg-gradient-to-b from-app-brown-deep to-app-brown-mid" : "border-app-brown/70 bg-app-sand"
+                launch ? "border-app-pop bg-gradient-to-b from-app-primary-deep to-app-primary-mid" : "border-app-primary/70 bg-app-mist"
               }`}
             >
               {art ? (
@@ -97,14 +97,14 @@ export function FeaturedRail({ items = [] }) {
               {/* The notched tab on the top edge. */}
               <span
                 className={`absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-b-lg px-2.5 py-0.5 text-[10px] font-bold ${
-                  launch ? "bg-app-champagne text-app-brown-ink" : "bg-app-brown text-white"
+                  launch ? "bg-app-pop text-app-primary-ink" : "bg-app-primary text-white"
                 }`}
               >
                 {item.badge || "Featured"}
               </span>
               <span
                 className={`absolute inset-x-1.5 top-6 z-10 text-center font-app-display text-[18px] font-bold leading-tight ${
-                  launch || art ? "text-white drop-shadow" : "text-app-brown"
+                  launch || art ? "text-white drop-shadow" : "text-app-primary"
                 }`}
               >
                 {item.title}
@@ -133,7 +133,7 @@ export function CampaignBanner({ campaign }) {
       <AppLink
         to={campaign.link}
         className="relative block aspect-[2/1] overflow-hidden rounded-2xl shadow-sm"
-        style={{ background: campaign.tint || "var(--app-brown)" }}
+        style={{ background: campaign.tint || "var(--app-primary)" }}
       >
         {art ? (
           <img src={art} alt="" loading="lazy" className="wh-kenburns absolute inset-0 h-full w-full object-cover" />
@@ -150,7 +150,7 @@ export function CampaignBanner({ campaign }) {
               ))}
             </span>
           ) : null}
-          <span className="wh-sheen relative mt-2 w-fit overflow-hidden rounded-full bg-app-champagne px-4 py-1.5 text-[13px] font-semibold text-app-brown-ink">
+          <span className="wh-sheen relative mt-2 w-fit overflow-hidden rounded-full bg-app-pop px-4 py-1.5 text-[13px] font-semibold text-app-primary-ink">
             {campaign.ctaText || "Shop Now"}
           </span>
         </span>
@@ -181,7 +181,7 @@ export function CategoryGroup({ group }) {
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                   />
                 ) : (
-                  <span aria-hidden="true" className="font-app-display text-[22px] font-bold text-app-brown">
+                  <span aria-hidden="true" className="font-app-display text-[22px] font-bold text-app-primary">
                     {child.name.slice(0, 1)}
                   </span>
                 )}

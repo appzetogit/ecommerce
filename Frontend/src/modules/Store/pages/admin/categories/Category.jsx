@@ -569,14 +569,14 @@ export default function Category() {
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(false)}
-                className={`rounded-full px-3 py-2 text-xs font-semibold ${!showPendingOnly ? "bg-slate-900 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-semibold ${!showPendingOnly ? "bg-app-primary text-white" : "text-slate-600"}`}
               >
                 All
               </button>
               <button
                 type="button"
                 onClick={() => setShowPendingOnly(true)}
-                className={`rounded-full px-3 py-2 text-xs font-semibold ${showPendingOnly ? "bg-amber-600 text-white" : "text-slate-600"}`}
+                className={`rounded-full px-3 py-2 text-xs font-semibold ${showPendingOnly ? "bg-amber-700 text-white" : "text-slate-600"}`}
               >
                 Pending
               </button>
@@ -624,7 +624,7 @@ export default function Category() {
             type="button"
             onClick={() => switchLevel(key)}
             className={`rounded-xl px-5 py-2.5 text-sm font-semibold ${
-              levelTab === key ? "bg-slate-900 text-white" : "border border-slate-200 bg-white text-slate-700"
+              levelTab === key ? "bg-app-primary text-white" : "border border-slate-200 bg-white text-slate-700"
             }`}
           >
             {label} <span className="ml-1 opacity-70">({count})</span>
@@ -776,7 +776,7 @@ export default function Category() {
                             {isSellerCategory && !category?.isGlobal && approvalStatus === "approved" && (
                               <button
                                 onClick={() => handleMakeGlobal(category)}
-                                className="rounded-lg bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
+                                className="rounded-lg bg-app-primary px-3 py-1.5 text-xs font-semibold text-white shadow-sm"
                               >
                                 Make Global
                               </button>

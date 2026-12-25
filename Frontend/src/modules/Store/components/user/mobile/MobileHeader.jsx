@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { ArrowLeft, Bell, ChevronDown, Heart, LayoutGrid, MapPin, Mic, Search, ShoppingBag, Zap } from "lucide-react"
+import { BRAND_ICON, brandLogoOnLight } from "@/config/brandMark"
 import { useCart } from "@store/context/CartContext"
 import { useDeliveryLocation } from "@store/context/DeliveryLocationContext"
 import { useStoreMode } from "@store/context/StoreModeContext"
 import { useLocationSelector } from "../UserLayout"
 import SearchSuggestions, { useSearchSuggestions, useSuggestionKeyboard } from "../desktop/SearchSuggestions"
-import { usePublicCategories } from "../desktop/useDesktopShell"
+import { useBusinessSettings, usePublicCategories } from "../desktop/useDesktopShell"
 import RotatingSearchHint from "./RotatingSearchHint"
 
 /**
@@ -33,24 +34,24 @@ const slugify = (name) =>
     .replace(/^-+|-+$/g, "")
 
 // Category photos: a gradient ring (as on the desktop home) around a white-edged circle.
-const ring = "shrink-0 rounded-full bg-[linear-gradient(135deg,#F6B26B_0%,#E8772E_45%,#7B4B2A_100%)] p-[2px]"
+const ring = "shrink-0 rounded-full bg-[linear-gradient(135deg,#FFF200_0%,#29AD81_45%,#00A6A6_100%)] p-[2px]"
 const circle = "flex h-[52px] w-[52px] items-center justify-center overflow-hidden rounded-full border-2 border-white"
 
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
-/** A 32x38 header icon (bell, heart, bag) with an optional count badge. */
+/** A 32x38 header icon (bell, heart, bag) with an optional count badge; the tap area is 36x44. */
 function HeaderIcon({ to, label, icon: Icon, badge = 0 }) {
   return (
     <Link
       to={to}
       aria-label={label}
-      className={`relative flex h-[38px] w-8 shrink-0 items-center justify-center rounded-full text-app-ink active:bg-black/5 ${focusRing}`}
+      className={`relative flex h-[38px] w-8 shrink-0 after:absolute after:-inset-x-0.5 after:-inset-y-[3px] items-center justify-center rounded-full text-app-ink active:bg-black/5 ${focusRing}`}
     >
       <Icon className="h-[21px] w-[21px]" strokeWidth={1.8} aria-hidden="true" />
       {badge > 0 ? (
         <span
           key={badge}
-          className="wh-pop absolute right-px top-1 flex h-[13px] min-w-[13px] items-center justify-center rounded-full bg-app-brown-badge px-[3px] text-[9px] font-bold leading-none text-white"
+          className="wh-pop absolute right-px top-1 flex h-[13px] min-w-[13px] items-center justify-center rounded-full bg-app-primary-badge px-[3px] text-[9px] font-bold leading-none text-white"
         >
           {badge > 99 ? "99+" : badge}
         </span>
@@ -69,6 +70,7 @@ export default function MobileHeader() {
   const { getCartCount } = useCart()
   const cartCount = getCartCount()
   const { categories } = usePublicCategories(zoneId)
+  const { brandName, settings } = useBusinessSettings()
   const inputRef = useRef(null)
 
   const [q, setQ] = useState("")
@@ -154,7 +156,7 @@ export default function MobileHeader() {
       type="button"
       onClick={listen}
       aria-label={listening ? "Listening" : "Search by voice"}
-      className={`shrink-0 rounded-full px-[3px] py-1 text-app-ink ${focusRing} ${listening ? "wh-blink" : ""}`}
+      className={`relative shrink-0 rounded-full px-[3px] py-1 after:absolute after:-inset-2 text-app-ink ${focusRing} ${listening ? "wh-blink" : ""}`}
     >
       <Mic className="h-[17px] w-[17px]" strokeWidth={1.8} aria-hidden="true" />
     </button>
@@ -162,10 +164,10 @@ export default function MobileHeader() {
 
   // The flat grey search box, as on the desktop header.
   const pill =
-    "flex h-[42px] w-full items-center gap-2 rounded-lg border border-transparent bg-[#F5F2EF] px-3 transition-colors"
+    "flex h-[42px] w-full items-center gap-2 rounded-lg border border-transparent bg-[#EAF6F5] px-3 transition-colors"
   const cartLabel = `Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}`
   const segment = (on) =>
-    `flex items-center gap-[3px] rounded-full px-2.5 py-[5px] transition-colors ${on ? "bg-app-brown text-white shadow-sm" : "text-app-muted"} ${focusRing}`
+    `relative flex items-center gap-[3px] rounded-full px-2.5 py-[5px] after:absolute after:inset-x-0 after:-inset-y-2.5 transition-colors ${on ? "bg-app-primary text-white shadow-sm" : "text-app-muted"} ${focusRing}`
 
   return (
     <>
@@ -177,25 +179,25 @@ export default function MobileHeader() {
               type="button"
               onClick={() => navigate(-1)}
               aria-label="Back"
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full active:bg-black/5 ${focusRing}`}
+              className={`flex h-10 w-9 shrink-0 items-center justify-center rounded-full active:bg-black/5 ${focusRing}`}
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
           <Link to={storePath("/")} aria-label="Home" className={`flex shrink-0 items-center rounded-md px-1 ${focusRing}`}>
             {logoFailed ? (
-              <span className="font-app-display text-[19px] font-bold text-app-brown">The Warehousess</span>
+              <span className="font-app-display text-[19px] font-bold text-app-primary">{brandName}</span>
             ) : (
               <img
-                src="/brand/logo-on-light.png"
-                alt="The Warehousess"
-                className="h-[38px] w-auto max-w-[96px] object-contain"
+                src={isHome ? brandLogoOnLight(settings || undefined) : settings?.logo?.url || BRAND_ICON}
+                alt={brandName}
+                className={`h-[42px] w-auto object-contain ${isHome ? "max-w-[116px] max-[350px]:max-w-[72px]" : "max-w-[42px]"}`}
                 onError={() => setLogoFailed(true)}
               />
             )}
           </Link>
           <div className="flex-1" />
-          <div role="group" aria-label="Choose store" className="flex shrink-0 items-center rounded-full bg-[#F5F2EF] p-[2px] text-[11px] font-bold">
+          <div role="group" aria-label="Choose store" className="flex shrink-0 items-center rounded-full bg-[#EAF6F5] p-[2px] text-[11px] font-bold">
             <button
               type="button"
               onClick={() => {
@@ -216,7 +218,7 @@ export default function MobileHeader() {
               aria-label={isQuick ? "Quick (current store)" : "Switch to Quick delivery"}
               className={segment(isQuick)}
             >
-              <Zap className="h-3 w-3 text-[#E8772E]" fill="currentColor" aria-hidden="true" />
+              <Zap className={`h-3 w-3 ${isQuick ? "text-app-pop" : "text-app-primary"}`} fill="currentColor" aria-hidden="true" />
               Quick
             </button>
           </div>
@@ -230,9 +232,9 @@ export default function MobileHeader() {
           type="button"
           onClick={openLocationSelector}
           aria-label={`Deliver to ${place || "your location"}. Change delivery location`}
-          className={`flex h-[34px] w-full items-center gap-1.5 bg-[#FBF5EF] px-3.5 text-left ${focusRing}`}
+          className={`flex h-10 w-full items-center gap-1.5 bg-[#EFF9F8] px-3.5 text-left ${focusRing}`}
         >
-          <MapPin className="h-4 w-4 shrink-0 text-app-brown" strokeWidth={2.2} aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0 text-app-primary" strokeWidth={2.2} aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-[12.5px]">
             <span className="text-app-muted">Deliver to </span>
             <span className="font-bold">{place || "Set delivery location"}</span>
@@ -266,7 +268,7 @@ export default function MobileHeader() {
                     aria-expanded={search.open && suggestions.length > 0}
                     aria-controls="wh-mobile-suggestions"
                     aria-autocomplete="list"
-                    className="h-[30px] w-full bg-transparent text-[13px] text-app-ink focus:outline-none"
+                    className="h-10 w-full bg-transparent text-[13px] text-app-ink focus:outline-none"
                   />
                   {q ? null : (
                     <RotatingSearchHint words={words} className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2" />
@@ -300,7 +302,7 @@ export default function MobileHeader() {
                 className={`group flex w-[66px] shrink-0 flex-col items-center rounded-lg ${focusRing}`}
               >
                 <span className={ring}>
-                  <span className={`${circle} bg-app-brown`}>
+                  <span className={`${circle} bg-app-primary`}>
                     <LayoutGrid className="h-5 w-5 text-white" fill="currentColor" aria-hidden="true" />
                   </span>
                 </span>
@@ -334,7 +336,7 @@ export default function MobileHeader() {
       {/* Compact search, pinned once the big header has scrolled away (_StickySearch) */}
       <div
         aria-hidden={!compact}
-        className={`fixed inset-x-0 top-0 z-50 flex items-center gap-1 border-b border-app-line bg-white pb-2 pl-3 pr-2 pt-[calc(8px+env(safe-area-inset-top))] font-app text-app-ink shadow-[0_4px_14px_rgba(25,20,17,0.06)] transition-[transform,opacity,visibility] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
+        className={`fixed inset-x-0 top-0 z-50 flex items-center gap-1 border-b border-app-line bg-white pb-2 pl-3 pr-2 pt-[calc(8px+env(safe-area-inset-top))] font-app text-app-ink shadow-[0_4px_14px_rgba(3,42,39,0.06)] transition-[transform,opacity,visibility] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
           compact ? "visible translate-y-0 opacity-100" : "invisible pointer-events-none -translate-y-full opacity-0"
         }`}
       >

@@ -28,7 +28,7 @@ export default function SizeSheet({ title, optionName = "size", price, options =
   return createPortal(
     <div className="fixed inset-0 z-[120] flex items-end justify-center font-app" role="dialog" aria-modal="true" aria-label={`Choose a ${optionName}`}>
       <button type="button" aria-label="Close" onClick={onClose} className="absolute inset-0 bg-black/40" />
-      <div className="relative w-full max-w-md rounded-t-[24px] bg-[#FFFCFA] pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
+      <div className="relative w-full max-w-md rounded-t-[24px] bg-white pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
         <span aria-hidden="true" className="mx-auto mt-2.5 block h-1 w-10 rounded-full bg-app-line" />
         <div className="flex items-center justify-between gap-3 py-1 pl-4 pr-1.5">
           <p className="text-[13.5px] font-semibold uppercase tracking-[0.4px] text-app-ink">Select Preferences</p>
@@ -60,10 +60,10 @@ export default function SizeSheet({ title, optionName = "size", price, options =
                   onClick={() => onPick(o)}
                   className={`min-w-[48px] rounded-lg px-4 py-2 text-[12px] transition-colors ${
                     !o.ok
-                      ? "cursor-not-allowed border border-app-line bg-white font-semibold text-[#BDB5AE] line-through"
+                      ? "cursor-not-allowed border border-app-line bg-white font-semibold text-[#A3BFBD] line-through"
                       : isOn
-                        ? "border-[1.5px] border-app-brown bg-app-tint font-extrabold text-app-brown"
-                        : "border border-app-line bg-white font-semibold text-app-ink active:border-[1.5px] active:border-app-brown active:bg-app-tint active:font-extrabold active:text-app-brown"
+                        ? "border-[1.5px] border-app-primary bg-app-tint font-extrabold text-app-primary"
+                        : "border border-app-line bg-white font-semibold text-app-ink active:border-[1.5px] active:border-app-primary active:bg-app-tint active:font-extrabold active:text-app-primary"
                   }`}
                 >
                   {o.label}

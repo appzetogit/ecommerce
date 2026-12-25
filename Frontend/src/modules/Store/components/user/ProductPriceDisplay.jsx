@@ -26,7 +26,7 @@ export function DualMoney({
   className = "",
   strikeClassName = "text-sm text-gray-400 line-through tabular-nums",
   saleClassName = "inline-flex items-center rounded-full border border-wh-brand bg-wh-brand/10 px-2 py-0.5 text-sm font-bold text-wh-brand-ink tabular-nums",
-  offClassName = "inline-flex items-center rounded-full bg-wh-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-wh-text tabular-nums",
+  offClassName = "inline-flex items-center rounded-full bg-wh-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white tabular-nums",
   plainClassName = "font-semibold text-gray-900 dark:text-white tabular-nums",
 }) {
   const price = Number(amount) || 0
@@ -75,7 +75,7 @@ export default function ProductPriceDisplay({
   className = "",
   strikeClassName = "text-sm text-gray-400 line-through tabular-nums",
   saleClassName = "inline-flex items-center rounded-full border border-wh-brand bg-wh-brand/10 px-2 py-0.5 text-sm font-bold text-wh-brand-ink tabular-nums",
-  offClassName = "inline-flex items-center rounded-full bg-wh-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-wh-text tabular-nums",
+  offClassName = "inline-flex items-center rounded-full bg-wh-brand px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white tabular-nums",
   plainClassName = "font-semibold text-gray-900 dark:text-white tabular-nums",
 }) {
   const price = Math.round(

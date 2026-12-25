@@ -93,13 +93,13 @@ export default function Coins() {
   const locked = Math.max(0, coins - usable)
 
   return (
-    <AnimatedPage className="min-h-screen bg-app-cream font-app text-app-ink dark:bg-[#0a0a0a]">
+    <AnimatedPage className="min-h-screen bg-app-page font-app text-app-ink dark:bg-[#0a0a0a]">
       <AccountAppBar title="Coins" onBack={goBack} />
 
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-5 lg:px-8 lg:py-8">
         {loading ? (
           <div className="flex justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-app-brown" aria-label="Loading coins" />
+            <Loader2 className="h-8 w-8 animate-spin text-app-primary" aria-label="Loading coins" />
           </div>
         ) : (
           <>
@@ -109,15 +109,15 @@ export default function Coins() {
               </div>
             )}
 
-            <section className="rounded-[20px] bg-gradient-to-br from-[#6E4129] via-app-brown to-app-brown-deep p-5 text-white shadow-[0_10px_24px_rgba(88,50,29,0.25)] lg:p-6">
+            <section className="rounded-[20px] bg-gradient-to-br from-[#00605F] via-app-primary to-app-primary-deep p-5 text-white shadow-[0_10px_24px_rgba(0,115,115,0.25)] lg:p-6">
               <div className="flex items-center gap-2 text-[13px] font-medium text-white/80">
-                <CoinsIcon className="h-4 w-4 text-app-champagne" aria-hidden="true" /> Your coins
+                <CoinsIcon className="h-4 w-4 text-app-pop" aria-hidden="true" /> Your coins
               </div>
               <p className="mt-1 text-[40px] font-extrabold leading-tight tabular-nums">{coins}</p>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-xl bg-white/12 p-3">
                   <p className="text-[12px] text-white/75">Usable</p>
-                  <p className="text-[20px] font-bold tabular-nums text-app-champagne">{usable}</p>
+                  <p className="text-[20px] font-bold tabular-nums text-app-pop">{usable}</p>
                   {Number(balance?.usableValue) > 0 && (
                     <p className="text-[11px] text-white/75">Worth {"₹"}{Number(balance.usableValue).toFixed(0)}</p>
                   )}
@@ -133,13 +133,13 @@ export default function Coins() {
                 Only 80% of the coins from each credit can be spent; the rest stay locked. Coins can pay for part of an order.
               </p>
               {balance && balance.isEnabled === false && (
-                <p className="mt-2 text-[12px] font-semibold text-app-champagne">Coins can't be used on orders right now.</p>
+                <p className="mt-2 text-[12px] font-semibold text-app-pop">Coins can't be used on orders right now.</p>
               )}
             </section>
 
             <section>
               <h2 className="mb-2 flex items-center gap-2 px-1 text-[16px] font-bold text-app-ink dark:text-white">
-                <Clock className="h-4 w-4 text-app-brown" aria-hidden="true" /> Expiring in the next 30 days
+                <Clock className="h-4 w-4 text-app-primary" aria-hidden="true" /> Expiring in the next 30 days
               </h2>
               {expiring.lots?.length ? (
                 <ul className="divide-y divide-app-line overflow-hidden rounded-[18px] border border-app-line bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-[#1a1a1a]">
@@ -169,7 +169,7 @@ export default function Coins() {
               <h2 className="mb-2 px-1 text-[16px] font-bold text-app-ink dark:text-white">History</h2>
               {loadingPage ? (
                 <div className="flex justify-center py-6">
-                  <Loader2 className="h-6 w-6 animate-spin text-app-brown" aria-label="Loading history" />
+                  <Loader2 className="h-6 w-6 animate-spin text-app-primary" aria-label="Loading history" />
                 </div>
               ) : entries.length ? (
                 <ul className="divide-y divide-app-line overflow-hidden rounded-[18px] border border-app-line bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-[#1a1a1a]">
@@ -203,7 +203,7 @@ export default function Coins() {
                     type="button"
                     disabled={page <= 1 || loadingPage}
                     onClick={() => loadPage(page - 1)}
-                    className="rounded-xl border border-app-brown bg-white px-3.5 py-1.5 font-semibold text-app-brown hover:bg-app-tint disabled:opacity-40"
+                    className="rounded-xl border border-app-primary bg-white px-3.5 py-1.5 font-semibold text-app-primary hover:bg-app-tint disabled:opacity-40"
                   >
                     Previous
                   </button>
@@ -214,7 +214,7 @@ export default function Coins() {
                     type="button"
                     disabled={page >= totalPages || loadingPage}
                     onClick={() => loadPage(page + 1)}
-                    className="rounded-xl border border-app-brown bg-white px-3.5 py-1.5 font-semibold text-app-brown hover:bg-app-tint disabled:opacity-40"
+                    className="rounded-xl border border-app-primary bg-white px-3.5 py-1.5 font-semibold text-app-primary hover:bg-app-tint disabled:opacity-40"
                   >
                     Next
                   </button>

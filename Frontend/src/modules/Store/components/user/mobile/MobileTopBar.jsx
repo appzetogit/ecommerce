@@ -23,12 +23,12 @@ export default function MobileTopBar({ title, subtitle, actions = ["search", "wi
     return navigate(storePath("/"))
   }
 
-  // Cream and ink, as in the customer app (warehouse_user).
+  // Pale teal and ink, as in the customer app (warehouse_user).
   const icon =
-    "flex h-9 w-9 items-center justify-center rounded-full text-app-ink active:bg-app-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+    "flex h-10 w-10 items-center justify-center rounded-full text-app-ink active:bg-app-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
   return (
-    <div className="sticky top-0 z-40 border-b border-app-line bg-app-cream/95 font-app text-app-ink backdrop-blur lg:hidden">
+    <div className="sticky top-0 z-40 border-b border-app-line bg-app-page/95 font-app text-app-ink backdrop-blur lg:hidden">
       <div className="flex h-14 items-center gap-1 px-2">
         <button type="button" onClick={back} aria-label="Back" className={icon}>
           <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function MobileTopBar({ title, subtitle, actions = ["search", "wi
           <Link to={storePath("/cart")} aria-label={`Cart, ${count} items`} className={`relative ${icon}`}>
             <ShoppingBag className="h-5 w-5" aria-hidden="true" />
             {count > 0 ? (
-              <span key={count} className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-brown-badge px-1 text-[10px] font-bold text-white">
+              <span key={count} className="wh-pop absolute right-0.5 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-app-primary-badge px-1 text-[10px] font-bold text-white">
                 {count > 9 ? "9+" : count}
               </span>
             ) : null}

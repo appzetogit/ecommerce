@@ -57,7 +57,7 @@ export default function SellerAiAccessCard({ sellerId }) {
   return (
     <div className="rounded-2xl border border-slate-200 p-4 space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-600" /> AI</h3>
+        <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2"><Sparkles className="w-4 h-4 text-blue-600" /> AI</h3>
         <Link to="/admin/ai/store-usage" className="text-xs font-semibold text-indigo-600 hover:underline">Usage by store</Link>
       </div>
 

@@ -212,7 +212,7 @@ function ShopOrderPhone({ order, id, range, shipment, store, canCancel, delivere
           chipIcon={cash ? Banknote : Wallet}
           footer={
             <span className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 shrink-0 text-app-brown" aria-hidden="true" />
+              <CalendarDays className="h-4 w-4 shrink-0 text-app-primary" aria-hidden="true" />
               <span className="min-w-0">
                 Placed on {dateOnly(order.createdAt)}
                 {store ? ` · Sold by ${store}` : ""}
@@ -226,9 +226,9 @@ function ShopOrderPhone({ order, id, range, shipment, store, canCancel, delivere
             <p className="rounded-xl bg-[#FFF0F2] px-3.5 py-2.5 text-[12.5px] text-[#9F1239]">Reason: {summary.reason}</p>
           ) : null}
           {range ? (
-            <div className="rounded-xl bg-[#F7F2EC] px-3.5 py-2.5">
+            <div className="rounded-xl bg-[#EFF9F8] px-3.5 py-2.5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-app-muted">Expected delivery</p>
-              <p className="mt-0.5 text-[14px] font-bold text-app-brown">{arrivalText(range)}</p>
+              <p className="mt-0.5 text-[14px] font-bold text-app-primary">{arrivalText(range)}</p>
               {!shipment?.etd ? <p className="mt-0.5 text-[11.5px] text-app-muted">We'll update this once the courier picks it up.</p> : null}
             </div>
           ) : null}
@@ -237,7 +237,7 @@ function ShopOrderPhone({ order, id, range, shipment, store, canCancel, delivere
         {shipment?.awb ? (
           <DetailCard className="space-y-3 p-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-brown">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-primary">
                 <Truck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1">
@@ -290,7 +290,7 @@ function ShopOrderPhone({ order, id, range, shipment, store, canCancel, delivere
           total={rupees(order?.pricing?.total)}
           footer={
             <p className="flex items-center gap-2 border-t border-app-line px-4 py-3 text-[12.5px] text-app-muted">
-              <CreditCard className="h-4 w-4 text-app-brown" aria-hidden="true" />
+              <CreditCard className="h-4 w-4 text-app-primary" aria-hidden="true" />
               {paymentMethodLabel(order)}
             </p>
           }
@@ -379,7 +379,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
 
   if (loading) {
     return (
-      <div className={`flex min-h-[60vh] items-center justify-center ${ORDER_PAGE_BG} text-app-brown`}>
+      <div className={`flex min-h-[60vh] items-center justify-center ${ORDER_PAGE_BG} text-app-primary`}>
         <Loader2 className="h-6 w-6 animate-spin" aria-label="Loading your order" />
       </div>
     )
@@ -391,10 +391,10 @@ export default function ShopOrderDetails({ initialOrder = null }) {
         <AlertCircle className="h-8 w-8 text-[#E11D48]" aria-hidden="true" />
         <p className="text-[15px] font-semibold text-app-ink">{error || "Order not found"}</p>
         <div className="flex gap-2">
-          <button type="button" onClick={() => load()} className="flex items-center gap-1.5 rounded-xl border border-app-line bg-white px-4 py-2 text-[13px] font-semibold text-app-brown hover:bg-app-tint">
+          <button type="button" onClick={() => load()} className="flex items-center gap-1.5 rounded-xl border border-app-line bg-white px-4 py-2 text-[13px] font-semibold text-app-primary hover:bg-app-tint">
             <RefreshCw className="h-4 w-4" aria-hidden="true" /> Try again
           </button>
-          <Link to="/orders" className="rounded-xl bg-app-brown px-4 py-2 text-[13px] font-semibold text-white hover:bg-app-brown-deep">
+          <Link to="/orders" className="rounded-xl bg-app-primary px-4 py-2 text-[13px] font-semibold text-white hover:bg-app-primary-deep">
             My orders
           </Link>
         </div>
@@ -470,7 +470,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
   }))
   const steps = shopTimeline(order).map((step) => ({ ...step, bad: step.key === "cancelled" }))
   const sideButton =
-    "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-brown"
+    "flex h-11 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-app-primary"
 
   return (
     <div className={`min-h-screen ${ORDER_PAGE_BG} pb-12 font-app`}>
@@ -485,7 +485,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="font-app-display text-[34px] font-bold leading-tight text-app-brown-deep">Order Details</h1>
+            <h1 className="font-app-display text-[34px] font-bold leading-tight text-app-primary-deep">Order Details</h1>
             <p className="text-[13px] text-app-muted">
               Order {order.order_id || ""} · Placed on {dateOnly(order.createdAt)}
               {store ? ` · Sold by ${store}` : ""}
@@ -506,7 +506,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
               chipIcon={cash ? Banknote : Wallet}
               footer={
                 <span className="flex items-center gap-2">
-                  <CalendarDays className="h-4 w-4 shrink-0 text-app-brown" aria-hidden="true" />
+                  <CalendarDays className="h-4 w-4 shrink-0 text-app-primary" aria-hidden="true" />
                   <span className="min-w-0">
                     Placed on {dateOnly(order.createdAt)}
                     {store ? ` · Sold by ${store}` : ""}
@@ -524,7 +524,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
             {shipment?.awb ? (
               <DetailCard className="flex flex-wrap items-center justify-between gap-3 p-4">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-brown">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-tint-strong text-app-primary">
                     <Truck className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -542,7 +542,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
                     href={shipment.trackingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 rounded-xl bg-app-brown px-4 py-2.5 text-[13px] font-bold text-white hover:bg-app-brown-deep"
+                    className="flex items-center gap-1.5 rounded-xl bg-app-primary px-4 py-2.5 text-[13px] font-bold text-white hover:bg-app-primary-deep"
                   >
                     Track on courier site <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
@@ -582,7 +582,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
             {range ? (
               <DetailCard className="p-4">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.05em] text-app-muted">Expected delivery</p>
-                <p className="mt-0.5 text-[16px] font-bold text-app-brown">{arrivalText(range)}</p>
+                <p className="mt-0.5 text-[16px] font-bold text-app-primary">{arrivalText(range)}</p>
                 {!shipment?.etd ? <p className="mt-0.5 text-[12px] text-app-muted">We'll update this once the courier picks it up.</p> : null}
               </DetailCard>
             ) : null}
@@ -593,7 +593,7 @@ export default function ShopOrderDetails({ initialOrder = null }) {
               total={rupees(order?.pricing?.total)}
               footer={
                 <p className="flex items-center gap-2 border-t border-app-line px-4 py-3 text-[12.5px] text-app-muted">
-                  <CreditCard className="h-4 w-4 text-app-brown" aria-hidden="true" />
+                  <CreditCard className="h-4 w-4 text-app-primary" aria-hidden="true" />
                   {paymentMethodLabel(order)}
                 </p>
               }
@@ -612,11 +612,11 @@ export default function ShopOrderDetails({ initialOrder = null }) {
 
             <div className="space-y-2">
               {delivered ? (
-                <Link to={reorderPath(order)} className={`${sideButton} bg-app-brown font-bold text-white hover:bg-app-brown-deep`}>
+                <Link to={reorderPath(order)} className={`${sideButton} bg-app-primary font-bold text-white hover:bg-app-primary-deep`}>
                   <RotateCcw className="h-4 w-4" aria-hidden="true" /> Buy again
                 </Link>
               ) : null}
-              <Link to={`/orders/${id}/invoice`} className={`${sideButton} border border-app-line bg-white text-app-brown hover:bg-app-tint`}>
+              <Link to={`/orders/${id}/invoice`} className={`${sideButton} border border-app-line bg-white text-app-primary hover:bg-app-tint`}>
                 <FileText className="h-4 w-4" aria-hidden="true" /> View Invoice
               </Link>
               <Link to={`/help/orders/${id}`} className={`${sideButton} border-[1.2px] border-[#FDA4AF] bg-[#FFF0F2] font-bold text-[#E11D48] hover:bg-[#FFE4E8]`}>

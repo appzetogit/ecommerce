@@ -11,7 +11,7 @@ const NAME_REGEX = /^[A-Za-z ]+$/
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 /**
- * Customer sign-in: a welcome with Login / Create Account, then the mobile
+ * Customer sign-in: a welcome with Login / Create account, then the mobile
  * number or the email (and the name, for a new account). Both go on to the
  * OTP page; signing in with a number or email that has no account yet
  * creates one there.
@@ -142,40 +142,39 @@ export default function SignIn() {
 
   const contactWord = isEmail ? "email" : "phone number"
   const heading =
-    step === "signup" ? "Create your account" : step === "login" ? `Enter your ${contactWord}` : "Fashion Near You"
+    step === "signup" ? "Create your account" : step === "login" ? `Enter your ${contactWord}` : "Come on in"
   const explanation =
     step === "signup"
       ? `Tell us your name and ${contactWord}. We will send a 4-digit code to verify it.`
       : step === "login"
         ? `We will send a 4-digit verification code to verify your ${contactWord}.`
-        : "Shop local stores, delivered fast. Courier in days or quick in minutes."
+        : "One account for Shop and Quick."
 
   const tabBtn = (active) =>
     `flex h-full flex-1 items-center justify-center rounded-[18px] text-[14px] font-bold transition ${
-      active ? "bg-app-brown text-white shadow-[0_3px_10px_rgba(88,50,29,0.25)]" : "text-app-brown"
+      active ? "bg-app-primary text-white shadow-[0_3px_10px_rgba(0,115,115,0.25)]" : "text-app-primary"
     }`
 
   return (
     <AppAuthShell
       title={heading}
       subtitle={explanation}
-      tagline="Shop Local Stores • Delivered Fast"
       onBack={step === "welcome" ? undefined : () => goTo("welcome")}
       footer={
         <>
           <p className="text-[13.5px]">
             Are you a seller?{" "}
-            <Link to="/seller/login" className="font-bold text-app-brown underline-offset-2 hover:underline">
-              Open Seller App
+            <Link to="/seller/login" className="font-bold text-app-primary underline-offset-2 hover:underline">
+              Go to seller sign in
             </Link>
           </p>
-          <p className="mt-3 text-[11.5px] leading-[1.3]">
+          <p className="mt-3 text-[13px] leading-[1.4]">
             By continuing, you agree to our{" "}
-            <Link to="/profile/terms" className="font-semibold text-app-brown underline-offset-2 hover:underline">
+            <Link to="/profile/terms" className="font-semibold text-app-primary underline-offset-2 hover:underline">
               Terms
             </Link>{" "}
             and{" "}
-            <Link to="/profile/privacy" className="font-semibold text-app-brown underline-offset-2 hover:underline">
+            <Link to="/profile/privacy" className="font-semibold text-app-primary underline-offset-2 hover:underline">
               Privacy Policy
             </Link>
             .
@@ -193,10 +192,10 @@ export default function SignIn() {
             className="space-y-3.5 pt-2"
           >
             <button type="button" className={primaryBtn} onClick={() => goTo("login")}>
-              Login
+              Log in
             </button>
             <button type="button" className={secondaryBtn} onClick={() => goTo("signup")}>
-              Create Account
+              Create account
             </button>
           </motion.div>
         ) : (
@@ -232,7 +231,7 @@ export default function SignIn() {
                     setError("")
                   }}
                   placeholder="Your Name"
-                  className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-brown placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
+                  className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-primary placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
                 />
               </label>
             ) : null}
@@ -240,7 +239,7 @@ export default function SignIn() {
             {isEmail ? (
               <label className={phoneBox}>
                 <span className="sr-only">Email address</span>
-                <Mail className="ml-4 h-5 w-5 shrink-0 text-app-brown" aria-hidden="true" />
+                <Mail className="ml-4 h-5 w-5 shrink-0 text-app-primary" aria-hidden="true" />
                 <input
                   type="email"
                   inputMode="email"
@@ -255,15 +254,15 @@ export default function SignIn() {
                     setError("")
                   }}
                   placeholder="Enter email address"
-                  className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-brown placeholder:text-[14.5px] placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
+                  className="h-full w-full bg-transparent px-3 text-[15.5px] font-semibold text-app-ink caret-app-primary placeholder:text-[14.5px] placeholder:font-normal placeholder:text-[#9E9E9E] focus:outline-none"
                 />
               </label>
             ) : (
               <label className={phoneBox}>
                 <span className="sr-only">Mobile number</span>
                 <span className="flex h-full shrink-0 items-center gap-1.5 pl-4 pr-3 text-[16px] font-semibold text-app-ink">
-                  <span aria-hidden="true" className="text-[20px] leading-none">
-                    🇮🇳
+                  <span aria-hidden="true" className="text-[13px] font-bold leading-none text-app-muted">
+                    IN
                   </span>
                   +91
                 </span>
@@ -280,7 +279,7 @@ export default function SignIn() {
                     setError("")
                   }}
                   placeholder="Enter phone number"
-                  className="h-full w-full bg-transparent px-3.5 text-[15.5px] font-semibold tracking-wider text-app-ink caret-app-brown placeholder:text-[14.5px] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#9E9E9E] focus:outline-none"
+                  className="h-full w-full bg-transparent px-3.5 text-[15.5px] font-semibold tracking-wider text-app-ink caret-app-primary placeholder:text-[14.5px] placeholder:font-normal placeholder:tracking-normal placeholder:text-[#9E9E9E] focus:outline-none"
                 />
               </label>
             )}
@@ -301,8 +300,8 @@ export default function SignIn() {
 
             <p className="pt-1 text-center text-[13.5px] text-[#757575]">
               {step === "signup" ? "Already have an account? " : "New here? "}
-              <button type="button" onClick={() => goTo(step === "signup" ? "login" : "signup")} className="font-bold text-app-brown underline-offset-2 hover:underline">
-                {step === "signup" ? "Login" : "Create Account"}
+              <button type="button" onClick={() => goTo(step === "signup" ? "login" : "signup")} className="font-bold text-app-primary underline-offset-2 hover:underline">
+                {step === "signup" ? "Login" : "Create account"}
               </button>
             </p>
           </motion.form>

@@ -118,7 +118,7 @@ export default function ReferEarn() {
   };
 
   return (
-    <AnimatedPage className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-cream lg:font-app">
+    <AnimatedPage className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] lg:bg-app-page lg:font-app">
       <div className="max-w-md mx-auto px-4 py-4 pb-24 lg:max-w-2xl lg:px-8 lg:py-8">
         <div className="flex items-center gap-3 mb-5">
           <Link to="/user/profile">
@@ -150,7 +150,7 @@ export default function ReferEarn() {
               type="button"
               onClick={handleShare}
               disabled={!referralLink}
-              className="w-full mt-3 h-11 rounded-xl bg-wh-brand text-wh-text hover:bg-wh-brand-600"
+              className="w-full mt-3 h-11 rounded-xl bg-wh-brand text-white hover:bg-wh-brand-600"
             >
               <Share2 className="h-4 w-4 mr-2" />
               Share Invite
