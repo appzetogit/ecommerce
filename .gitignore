@@ -1,0 +1,16 @@
+/assets
+branch_structure.json
+temp_auto_push.bat
+temp_interactive_push.bat
+.claude/
+.localdb/
+
+# Local QA scratch (in-memory Mongo + throwaway env)
+Backend/.qa.env
+Backend/.qa-mem-mongo.mjs
+
+# Private server access & project notes (never commit)
+SERVER_NOTES.md
+
+# Generated seller earnings reports (private business data)
+Backend/reports/
