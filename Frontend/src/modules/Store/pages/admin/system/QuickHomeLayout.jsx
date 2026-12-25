@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import { ArrowDown, ArrowUp, ExternalLink, ImagePlus, Loader2, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
-import { adminAPI, uploadAPI } from "@/services/api"
+import { adminAPI, sellerAPI, uploadAPI } from "@/services/api"
 
 /**
  * Editor for the Quick phone home (QUICK_MOBILE_SPEC.md §3): the themed tabs
@@ -372,7 +372,8 @@ export default function QuickHomeLayout() {
       const list = res?.data?.data?.categories || res?.data?.categories || []
       setCategories(Array.isArray(list) ? list : [])
     }).catch(() => setCategories([]))
-    adminAPI.getPublicProducts({ pageSize: 200 }).then((res) => {
+    // Quick products only: these cards show on the Quick home. 1000 is the API's cap.
+    sellerAPI.getPublicProducts({ fulfilmentMode: "quick", limit: 1000 }).then((res) => {
       const d = res?.data?.data
       const list = d?.products || d?.items || (Array.isArray(d) ? d : [])
       setProducts(Array.isArray(list) ? list : [])
