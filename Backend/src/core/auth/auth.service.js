@@ -1070,9 +1070,8 @@ export const requestAdminForgotPasswordOtp = async (email) => {
     throw new AuthError("This email is not registered as an admin account.");
   }
 
-  const otp = config.useDefaultOtp
-    ? "123456"
-    : String(crypto.randomInt(100000, 999999));
+  // Always random: USE_DEFAULT_OTP must never let someone reset an admin password.
+  const otp = String(crypto.randomInt(100000, 999999));
   const ttlMs = (config.otpExpiryMinutes || 10) * 60 * 1000;
   const expiresAt = new Date(Date.now() + ttlMs);
 
@@ -1082,12 +1081,8 @@ export const requestAdminForgotPasswordOtp = async (email) => {
     { upsert: true, new: true },
   );
 
-  if (config.useDefaultOtp) {
-    logger.info(`Admin reset OTP for ${normalizedEmail}: ${otp}`);
-  }
-
   const sent = await sendAdminResetOtpEmail(normalizedEmail, otp);
-  if (!sent && !config.useDefaultOtp) {
+  if (!sent) {
     logger.warn(
       `Admin OTP not sent by email to ${normalizedEmail}; check SMTP config.`,
     );
