@@ -23,7 +23,7 @@ const coinLotSchema = new mongoose.Schema(
         expiryNotifiedAt: { type: Date, default: null },
         source: {
             type: String,
-            enum: ['refund', 'admin', 'campaign', 'spin', 'referral', 'reversal'],
+            enum: ['refund', 'admin', 'campaign', 'spin', 'referral', 'reversal', 'creator'],
             required: true,
         },
         /** What the credit is for (a refund, an order, a spin), so a retry credits once. */

@@ -3,8 +3,12 @@ import { Worker, Queue } from 'bullmq';
 import { config } from '../../config/env.js';
 import { logger } from '../../utils/logger.js';
 import { getBullMQConnection } from '../connection.js';
+import { connectDB } from '../../config/db.js';
 import { MAINTENANCE_QUEUE } from '../queue.constants.js';
 import { processMaintenanceJob } from '../processors/maintenance.processor.js';
+
+// Jobs read and write orders, so the worker needs its own database connection.
+await connectDB();
 
 const startMaintenanceWorker = async () => {
     if (!config.bullmqEnabled) {
@@ -110,6 +114,16 @@ const startMaintenanceWorker = async () => {
         {
             repeat: { pattern: '* * * * *' },
             jobId: 'push_campaign_tick_job'
+        }
+    );
+
+    // Creator sales and commission (every 5 minutes).
+    await maintenanceQueue.add(
+        'CREATOR_SWEEP',
+        { type: 'CREATOR_SWEEP' },
+        {
+            repeat: { pattern: '*/5 * * * *' },
+            jobId: 'creator_sweep_job'
         }
     );
 

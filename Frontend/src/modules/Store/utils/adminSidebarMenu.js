@@ -141,6 +141,7 @@ const adminSidebarMenuTemplate = [
     label: "COINS & REWARDS",
     items: [
       { type: "link", label: "Platform Coins", path: "/coins", icon: "Award" },
+      { type: "link", label: "GlamStream & Glam Clan", path: "/creators", icon: "Star" },
       { type: "link", label: "Spin Wheel", path: "/spin-campaigns", icon: "Disc3" },
       { type: "link", label: "Push Campaigns", path: "/push-campaigns", icon: "BellRing" },
       { type: "link", label: "First-order Claims", path: "/first-order-claims", icon: "Gift", panels: BOTH },

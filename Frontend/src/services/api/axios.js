@@ -65,6 +65,9 @@ const ADMIN_PERMISSION_PATH_MAP = [
   { prefix: "/admin/returns", section: "order_management" },
   { prefix: "/admin/checkouts", section: "order_management" },
   { prefix: "/admin/cod-remittances", section: "report_management" },
+  // Before /admin/creators: payouts are money, the rest is content.
+  { prefix: "/admin/creators/payouts", section: "transaction_management" },
+  { prefix: "/admin/creators", section: "promotions_management" },
   { prefix: "/admin/spin", section: "promotions_management" },
   { prefix: "/admin/coins", section: "transaction_management" },
   { prefix: "/admin/attributes", section: "product_management" },

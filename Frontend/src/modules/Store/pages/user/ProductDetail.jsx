@@ -1,5 +1,6 @@
 import { useStoreMode } from "@store/context/StoreModeContext"
 import { useState, useEffect, useMemo } from "react"
+import { recordCreatorTap } from "@store/utils/creatorLinks"
 import { useParams, Link, useNavigate } from "react-router-dom"
 import useAppBackNavigation from "@store/hooks/useAppBackNavigation"
 import { motion, AnimatePresence } from "framer-motion"
@@ -89,6 +90,11 @@ export default function ProductDetail() {
   const [seller, setSeller] = useState(null)
   const [activeImageIndex, setActiveImageIndex] = useState(0)
   const [quantity, setQuantity] = useState(1)
+
+  // Opened from a creator's shared link.
+  useEffect(() => {
+    recordCreatorTap(id, new URLSearchParams(window.location.search).get("ref"))
+  }, [id])
 
   // Selected attribute dictionary: { [optionName]: selectedValue }
   const [selectedAttrs, setSelectedAttrs] = useState({})

@@ -1,6 +1,7 @@
 import express from 'express';
 import { uploadImage } from '../controllers/upload.controller.js';
-import { imageUpload, uploadRateLimiter } from '../middleware/upload.middleware.js';
+import { imageUpload, videoUpload, uploadRateLimiter } from '../middleware/upload.middleware.js';
+import { authMiddleware } from '../../../core/auth/auth.middleware.js';
 
 const router = express.Router();
 
@@ -12,5 +13,8 @@ router.post(
     imageUpload.single('file'),
     uploadImage
 );
+
+// POST /v1/uploads/video?folder=creators/videos  (signed in; up to 50 MB)
+router.post('/video', uploadRateLimiter, authMiddleware, videoUpload.single('file'), uploadImage);
 
 export default router;

@@ -24,7 +24,9 @@ const ALLOWED_MIME_TYPES = new Set([
  */
 const VIDEO_MIME_TYPES = new Map([
     ['video/mp4', '.mp4'],
-    ['video/webm', '.webm']
+    ['video/webm', '.webm'],
+    // ponytail: MOV is what iPhones record; native app players handle it, a desktop browser may not.
+    ['video/quicktime', '.mov']
 ]);
 
 /**
@@ -222,7 +224,7 @@ export const saveImageFile = async (file, folder) => {
     // keeps this reasonable.
     if (VIDEO_MIME_TYPES.has(mimeType)) {
         if (!looksLikeDeclaredVideo(file.buffer, mimeType)) {
-            throw new ValidationError('That file is not a valid MP4 or WebM video');
+            throw new ValidationError('That file is not a valid MP4, WebM or MOV video');
         }
 
         const safeVideoFolder = sanitizeUploadFolder(folder);

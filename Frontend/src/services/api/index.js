@@ -3268,3 +3268,27 @@ export const adminAIAPI = {
 
 export const heroBannerAPI = createStubAPI();
 export const publicAPI = createStubAPI();
+
+/** Admin: shopper posts, creators, their payouts and the programme's settings. */
+export const creatorsAdminAPI = {
+  getPosts: (params) => apiClient.get("/admin/creators/posts", { params, contextModule: "admin" }),
+  reviewPost: (id, body) => apiClient.patch(`/admin/creators/posts/${id}`, body, { contextModule: "admin" }),
+  getCreators: (params) => apiClient.get("/admin/creators", { params, contextModule: "admin" }),
+  /** body: { status } and/or { isCelebrity } */
+  updateCreator: (id, body) => apiClient.patch(`/admin/creators/${id}`, body, { contextModule: "admin" }),
+  /** body: { featured } and/or { categories: [slug] }; live posts only */
+  curatePost: (id, body) => apiClient.patch(`/admin/creators/posts/${id}/curate`, body, { contextModule: "admin" }),
+  getEngagement: (params) => apiClient.get("/admin/creators/engagement", { params, contextModule: "admin" }),
+  getReportedComments: () => apiClient.get("/admin/creators/comments", { contextModule: "admin" }),
+  moderateComment: (id, remove) => apiClient.patch(`/admin/creators/comments/${id}`, { remove }, { contextModule: "admin" }),
+  getCategories: () => apiClient.get("/admin/creators/categories", { contextModule: "admin" }),
+  createCategory: (body) => apiClient.post("/admin/creators/categories", body, { contextModule: "admin" }),
+  updateCategory: (id, body) => apiClient.patch(`/admin/creators/categories/${id}`, body, { contextModule: "admin" }),
+  deleteCategory: (id) => apiClient.delete(`/admin/creators/categories/${id}`, { contextModule: "admin" }),
+  getKyc: (params) => apiClient.get("/admin/creators/payouts/kyc", { params, contextModule: "admin" }),
+  reviewKyc: (id, body) => apiClient.patch(`/admin/creators/payouts/kyc/${id}`, body, { contextModule: "admin" }),
+  getWithdrawals: (params) => apiClient.get("/admin/creators/payouts/withdrawals", { params, contextModule: "admin" }),
+  resolveWithdrawal: (id, body) => apiClient.patch(`/admin/creators/payouts/withdrawals/${id}`, body, { contextModule: "admin" }),
+  getSettings: () => apiClient.get("/admin/creators/payouts/settings", { contextModule: "admin" }),
+  updateSettings: (body) => apiClient.patch("/admin/creators/payouts/settings", body, { contextModule: "admin" }),
+};

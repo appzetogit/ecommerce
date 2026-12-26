@@ -63,6 +63,7 @@ const Customers = lazy(() => import("@store/pages/admin/Customers"));
 const SupportTickets = lazy(() => import("@store/pages/admin/SupportTickets"));
 const AddFund = lazy(() => import("@store/pages/admin/wallet/AddFund"));
 const Bonus = lazy(() => import("@store/pages/admin/wallet/Bonus"));
+const Creators = lazy(() => import("@store/pages/admin/creators/Creators"));
 const CoinsManagement = lazy(() => import("@store/pages/admin/coins/CoinsManagement"));
 const AttributesPage = lazy(() => import("@store/pages/admin/attributes/AttributesPage"));
 const ProductReviewModeration = lazy(() => import("@store/pages/admin/products/ProductReviewModeration"));
@@ -354,6 +355,7 @@ export default function AdminRouter() {
             {/* FOOD & CATEGORY MANAGEMENT */}
             <Route path="categories" element={<Category />} />
             <Route path="attributes" element={<AttributesPage />} />
+            <Route path="creators" element={<Creators />} />
             <Route path="coins" element={<CoinsManagement />} />
             <Route path="spin-campaigns" element={<SpinCampaigns />} />
             <Route path="product-reviews" element={<ProductReviewModeration />} />

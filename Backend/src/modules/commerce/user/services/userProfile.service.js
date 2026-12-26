@@ -134,6 +134,9 @@ export const deleteCurrentUserAccount = async (userId) => {
     // Remove Wallet
     await UserWallet.findOneAndDelete({ userId });
 
+    const { forgetCreator } = await import('../../creators/services/creator.service.js');
+    await forgetCreator(userId);
+
     // Remove User
     await User.findByIdAndDelete(userId);
 

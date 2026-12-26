@@ -35,6 +35,7 @@ import { pushCampaignAdminRoutes, firstOrderGuardAdminRoutes } from '../../campa
 import aiAdminRoutes from '../../ai/routes/aiAdmin.routes.js';
 import * as aiAdminController from '../../ai/controllers/aiAdmin.controller.js';
 import courierOpsAdminRoutes from '../../orders/routes/courierOps.admin.routes.js';
+import { adminCreatorRoutes } from '../../creators/routes/creator.routes.js';
 import { adminReviewRoutes } from '../../reviews/routes/productReview.routes.js';
 import {
     getAdminQuickHomeController,
@@ -93,6 +94,8 @@ const resolveSectionFromRequest = (path = '', method = '') => {
         path.startsWith('/product-reviews') ||
         path.startsWith('/inventory')
     ) return 'product_management';
+    if (path.startsWith('/creators/payouts')) return 'transaction_management';
+    if (path === '/creators' || path.startsWith('/creators/')) return 'promotions_management';
     if (path.startsWith('/offers') || path.startsWith('/offer-banners') || path.startsWith('/spin') || path.startsWith('/push-campaigns') || path.startsWith('/first-order-guard')) return 'promotions_management';
     if (path.startsWith('/orders') || path.startsWith('/order-detect-delivery')) return 'order_management';
     if (path.startsWith('/shipments') || path.startsWith('/returns') || path.startsWith('/checkouts')) return 'order_management';
@@ -119,7 +122,8 @@ const resolveActionByMethod = (method = '') => {
 };
 
 router.use((req, res, next) => {
-    const section = resolveSectionFromRequest(req.path, req.method);
+    // Lower-cased because Express matches routes in any case: /Coins must need what /coins needs.
+    const section = resolveSectionFromRequest(req.path.toLowerCase(), req.method);
     if (!section) return next();
     const action = resolveActionByMethod(req.method);
     return requireAdminPermission(section, action)(req, res, next);
@@ -585,6 +589,7 @@ router.post('/first-order-guard/claims/:id/release', adminInventoryController.re
 router.use('/first-order-guard', firstOrderGuardAdminRoutes);
 // Product review moderation (section product_management: GET view, PATCH edit, DELETE delete).
 router.use('/product-reviews', adminReviewRoutes);
+router.use('/creators', adminCreatorRoutes);
 router.get('/spin/campaigns', spinController.listSpinCampaignsController);
 router.post('/spin/campaigns', spinController.createSpinCampaignController);
 router.patch('/spin/campaigns/:id', spinController.updateSpinCampaignController);

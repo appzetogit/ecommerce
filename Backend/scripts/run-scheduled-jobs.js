@@ -15,6 +15,7 @@ let stuckOrderInterval = null;
 let pushCampaignInterval = null;
 let recommendationsInterval = null;
 let trackingSyncInterval = null;
+let creatorSweepInterval = null;
 
 const shutdown = async (signal) => {
     logger.info(`${signal} received, stopping scheduled jobs`);
@@ -26,6 +27,7 @@ const shutdown = async (signal) => {
     if (pushCampaignInterval) clearInterval(pushCampaignInterval);
     if (recommendationsInterval) clearInterval(recommendationsInterval);
     if (trackingSyncInterval) clearInterval(trackingSyncInterval);
+    if (creatorSweepInterval) clearInterval(creatorSweepInterval);
 
     try {
         await disconnectDB();
@@ -140,6 +142,9 @@ const start = async () => {
             }
         };
 
+        // Creator sales, commission, click coins and levels (the BullMQ worker runs it every 5 minutes).
+        const { runCreatorSweep } = await import('../src/modules/commerce/creators/services/creatorEarnings.service.js');
+
         await runStuckOrderWatchdog();
         await runExpire();
         await runFssaiExpirySync();
@@ -158,6 +163,8 @@ const start = async () => {
         await runRecommendations();
         recommendationsInterval = setInterval(runRecommendations, 24 * 60 * 60 * 1000);
         trackingSyncInterval = setInterval(runTrackingSync, 30 * 60 * 1000);
+        // Logs its own errors, step by step, and never throws.
+        creatorSweepInterval = setInterval(runCreatorSweep, 5 * 60 * 1000);
 
         logger.info('Scheduled jobs runner started');
     } catch (err) {

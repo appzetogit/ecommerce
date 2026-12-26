@@ -61,6 +61,7 @@ const PATH_PREFIX_TO_SECTION = [
   { prefix: "/reports", section: "report_management" },
   { prefix: "/payments/reconciliation", section: "report_management" },
   { prefix: "/coins", section: "transaction_management" },
+  { prefix: "/creators", section: "promotions_management" },
   { prefix: "/spin-campaigns", section: "promotions_management" },
   { prefix: "/push-campaigns", section: "promotions_management" },
   { prefix: "/shipments", section: "order_management" },

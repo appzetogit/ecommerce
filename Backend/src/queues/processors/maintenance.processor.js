@@ -77,6 +77,13 @@ export const processMaintenanceJob = async (job) => {
         }
     }
 
+    if (type === 'CREATOR_SWEEP') {
+        // Sales, commission, click coins and levels of shopper creators.
+        const { runCreatorSweep } = await import('../../modules/commerce/creators/services/creatorEarnings.service.js');
+        const results = await runCreatorSweep();
+        if (Object.values(results).some(Boolean)) logger.info(`[BullMQ:maintenance] CREATOR_SWEEP: ${JSON.stringify(results)}`);
+    }
+
     if (type === 'PUSH_CAMPAIGN_TICK') {
         // Due marketing push campaigns: idempotent per run, so an overlapping tick is harmless.
         const { processDueCampaigns } = await import('../../modules/commerce/campaigns/services/pushCampaign.service.js');
